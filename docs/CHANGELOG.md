@@ -16454,3 +16454,34 @@ real launch is Farhad's own step to take on the production site.
   9 content types' post-new.php screens, every managed taxonomy's
   term-list screen, and every shola-core settings page, in both
   languages.
+
+## 2026-12-19 (4)
+- **Fixed (found during Phase 5 of
+  english-version/09-admin-interface-localization/00-plan.md, a
+  verification pass -- not a Phase 1-4 regression, this bug predates
+  the whole admin-language-switch project):** every one of the 9
+  content types' shcore_language field was registered with
+  register_post_meta(..., ['default' => 'fa', ...]). WordPress's own
+  default_post_metadata filter makes get_post_meta() return that
+  default even for a brand-new post with no meta row yet -- so
+  render_language_field()'s existing "default to whichever language
+  the editor is currently in" fallback (if (! $language) { $language
+  = Language::get_admin_language(); }) never actually ran: $language
+  always came back as the literal string 'fa', never empty, so a new
+  post/issue/document/etc. always looked Persian in the editor
+  regardless of the admin-bar language switcher. Fixed by removing
+  the schema default from all 9 register_post_meta() calls -- no
+  existing post needs it, since Language::backfill_legacy_language_meta()
+  already gave every pre-existing post a real, saved value. Verified
+  both directions: a new Leaflet created in English admin mode now
+  defaults to English; a new Post created in Persian admin mode still
+  defaults to Persian.
+- **Verified, no change needed:** Persian/English content separation
+  on the public site still holds after Phases 1-4 -- the Persian
+  homepage shows no English content, the English homepage and topic
+  archives show no Persian content. Noted one pre-existing,
+  out-of-this-plan's-scope quirk for a future pass: a single English
+  post's own in-page link omits the /en/ prefix from its URL;
+  WordPress's own redirect_canonical already sends a visitor who
+  follows it to the correct /en/ URL, so no content leaks between
+  languages -- it's an extra redirect hop, not a separation bug.

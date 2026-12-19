@@ -273,6 +273,21 @@ class Meta_Fields {
 		 * `shcore_language`; `post` already had `shcore_translation_id`
 		 * too — both untouched here, just getting `shcore_translation_id`
 		 * added where it was still missing, a few lines down.
+		 *
+		 * No `default` here (or on any of this field's other 8
+		 * register_post_meta() calls below) on purpose -- found live
+		 * 2026-12-19 (Phase 5 of
+		 * english-version/09-admin-interface-localization/) that
+		 * WordPress's own `default_post_metadata` filter makes
+		 * get_post_meta() return a registered `default` even for a
+		 * brand-new post with no meta row yet, which made
+		 * render_language_field()'s own "default to whichever language
+		 * the editor is currently in" fallback dead code: $language
+		 * came back as the literal string 'fa', never empty, so a new
+		 * post always looked Persian regardless of the admin-bar
+		 * switcher. Every real post already has a real, saved value
+		 * (via Language::backfill_legacy_language_meta()), so no schema
+		 * default was ever needed for an existing post anyway.
 		 */
 		register_post_meta(
 			'issue',
@@ -281,7 +296,6 @@ class Meta_Fields {
 				'type'              => 'string',
 				'single'            => true,
 				'show_in_rest'      => true,
-				'default'           => 'fa',
 				'sanitize_callback' => array( __CLASS__, 'sanitize_language' ),
 				'auth_callback'     => $auth_callback,
 			)
@@ -372,7 +386,6 @@ class Meta_Fields {
 				'type'              => 'string',
 				'single'            => true,
 				'show_in_rest'      => true,
-				'default'           => 'fa',
 				'sanitize_callback' => array( __CLASS__, 'sanitize_language' ),
 				'auth_callback'     => $auth_callback,
 			)
@@ -422,7 +435,6 @@ class Meta_Fields {
 				'type'              => 'string',
 				'single'            => true,
 				'show_in_rest'      => true,
-				'default'           => 'fa',
 				'sanitize_callback' => array( __CLASS__, 'sanitize_language' ),
 				'auth_callback'     => $auth_callback,
 			)
@@ -488,7 +500,6 @@ class Meta_Fields {
 				'type'              => 'string',
 				'single'            => true,
 				'show_in_rest'      => true,
-				'default'           => 'fa',
 				'sanitize_callback' => array( __CLASS__, 'sanitize_language' ),
 				'auth_callback'     => $auth_callback,
 			)
@@ -522,7 +533,6 @@ class Meta_Fields {
 				'type'              => 'string',
 				'single'            => true,
 				'show_in_rest'      => true,
-				'default'           => 'fa',
 				'sanitize_callback' => array( __CLASS__, 'sanitize_language' ),
 				'auth_callback'     => $auth_callback,
 			)
@@ -554,7 +564,6 @@ class Meta_Fields {
 				'type'              => 'string',
 				'single'            => true,
 				'show_in_rest'      => true,
-				'default'           => 'fa',
 				'sanitize_callback' => array( __CLASS__, 'sanitize_language' ),
 				'auth_callback'     => $auth_callback,
 			)
@@ -577,7 +586,6 @@ class Meta_Fields {
 				'type'              => 'string',
 				'single'            => true,
 				'show_in_rest'      => true,
-				'default'           => 'fa',
 				'sanitize_callback' => array( __CLASS__, 'sanitize_language' ),
 				'auth_callback'     => $auth_callback,
 			)
@@ -600,7 +608,6 @@ class Meta_Fields {
 				'type'              => 'string',
 				'single'            => true,
 				'show_in_rest'      => true,
-				'default'           => 'fa',
 				'sanitize_callback' => array( __CLASS__, 'sanitize_language' ),
 				'auth_callback'     => $auth_callback,
 			)
@@ -738,7 +745,6 @@ class Meta_Fields {
 				'type'              => 'string',
 				'single'            => true,
 				'show_in_rest'      => true,
-				'default'           => 'fa',
 				'sanitize_callback' => array( __CLASS__, 'sanitize_language' ),
 				'auth_callback'     => $auth_callback,
 			)
