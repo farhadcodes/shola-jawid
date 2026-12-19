@@ -553,7 +553,7 @@ Goal: close out the project the way the original proposal promised — full owne
 - Transfer full ownership: hosting account, domain registrar access, WP admin, GitHub repo access if the client wants their own copy/fork.
 
 **Checklist:**
-- ☐ Admin guide delivered
+- ☑ Admin guide delivered (2026-12-19) — `docs/ADMIN-GUIDE-CONTENT-WORKFLOW.md`, written as a video script for Farhad to record for the client, covering the Persian/English content workflow and how the two stay separate.
 - ☐ Ownership transfer completed and confirmed by client
 
 ### 7.5 — Kicker-label Persian conversion sweep — ☑ COMPLETE (2026-08-08)

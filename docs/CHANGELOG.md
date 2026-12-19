@@ -16317,3 +16317,13 @@ real launch is Farhad's own step to take on the production site.
   first time an admin unchecked it. Both fixed in class-language.php; found
   and verified while preparing the deploy package for the production
   handover, before any upload happened.
+
+
+## 2026-12-19 (2)
+- **Added:** docs/ADMIN-GUIDE-CONTENT-WORKFLOW.md -- the Phase 7.4 admin
+  guide, written as a video script for Farhad to record and hand to the
+  client, covering the Persian/English content workflow (the zaban/
+  translation-pairing fields, shared Topics taxonomy, the hide-switcher
+  launch toggle) and the common mistakes to avoid mixing the two
+  languages up. Phase 7.4's "admin guide delivered" checklist item
+  marked done in EXECUTION_PLAN.md; ownership transfer is still open.

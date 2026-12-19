@@ -1,0 +1,136 @@
+# Shola Jawid — Content Workflow Guide (Persian + English)
+
+This is the script for the client walkthrough video: how to publish content in Persian,
+how to publish content in English, and how to make sure the two never get mixed up.
+Each section names the exact field/button the editor will see on screen.
+
+---
+
+## 0. The one idea to repeat at the start of the video
+
+There are **not two separate websites**. It's one WordPress site, and every single
+piece of content — an article, an issue, a document, an announcement — has one extra
+field on it called **زبان** ("Language"), set to either **فارسی** or **English**.
+That one field is the entire mechanism. Nothing else about how you write or publish
+changes between the two languages.
+
+So the golden rule for the whole video: **before you touch anything else, check that
+field.** Everything else follows from it.
+
+---
+
+## 1. Your personal "working language" switch (admin bar)
+
+At the very top of every wp-admin screen, in the dark toolbar, there's a label that
+reads **"زبان پیشخان: فارسی"** (or **English**). Hover it to see the two options.
+
+- This does **not** change the live website. It's a personal setting, per logged-in
+  user, that just decides what language a brand-new post *defaults* to when you open
+  it, so you don't have to change the Language dropdown by hand every single time.
+- If you're about to spend the next hour writing English content, switch this to
+  English first — it's a convenience, not a requirement.
+
+---
+
+## 2. Publishing in Persian — nothing has changed
+
+This is exactly the workflow your team already knows. Write the post, pick its
+Topics (موضوعات), add a featured image, publish. The **زبان** field on the post will
+already say **فارسی** by default — you don't need to touch it unless something looks
+wrong.
+
+Show this on screen first, briefly, so the video establishes "this part is the same
+as before" before introducing anything new.
+
+---
+
+## 3. Publishing in English — step by step
+
+Use an **Article** (نوشته/Post) as the example on screen, since it's the most common
+content type; the exact same two fields appear in the sidebar of every other content
+type (Issue, Document, Party Publication, Party Document, Leaflet, Editor's Pick,
+Announcement, Page) — same labels, same position, same rule.
+
+1. Click **Add New** for whichever content type you're writing (Articles, Issues,
+   Documents, etc.) — the **same** "Add New" button used for Persian. There is no
+   separate "Add New English Article" button anywhere, and there shouldn't be.
+2. Write the title and body in English, as normal.
+3. In the editing screen, find the box titled **"زبان و نسخهٔ ترجمه"** (or, on an
+   Article, the **زبان** field inside the main "اطلاعات مقاله" box). Set the
+   **زبان** dropdown to **English**.
+4. Right below it is **"نسخهٔ ترجمه"** (Translation version) — a dropdown listing
+   every *Persian* post of this same content type. **If this English piece is a
+   translation of an existing Persian article**, select it here. This does two
+   things automatically: it links both pieces together so the language-switcher
+   button on the live site takes a reader straight to the matching version, and it
+   links them the other way too (open the Persian original — you'll see this
+   English piece already selected as its pair).
+   - If there's no Persian original (this is English-only content), leave it on
+     **"— بدون پیوند —"** (No link). That's completely normal and expected.
+5. Assign **Topics** exactly the same way as a Persian post — **do not** look for or
+   create an "English topics" list. Topics are shared: "اقتصاد" and "Economy" are the
+   *same* category, just displayed in whichever language the visitor is reading in.
+   If a topic's English label isn't showing correctly, that's a one-time setup task
+   for the developer, not something to fix per-post.
+6. Publish, exactly as normal.
+
+**That's the entire difference: one dropdown set to English, and optionally one more
+dropdown to link it to its Persian counterpart.** Everything else — featured image,
+excerpt, formatting, categories — works identically in both languages.
+
+---
+
+## 4. How to check your English post actually landed in the right place
+
+Right after publishing, click **View Post**. The URL in the address bar should start
+with `sholajawid.com/en/...` — if it does, the content is correctly filed as English.
+If the URL does **not** have `/en/` in it, go back and check the **زبان** field — it
+was probably left on فارسی by mistake.
+
+---
+
+## 5. The "is the English site public yet" switch — who touches it, and when
+
+Under **Settings → نسخهٔ انگلیسی سایت**, there's one checkbox:
+**"لینک «EN / فارسی» را از سربرگ و منوی سایت پنهان کن"** ("hide the EN/Persian
+link"). While it's checked, the English version stays completely private — invisible
+to ordinary visitors, not findable in Google, but still fully viewable by anyone
+logged into wp-admin (exactly how you're testing it right now).
+
+- Leave this **checked** while your team is still building up the English content.
+- Only **uncheck** it, once, when you're genuinely ready for the public to see the
+  English version. This is a single site-wide switch, not something to toggle per
+  post.
+
+This same screen also has the site's English name/tagline fields — already filled
+in, no action needed there unless the tagline is ever updated.
+
+---
+
+## 6. Common mistakes to call out explicitly in the video
+
+- **Writing English content but forgetting to change زبان from فارسی.** This is the
+  single most likely mistake — always the first thing to check if an English piece
+  doesn't show up where expected.
+- **Creating a brand-new Topic category "World (English)" instead of reusing the
+  existing one.** Topics are shared across both languages — never create a
+  parallel/duplicate set.
+- **Assuming you need a separate login or separate dashboard for English.** You
+  don't — same wp-admin, same account, same "Add New" buttons.
+- **Un-checking the "hide" setting before the content is actually ready.** That
+  setting is all-or-nothing for the whole English site, not per-article — treat it
+  as a single launch switch, not a draft/publish toggle.
+
+---
+
+## 7. Suggested video structure (timing is a guide, not a rule)
+
+1. **(1 min)** The one-sentence explanation from §0 — one site, one language field.
+2. **(1 min)** The admin-bar language switch (§1) — show it, explain it's personal/convenience only.
+3. **(2 min)** Publish a Persian article start to finish — establish the familiar baseline.
+4. **(4–5 min)** Publish an English article start to finish (§3) — this is the core of the video. Zoom in on the زبان dropdown and نسخهٔ ترجمه dropdown specifically; these are the two fields that matter.
+5. **(1 min)** Click View Post, check the `/en/` URL (§4).
+6. **(2 min)** Show Settings → نسخهٔ انگلیسی سایت, explain the hide/unhide switch and when to use it (§5).
+7. **(1–2 min)** Quick recap of the "common mistakes" list (§6) as a closing checklist.
+
+Total: roughly 12–15 minutes — long enough to be thorough, short enough that the team will actually watch it in one sitting.
