@@ -16327,3 +16327,15 @@ real launch is Farhad's own step to take on the production site.
   launch toggle) and the common mistakes to avoid mixing the two
   languages up. Phase 7.4's "admin guide delivered" checklist item
   marked done in EXECUTION_PLAN.md; ownership transfer is still open.
+
+
+## 2026-12-19 (3)
+- **Changed:** the زبان (language) + نسخهٔ ترجمه (translation pairing)
+  fields moved out of the bottom of the big content metabox, into their
+  own small box at the top of the Document sidebar, for post, issue,
+  document, party_publication, and party_document -- same place
+  leaflet/editors_pick/announcement/page already had it. Farhad flagged
+  this live as a UX problem: setting the language was the first
+  decision an editor should make, but it was buried several scrolls
+  down. Single-select dropdown + server-side sanitize_language()
+  already guaranteed exactly one language at a time; unchanged.

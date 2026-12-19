@@ -1001,6 +1001,32 @@ class Meta_Fields {
 	 * @return void
 	 */
 	public static function add_meta_boxes() {
+		/*
+		 * زبان (language) + نسخهٔ ترجمه (translation pairing) boxes, pulled
+		 * out of the big 'normal'-context boxes below into their own small
+		 * 'side' boxes (2026-12-19) — Farhad found live that for issue,
+		 * document, party_publication, party_document, and post, the
+		 * language field was buried at the bottom of a long box, past
+		 * several scrolls. An editor should set the language FIRST, before
+		 * filling in anything else, so it now sits at the top of the
+		 * sidebar instead. leaflet/editors_pick/announcement/page already
+		 * had this as their own box (2026-11-26) — those four are also
+		 * bumped from 'default' to 'high' priority a few lines down, so
+		 * every content type now behaves the same way.
+		 */
+		$shola_language_only_types = array( 'post', 'issue', 'document', 'party_publication', 'party_document' );
+		foreach ( $shola_language_only_types as $shola_post_type ) {
+			add_meta_box(
+				'shcore_' . $shola_post_type . '_language',
+				__( 'زبان و نسخهٔ ترجمه', 'shola-core' ),
+				array( __CLASS__, 'render_language_only_metabox' ),
+				$shola_post_type,
+				'side',
+				'high',
+				array( 'post_type' => $shola_post_type )
+			);
+		}
+
 		add_meta_box( 'shcore_issue_fields', __( 'اطلاعات شماره', 'shola-core' ), array( __CLASS__, 'render_issue_metabox' ), 'issue', 'normal', 'high' );
 		/*
 		 * Separate box, deliberately 'low' priority (2026-09-21) — WP core
@@ -1044,10 +1070,10 @@ class Meta_Fields {
 		 * rollout) — these three had no metabox at all before; language +
 		 * pairing is now the only thing each one needs.
 		 */
-		add_meta_box( 'shcore_leaflet_fields', __( 'زبان و نسخهٔ ترجمه', 'shola-core' ), array( __CLASS__, 'render_leaflet_metabox' ), 'leaflet', 'side', 'default' );
-		add_meta_box( 'shcore_editors_pick_fields', __( 'زبان و نسخهٔ ترجمه', 'shola-core' ), array( __CLASS__, 'render_editors_pick_metabox' ), 'editors_pick', 'side', 'default' );
-		add_meta_box( 'shcore_announcement_fields', __( 'زبان و نسخهٔ ترجمه', 'shola-core' ), array( __CLASS__, 'render_announcement_metabox' ), 'announcement', 'side', 'default' );
-		add_meta_box( 'shcore_page_fields', __( 'زبان و نسخهٔ ترجمه', 'shola-core' ), array( __CLASS__, 'render_page_metabox' ), 'page', 'side', 'default' );
+		add_meta_box( 'shcore_leaflet_fields', __( 'زبان و نسخهٔ ترجمه', 'shola-core' ), array( __CLASS__, 'render_leaflet_metabox' ), 'leaflet', 'side', 'high' );
+		add_meta_box( 'shcore_editors_pick_fields', __( 'زبان و نسخهٔ ترجمه', 'shola-core' ), array( __CLASS__, 'render_editors_pick_metabox' ), 'editors_pick', 'side', 'high' );
+		add_meta_box( 'shcore_announcement_fields', __( 'زبان و نسخهٔ ترجمه', 'shola-core' ), array( __CLASS__, 'render_announcement_metabox' ), 'announcement', 'side', 'high' );
+		add_meta_box( 'shcore_page_fields', __( 'زبان و نسخهٔ ترجمه', 'shola-core' ), array( __CLASS__, 'render_page_metabox' ), 'page', 'side', 'high' );
 	}
 
 	/**
@@ -1077,7 +1103,6 @@ class Meta_Fields {
 		 */
 		$period_terms = get_the_terms( $post->ID, 'publication' );
 		$period_term  = ( $period_terms && ! is_wp_error( $period_terms ) ) ? reset( $period_terms ) : false;
-		$language     = get_post_meta( $post->ID, 'shcore_language', true );
 		?>
 		<p>
 			<label for="shcore_issue_number"><strong><?php esc_html_e( 'شمارهٔ شماره', 'shola-core' ); ?></strong></label><br>
@@ -1095,8 +1120,6 @@ class Meta_Fields {
 		</p>
 		<p class="description"><?php esc_html_e( 'برای تغییر دوره، از کادر «نشریه» در همین صفحه استفاده کنید.', 'shola-core' ); ?></p>
 		<?php self::render_pdf_field( $post->ID, 'shcore_pdf_id' ); ?>
-		<?php self::render_language_field( $language ); ?>
-		<?php self::render_translation_pairing_field( $post->ID, 'issue' ); ?>
 
 		<p><strong><?php esc_html_e( 'فهرست مطالب (اختیاری)', 'shola-core' ); ?></strong></p>
 		<p class="description">
@@ -1210,7 +1233,6 @@ class Meta_Fields {
 		wp_nonce_field( 'shcore_save_meta', 'shcore_meta_nonce' );
 		$subtitle      = get_post_meta( $post->ID, 'shcore_subtitle', true );
 		$author_source = get_post_meta( $post->ID, 'shcore_author_source', true );
-		$language      = get_post_meta( $post->ID, 'shcore_language', true );
 		?>
 		<?php self::render_subtitle_field( $subtitle ); ?>
 		<p>
@@ -1219,8 +1241,6 @@ class Meta_Fields {
 		</p>
 		<p class="description"><?php esc_html_e( 'نام نویسندهٔ اصلی این سند یا منبع را بنویسید؛ اختیاری است.', 'shola-core' ); ?></p>
 		<?php self::render_pdf_field( $post->ID, 'shcore_pdf_id' ); ?>
-		<?php self::render_language_field( $language ); ?>
-		<?php self::render_translation_pairing_field( $post->ID, 'document' ); ?>
 		<?php
 	}
 
@@ -1236,12 +1256,9 @@ class Meta_Fields {
 	public static function render_party_publication_metabox( $post ) {
 		wp_nonce_field( 'shcore_save_meta', 'shcore_meta_nonce' );
 		$subtitle = get_post_meta( $post->ID, 'shcore_subtitle', true );
-		$language = get_post_meta( $post->ID, 'shcore_language', true );
 		?>
 		<?php self::render_subtitle_field( $subtitle ); ?>
 		<?php self::render_pdf_field( $post->ID, 'shcore_pdf_id' ); ?>
-		<?php self::render_language_field( $language ); ?>
-		<?php self::render_translation_pairing_field( $post->ID, 'party_publication' ); ?>
 		<?php
 	}
 
@@ -1259,7 +1276,6 @@ class Meta_Fields {
 		wp_nonce_field( 'shcore_save_meta', 'shcore_meta_nonce' );
 		$subtitle      = get_post_meta( $post->ID, 'shcore_subtitle', true );
 		$serial_number = get_post_meta( $post->ID, 'shcore_serial_number', true );
-		$language      = get_post_meta( $post->ID, 'shcore_language', true );
 		?>
 		<?php self::render_subtitle_field( $subtitle ); ?>
 		<p>
@@ -1268,8 +1284,6 @@ class Meta_Fields {
 		</p>
 		<p class="description"><?php esc_html_e( 'شمارهٔ ثبت یا سریال داخلی این سند را وارد کنید؛ اختیاری است.', 'shola-core' ); ?></p>
 		<?php self::render_pdf_field( $post->ID, 'shcore_pdf_id' ); ?>
-		<?php self::render_language_field( $language ); ?>
-		<?php self::render_translation_pairing_field( $post->ID, 'party_document' ); ?>
 		<?php
 	}
 
@@ -1284,7 +1298,6 @@ class Meta_Fields {
 		$subtitle    = get_post_meta( $post->ID, 'shcore_subtitle', true );
 		$byline      = get_post_meta( $post->ID, 'shcore_byline', true );
 		$author_note = get_post_meta( $post->ID, 'shcore_author_note', true );
-		$language    = get_post_meta( $post->ID, 'shcore_language', true );
 		?>
 		<?php self::render_subtitle_field( $subtitle ); ?>
 		<p>
@@ -1297,18 +1310,6 @@ class Meta_Fields {
 			<input type="text" id="shcore_author_note" name="shcore_author_note" class="large-text" value="<?php echo esc_attr( $author_note ); ?>">
 		</p>
 		<p class="description"><?php esc_html_e( 'توضیح کوتاهی دربارهٔ نحوهٔ همکاری در این نوشته؛ مثلاً «کاری از میز اقتصاد».', 'shola-core' ); ?></p>
-		<?php self::render_language_field( $language ); ?>
-		<?php
-		/*
-		 * shcore_translation_id (2026-11-26) — this used to be a plain
-		 * number field with a "not active yet" note (English-version
-		 * rollout was out of scope then, per CLAUDE.md §1's old wording).
-		 * Now that it's a real, working pairing, it uses the same picker
-		 * every other content type's pairing field uses below, instead of
-		 * making an editor type a raw post ID by hand.
-		 */
-		self::render_translation_pairing_field( $post->ID, 'post' );
-		?>
 		<?php
 	}
 
@@ -1467,6 +1468,26 @@ class Meta_Fields {
 		</p>
 		<p class="description"><?php esc_html_e( 'چیدمان فعلی: هدر کنونی سایت (نام‌بردهٔ متنی، پیوندهای ناوبری، جست‌وجو، منو). چیدمان با لوگو (پس‌زمینهٔ قرمز): همان هدر، با این تفاوت که به‌جای نام‌بردهٔ متنی، لوگوی سایت (از بخش نمایش ← شخصی‌سازی ← هویت سایت) نمایش داده می‌شود. چیدمان با لوگو (پس‌زمینهٔ سفید): دقیقاً همان چیدمانِ لوگو، با رنگ‌های معکوس — پس‌زمینه سفید و متن/آیکن‌ها قرمز؛ خودِ لوگو تغییر رنگ نمی‌کند. چیدمان با لوگو (گرادیان شعاعی): دقیقاً همان چیدمانِ لوگوی قرمز، با این تفاوت که پس‌زمینه از سفید در پشت لوگو به‌صورت شعاعی به همان قرمز می‌رسد؛ متن و آیکن‌ها همچنان سفید. چیدمان دو ردیفه: یک نوار تیرهٔ بالایی (جست‌وجو، پیوندهای کمکی، تاریخ، دکمهٔ منو) روی یک نوار پایینی با گرادیان قرمز (لوگو/پرچم، نام سایت، تاریخ).', 'shola-core' ); ?></p>
 		<?php
+	}
+
+	/**
+	 * Shared language + translation-pairing box for post, issue, document,
+	 * party_publication, and party_document (2026-12-19) — these five
+	 * used to have this field at the bottom of their big content box;
+	 * moved here, its own small 'side' box, so it's the first thing an
+	 * editor sees, not the last. $metabox['args']['post_type'] comes from
+	 * the matching add_meta_box() call in add_meta_boxes() above.
+	 *
+	 * @param \WP_Post $post Post object.
+	 * @param array    $metabox Metabox config, including our 'args'.
+	 * @return void
+	 */
+	public static function render_language_only_metabox( $post, $metabox ) {
+		wp_nonce_field( 'shcore_save_meta', 'shcore_meta_nonce' );
+		$post_type = $metabox['args']['post_type'];
+		$language  = get_post_meta( $post->ID, 'shcore_language', true );
+		self::render_language_field( $language );
+		self::render_translation_pairing_field( $post->ID, $post_type );
 	}
 
 	/**
