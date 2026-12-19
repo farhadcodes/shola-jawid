@@ -26,11 +26,14 @@ class Language {
 	const QUERY_VAR = 'shola_lang';
 
 	/**
-	 * User-meta key holding which language an admin/editor is currently
-	 * working in — english-version/03-content-architecture/admin-
-	 * language-switcher.md. Separate concept from QUERY_VAR above: that's
-	 * which language a front-end *visitor* is reading; this is which
-	 * language a logged-in *admin* is currently managing content in.
+	 * Legacy user-meta key that used to hold which language an
+	 * admin/editor was working in, before 2026-12-19 — superseded by
+	 * WordPress's own per-user `locale` field (see get_admin_language()),
+	 * which also switches wp-admin's own chrome/direction, not just this
+	 * plugin's own strings. Kept only so
+	 * migrate_admin_language_to_user_locale() can read and retire any
+	 * leftover values; nothing else should write or read this key.
+	 * english-version/09-admin-interface-localization/00-plan.md.
 	 */
 	const ADMIN_LANG_META_KEY = 'shcore_admin_language';
 
@@ -114,6 +117,7 @@ class Language {
 		 */
 		add_action( 'admin_bar_menu', array( __CLASS__, 'add_admin_bar_switcher' ), 100 );
 		add_action( 'admin_init', array( __CLASS__, 'handle_admin_language_switch' ) );
+		add_action( 'admin_init', array( __CLASS__, 'migrate_admin_language_to_user_locale' ) );
 		add_action( 'pre_get_posts', array( __CLASS__, 'apply_admin_language_default' ) );
 		add_action( 'restrict_manage_posts', array( __CLASS__, 'render_admin_language_filter' ) );
 		foreach ( self::MANAGED_POST_TYPES as $post_type ) {
@@ -645,13 +649,17 @@ class Language {
 
 	/**
 	 * The current user's working language — `fa` or `en`, defaulting to
-	 * `fa` for anyone who's never picked one.
+	 * `fa` for anyone who's never picked one. Reads WordPress's own
+	 * per-user `locale` field (the same one Profile → Language sets),
+	 * not a bespoke meta key — this is what makes the whole wp-admin
+	 * interface (core menus, buttons, direction) switch along with it,
+	 * for free, instead of only the handful of things this plugin reads
+	 * directly. See english-version/09-admin-interface-localization/.
 	 *
 	 * @return string
 	 */
 	public static function get_admin_language() {
-		$lang = get_user_meta( get_current_user_id(), self::ADMIN_LANG_META_KEY, true );
-		return in_array( $lang, array( 'fa', 'en' ), true ) ? $lang : 'fa';
+		return 'en_US' === get_user_locale() ? 'en' : 'fa';
 	}
 
 	/**
@@ -709,10 +717,15 @@ class Language {
 
 	/**
 	 * Handles a click on either admin-bar language link — saves the
-	 * choice to this user's account, then redirects back to the exact
-	 * page they were already on (with the switch's own query args
-	 * stripped off), so clicking the switcher never navigates anywhere
-	 * unexpected.
+	 * choice to WordPress's own per-user `locale` field (not a bespoke
+	 * meta key — see get_admin_language()'s docblock), then redirects
+	 * back to the exact page they were already on (with the switch's own
+	 * query args stripped off), so clicking the switcher never navigates
+	 * anywhere unexpected. `''` means "follow the site's own default
+	 * locale" — the same value WordPress's own Profile → Language field
+	 * uses for "Site Default", not a hardcoded `fa_IR`, so this keeps
+	 * working correctly even if the site's own default locale ever
+	 * changes.
 	 *
 	 * @return void
 	 */
@@ -729,9 +742,45 @@ class Language {
 			return;
 		}
 
-		update_user_meta( get_current_user_id(), self::ADMIN_LANG_META_KEY, $lang );
+		update_user_meta( get_current_user_id(), 'locale', 'en' === $lang ? 'en_US' : '' );
 		wp_safe_redirect( remove_query_arg( array( 'shcore_switch_admin_language', '_wpnonce' ) ) );
 		exit;
+	}
+
+	/**
+	 * One-time migration (2026-12-19): carries over anyone's existing
+	 * `shcore_admin_language` preference (the old, bespoke meta key) to
+	 * WordPress's own `locale` field, so nobody's current "I work in
+	 * English" choice silently resets when this plugin switches to the
+	 * real per-user locale system. Runs once across the whole site, then
+	 * never again — gated by `shcore_admin_language_migrated_to_locale`,
+	 * same one-time-backfill pattern already used by
+	 * `backfill_language_meta()` above. Safe to leave this method in
+	 * place indefinitely; it's a no-op after its first successful run.
+	 *
+	 * @return void
+	 */
+	public static function migrate_admin_language_to_user_locale() {
+		if ( get_option( 'shcore_admin_language_migrated_to_locale' ) ) {
+			return;
+		}
+
+		$user_ids = get_users(
+			array(
+				'meta_key' => self::ADMIN_LANG_META_KEY,
+				'fields'   => 'ID',
+			)
+		);
+
+		foreach ( $user_ids as $user_id ) {
+			$old_preference = get_user_meta( $user_id, self::ADMIN_LANG_META_KEY, true );
+			if ( 'en' === $old_preference && '' === get_user_meta( $user_id, 'locale', true ) ) {
+				update_user_meta( $user_id, 'locale', 'en_US' );
+			}
+			delete_user_meta( $user_id, self::ADMIN_LANG_META_KEY );
+		}
+
+		update_option( 'shcore_admin_language_migrated_to_locale', true );
 	}
 
 	/**

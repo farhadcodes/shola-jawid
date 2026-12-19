@@ -16358,3 +16358,21 @@ real launch is Farhad's own step to take on the production site.
   label yet, same rule as the public-facing shola_get_term_label().
   Verified live both directions (admin language fa vs en) with no
   change to the Persian editing experience.
+
+
+## 2026-12-19 (5)
+- **Changed:** Phase 1 of admin-interface-localization
+  (english-version/09-admin-interface-localization/). The admin-bar
+  زبان پیشخان toggle now writes WordPress's own per-user `locale` field
+  instead of a bespoke `shcore_admin_language` meta key -- this is what
+  makes the whole wp-admin chrome (core menus, buttons, direction) flip
+  languages along with it, for free, not just the handful of things this
+  plugin reads directly. One-time migration carries over anyone's
+  existing preference. Verified live both directions: English mode shows
+  WP core's own English menu labels with dir="" / lang="en-US" / no
+  rtl class; Persian mode shows dir="rtl" / lang="fa-IR" / rtl class, as
+  before. Confirmed the public front end's get_locale()/is_rtl() are
+  completely unaffected either way -- this is a per-admin-user setting,
+  never a site-wide one. This project's own untranslated admin strings
+  (موضوعات, کتابخانه, metabox titles, etc.) still show Persian in English
+  mode -- expected, that's Phase 2.
