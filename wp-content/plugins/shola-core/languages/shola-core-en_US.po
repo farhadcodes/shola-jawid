@@ -1,0 +1,1040 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Shola Jawid\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_US\n"
+
+msgid "%1$d مورد در «%2$s» وجود دارد. پیش از حذف این دسته، مشخص کنید همهٔ آن‌ها به کدام دسته منتقل شوند."
+msgstr "There are %1$d items in \"%2$s\". Before deleting this category, choose which category all of them should move to."
+
+msgid "%d مورد منتقل شد و دسته حذف گردید."
+msgstr "%d items were moved and the category was deleted."
+
+msgid "(تعیین‌نشده)"
+msgstr "(Not set)"
+
+msgid "(غیرفعال — بخش «تازه‌ترین اسناد» از صفحهٔ کتابخانه حذف شد) عنوان بخش «تازه‌ترین اسناد»"
+msgstr "(Disabled — the \"Latest Documents\" section was removed from the Library page) \"Latest Documents\" section title"
+
+msgid "(غیرفعال — بخش «تازه‌ها» از صفحهٔ اصلی حذف شد) برچسب دسترس‌پذیری بخش «تازه‌ها»"
+msgstr "(Disabled — the \"Latest\" section was removed from the homepage) \"Latest\" section accessibility label"
+
+msgid "(غیرفعال — بخش «تازه‌ها» از صفحهٔ اصلی حذف شد) عنوان بخش «تازه‌ها»"
+msgstr "(Disabled — the \"Latest\" section was removed from the homepage) \"Latest\" section title"
+
+msgid "+ افزودن ردیف"
+msgstr "+ Add Row"
+
+msgid "آدرس انگلیسی"
+msgstr "English URL"
+
+msgid "آرام"
+msgstr "Slow"
+
+msgid "آرشیو موضوع — دکمهٔ مرتب‌سازی «تازه‌ها»"
+msgstr "Topic Archive — \"Latest\" Sort Button"
+
+msgid "آرشیو موضوع — دکمهٔ مرتب‌سازی «پرخواننده‌ترین»"
+msgstr "Topic Archive — \"Most Read\" Sort Button"
+
+msgid "اثر جدید"
+msgstr "New Work"
+
+msgid "اثر حزبی"
+msgstr "Party Publication"
+
+msgid "اثری در زباله‌دان یافت نشد"
+msgstr "No works found in Trash"
+
+msgid "اثری یافت نشد"
+msgstr "No works found"
+
+msgid "اجازهٔ لازم برای این کار را ندارید."
+msgstr "You don't have permission to do this."
+
+msgid "اختیاری. برای عنوان‌های طولانی: بخش اصلی و کوتاه را در کادر «عنوان» بالا و باقی متن را اینجا به‌عنوان زیرعنوان بنویسید؛ در صفحهٔ نمایش، عنوان بزرگ‌تر و زیرعنوان کوچک‌تر زیر آن نشان داده می‌شود."
+msgstr "Optional. For long titles: write the short main part in the \"Title\" field above and the rest here as a subtitle; on display, the title shows larger with the subtitle smaller beneath it."
+
+msgid "استفاده از این تصویر"
+msgstr "Use This Image"
+
+msgid "اسناد حزب"
+msgstr "Party Documents"
+
+msgid "اطلاعات اثر"
+msgstr "Work Information"
+
+msgid "اطلاعات سند"
+msgstr "Document Information"
+
+msgid "اطلاعات شماره"
+msgstr "Issue Information"
+
+msgid "اطلاعات مقاله"
+msgstr "Article Information"
+
+msgid "اطلاعیه"
+msgstr "Announcement"
+
+msgid "اطلاعیهٔ جدید"
+msgstr "New Announcement"
+
+msgid "اطلاعیه‌ای در زباله‌دان یافت نشد"
+msgstr "No announcements found in Trash"
+
+msgid "اطلاعیه‌ای یافت نشد"
+msgstr "No announcements found"
+
+msgid "اطلاعیه‌ها"
+msgstr "Announcements"
+
+msgid "افزودن اثر"
+msgstr "Add Work"
+
+msgid "افزودن اثر جدید"
+msgstr "Add New Work"
+
+msgid "افزودن اطلاعیه"
+msgstr "Add Announcement"
+
+msgid "افزودن اطلاعیهٔ جدید"
+msgstr "Add New Announcement"
+
+msgid "افزودن تراکت"
+msgstr "Add Leaflet"
+
+msgid "افزودن تراکت جدید"
+msgstr "Add New Leaflet"
+
+msgid "افزودن سند"
+msgstr "Add Document"
+
+msgid "افزودن سند جدید"
+msgstr "Add New Document"
+
+msgid "افزودن شماره"
+msgstr "Add Issue"
+
+msgid "افزودن شمارهٔ جدید"
+msgstr "Add New Issue"
+
+msgid "افزودن نسخه"
+msgstr "Add Version"
+
+msgid "افزودن نسخهٔ هدر جدید"
+msgstr "Add New Header Version"
+
+msgid "افزودن نسخهٔ هدر سایت جدید"
+msgstr "Add New Site Header Version"
+
+msgid "افزودن ویدیوی دیگر"
+msgstr "Add Another Video"
+
+msgid "افزودن کتاب"
+msgstr "Add Book"
+
+msgid "افزودن کتاب جدید"
+msgstr "Add New Book"
+
+msgid "افزودن گزیده"
+msgstr "Add Pick"
+
+msgid "افزودن گزیدهٔ جدید"
+msgstr "Add New Pick"
+
+msgid "افزودن/ویرایش ویدیوها"
+msgstr "Add/Edit Videos"
+
+msgid "انتخاب تصویر"
+msgstr "Select Image"
+
+msgid "انتخاب فایل PDF"
+msgstr "Select PDF File"
+
+msgid "انتخاب لوگوی صفحهٔ بارگذاری"
+msgstr "Select Loading-Screen Logo"
+
+msgid "انتشارات حزب"
+msgstr "Party Publications"
+
+msgid "انتقال به"
+msgstr "Move to"
+
+msgid "انتقال محتوای «%s» و حذف آن"
+msgstr "Move \"%s\"'s content and delete it"
+
+msgid "انتقال محتوای دسته"
+msgstr "Move Category's Content"
+
+msgid "انتقال همه به «دسته‌بندی‌نشده» و حذف نهایی"
+msgstr "Move All to \"Uncategorized\" and Delete Permanently"
+
+msgid "انتقال و حذف نهایی"
+msgstr "Move and Delete Permanently"
+
+msgid "انتقال و حذف…"
+msgstr "Move and Delete…"
+
+msgid "انصراف"
+msgstr "Cancel"
+
+msgid "اگر نسخهٔ این محتوا به زبان دیگر موجود است، آن را اینجا انتخاب کنید. هر دو طرف به‌طور خودکار به یکدیگر پیوند می‌خورند؛ دکمهٔ تغییر زبان در سایت، خواننده را مستقیماً به همین نسخه می‌برد."
+msgstr "If a version of this content exists in the other language, select it here. Both sides link to each other automatically; the site's language-switch button takes the reader directly to this version."
+
+msgid "ایمیل رسمی حزب"
+msgstr "Party's Official Email"
+
+msgid "این دسته %d زیردسته دارد:"
+msgstr "This category has %d subcategories:"
+
+msgid "این دسته دیگر وجود ندارد."
+msgstr "This category no longer exists."
+
+msgid "این دسته پیدا نشد."
+msgstr "This category was not found."
+
+msgid "این دسته‌بندی پشتیبانی نمی‌شود."
+msgstr "This taxonomy is not supported."
+
+msgid "این سامانه فقط دو سطح دسته‌بندی را پشتیبانی می‌کند (دسته و زیردسته) — دستهٔ انتخاب‌شده خودش یک زیردسته است."
+msgstr "This system only supports two levels of categorization (category and subcategory) — the selected category is itself a subcategory."
+
+msgid "این سامانه فقط دو سطح دسته‌بندی را پشتیبانی می‌کند (دسته و زیردسته). دستهٔ مادر این مورد تغییر نکرد."
+msgstr "This system only supports two levels of categorization (category and subcategory). This item's parent category was not changed."
+
+msgid "این متن، فقط وقتی که این شماره روی صفحهٔ اصلی به‌صورت «کارت شناور» نمایش داده می‌شود، زیر عنوان دیده می‌شود — جدا از چکیده است و به‌جای آن، در آن کارت نمایش داده می‌شود. کوتاه و خبری بنویسید، شبیه یک اعلان؛ مثلاً: «نشریه شعله جاوید شمارهٔ ۳۰ منتشر شد». اگر خالی بگذارید، آن قسمت از کارت اصلاً نمایش داده نمی‌شود."
+msgstr "This text only appears beneath the title when this issue is shown on the homepage as a \"floating card\" — separate from the excerpt, and shown in that card instead of it. Keep it short and news-like, like an announcement; for example: \"Shola Jawid issue 30 published.\" Leave it empty and that part of the card won't show at all."
+
+msgid "این نسخه هم‌اکنون فعال است"
+msgstr "This version is currently active"
+
+msgid "این نشانی قابل استفاده نیست — یا یک نشانی رزروشدهٔ وردپرس است، یا از قبل برای صفحه‌ای دیگر در سایت استفاده می‌شود. نشانی قبلی بدون تغییر باقی ماند."
+msgstr "This address can't be used — it's either a WordPress-reserved address, or already in use by another page on the site. The previous address was left unchanged."
+
+msgid "این نوشته را در بخش «ترجمه»ی صفحهٔ اصلی و آرشیو آن نمایش می‌دهد. محدودیتی بر اساس نقش کاربری ندارد — هر کسی که اجازهٔ ویرایش این نوشته را داشته باشد می‌تواند آن را فعال کند."
+msgstr "Shows this post in the \"Translation\" section of the homepage and its archive. Not restricted by user role — anyone with permission to edit this post can enable it."
+
+msgid "این یک محتوای نمونه (جای‌گیر) است — آن را با نسخهٔ واقعی انگلیسی جایگزین کنید."
+msgstr "This is sample (placeholder) content — replace it with the real English version."
+
+msgid "اینستاگرام"
+msgstr "Instagram"
+
+msgid "ایکس (توییتر)"
+msgstr "X (Twitter)"
+
+msgid "با تنظیم یک نشانی اختصاصی، صفحهٔ ورود واقعی سایت (wp-login.php) دیگر در دسترس نخواهد بود و فقط نشانی زیر کار می‌کند — همان کاری که ربات‌های خودکار در سراسر اینترنت هر روز روی هر سایت وردپرسی امتحان می‌کنند دیگر به جایی نمی‌رسد."
+msgstr "Setting a custom address disables access to the site's real login page (wp-login.php) — only the address below will work, so the automated bots that try this on every WordPress site, every day, across the internet no longer get anywhere."
+
+msgid "با فعال‌کردن این گزینه، لینک «EN / فارسی» پنهان می‌شود و نسخهٔ انگلیسی سایت برای بازدیدکنندگان واقعی در دسترس نخواهد بود (درخواست مستقیم به /en/ به صفحهٔ اصلی فارسی هدایت می‌شود و از نقشهٔ سایت هم حذف می‌شود)؛ اعضای تیم که وارد حساب کاربری خود شده‌اند همچنان می‌توانند نسخهٔ انگلیسی را برای بررسی مشاهده کنند."
+msgstr "Turning this on hides the \"EN / فارسی\" link and makes the English version unreachable for real visitors (a direct request to /en/ redirects to the Persian homepage and is also removed from the sitemap); team members logged into their own account can still view the English version to review it."
+
+msgid "بارگذاری صفحه"
+msgstr "Page Loading"
+
+msgid "باز کردن در یوتیوب"
+msgstr "Open on YouTube"
+
+msgid "بازگشت"
+msgstr "Back"
+
+msgid "بازگشت به پیش‌فرض"
+msgstr "Reset to Default"
+
+msgid "بخش"
+msgstr "Section"
+
+msgid "برای این دسته هیچ مقصدی برای انتقال محتوا وجود ندارد."
+msgstr "There is no destination to move this category's content to."
+
+msgid "برای بهترین نتیجه، تصویری تک‌رنگ و کم‌رنگ بارگذاری کنید — دقیقاً مانند تصویر پیش‌فرضِ این بخش، نه لوگوی کامل‌رنگِ ماستهد سایت. این تصویر در پس‌زمینه‌ای سفید و به‌صورت کم‌رنگ دیده می‌شود؛ یک تصویر پررنگ، شلوغ، یا چندرنگ در این‌جا سنگین و نامناسب به نظر می‌رسد."
+msgstr "For best results, upload a single-color, light/faded image — exactly like this section's default image, not the site masthead's full-color logo. This image is shown faded against a white background; a bold, busy, or multi-color image looks heavy and out of place here."
+
+msgid "برای تغییر دوره، از کادر «نشریه» در همین صفحه استفاده کنید."
+msgstr "To change the volume, use the \"Publication\" box on this same page."
+
+msgid "برای دسترسی به /video-guide بدون ورود به مدیریت سایت، بازدیدکننده باید این رمز عبور را وارد کند. هر زمان که این رمز را تغییر دهید و ذخیره کنید، دسترسی‌های قبلی باطل شده و افراد باید رمز جدید را وارد کنند."
+msgstr "To access /video-guide without logging into the site admin, a visitor must enter this password. Any time you change this password and save, previous access is revoked and people must enter the new password."
+
+msgid "برای نسخهٔ انگلیسی سایت. اگر خالی بماند، این دسته در نسخهٔ انگلیسی نام فارسی خود را نشان می‌دهد."
+msgstr "For the site's English version. If left empty, this category shows its Persian name in the English version."
+
+msgid "برای هر ویدیو، عنوان و آدرس یوتیوب آن را وارد کنید."
+msgstr "For each video, enter its title and YouTube address."
+
+msgid "بیشتر"
+msgstr "More"
+
+msgid "تازه‌ترین اسناد"
+msgstr "Latest Documents"
+
+msgid "تازه‌ها"
+msgstr "Latest"
+
+msgid "تازه‌ها مقالات"
+msgstr "Latest Articles"
+
+msgid "تراکت"
+msgstr "Leaflet"
+
+msgid "تراکت جدید"
+msgstr "New Leaflet"
+
+msgid "تراکتی در زباله‌دان یافت نشد"
+msgstr "No leaflets found in Trash"
+
+msgid "تراکتی یافت نشد"
+msgstr "No leaflets found"
+
+msgid "تراکت‌ها"
+msgstr "Leaflets"
+
+msgid "ترتیب"
+msgstr "Order"
+
+msgid "ترجمه"
+msgstr "Translation"
+
+msgid "ترجمه (TRANSLATION)"
+msgstr "Translation (TRANSLATION)"
+
+msgid "تردز"
+msgstr "Threads"
+
+msgid "تلگرام"
+msgstr "Telegram"
+
+msgid "تنظیم به‌عنوان فعال"
+msgstr "Set as Active"
+
+msgid "تنظیمات هدر"
+msgstr "Header Settings"
+
+msgid "تنظیمات هدر سایت"
+msgstr "Site Header Settings"
+
+msgid "توضیح همکاری"
+msgstr "Collaboration Note"
+
+msgid "توضیح کارت صفحهٔ اصلی"
+msgstr "Homepage Card Description"
+
+msgid "توضیح کوتاهی دربارهٔ نحوهٔ همکاری در این نوشته؛ مثلاً «کاری از میز اقتصاد»."
+msgstr "A short note about how this post was contributed; e.g. \"From the Economy Desk.\""
+
+msgid "تک‌ستونی (مقالهٔ سرخط)"
+msgstr "Single Column (Lead Article)"
+
+msgid "تک‌ستونی: طرح فعلی سایت. دوستونی: ستونی جدا برای آخرین شمارهٔ یک نشریه، کنار مقالهٔ سرخط. کارت شناور: همان تصویر تمام‌عرض تک‌ستونی، با کارتی سفید از آخرین شماره روی گوشهٔ تصویر. ستون تمام‌عرض: مانند دوستونی، با این تفاوت که ستون نشریه تا لبهٔ مرورگر ادامه می‌یابد، نه فقط داخل بخش مرکزی صفحه. فقط در نمایشگرهای بزرگ‌تر (رایانه) دیده می‌شود. نوار افقی: همان تصویر تمام‌عرض تک‌ستونی، با نواری از آخرین مقالات (به‌جز خودِ مقالهٔ سرخط) زیر آن که به‌آرامی و خودکار می‌لغزد و با دو دکمهٔ پیکان هم قابل کنترل دستی است؛ فیلد «نشریهٔ کارت/ستون نشریه» در این چیدمان نادیده گرفته می‌شود. کاور مینیمال: مانند کارت شناور، با این تفاوت که فقط کاور شماره و عنوان آن نمایش داده می‌شود — بدون توضیح و بدون دکمه. کارت مقالهٔ ویژه + ستون نشریه: مقالهٔ سرخط به‌صورت تصویر با کادر سفید اطلاعات (موضوع، عنوان، خلاصه) روی گوشهٔ آن نمایش داده می‌شود، در کنار ستونی جدا برای آخرین شمارهٔ نشریه (بدون عنوان — فقط کاور، خلاصه و دکمه)."
+msgstr "Single column: the site's current layout. Two columns: a separate column for a publication's latest issue, next to the lead article. Floating card: the same full-width single-column image, with a white card for the latest issue floating on the image's corner. Full-width column: like two columns, except the publication column runs to the browser's edge, not just inside the page's center section — visible only on larger (desktop) screens. Horizontal strip: the same full-width single-column image, with a strip of latest articles (other than the lead article itself) below it that scrolls slowly and automatically, and can also be controlled manually with two arrow buttons; the \"Card Publication/Publication Column\" field is ignored in this layout. Minimal cover: like the floating card, except only the issue's cover and its title are shown — no description, no button. Featured Article Card + Publication Column: the lead article is shown as an image with a white info box (topic, title, summary) on its corner, next to a separate column for the publication's latest issue (no title — just the cover, summary, and button)."
+
+msgid "تیک‌تاک"
+msgstr "TikTok"
+
+msgid "جست‌وجوی آثار"
+msgstr "Search Works"
+
+msgid "جست‌وجوی اسناد حزب"
+msgstr "Search Party Documents"
+
+msgid "جست‌وجوی اطلاعیه‌ها"
+msgstr "Search Announcements"
+
+msgid "جست‌وجوی تراکت‌ها"
+msgstr "Search Leaflets"
+
+msgid "جست‌وجوی دسته‌ها"
+msgstr "Search Categories"
+
+msgid "جست‌وجوی شماره‌ها"
+msgstr "Search Issues"
+
+msgid "جست‌وجوی مجموعه‌ها"
+msgstr "Search Collections"
+
+msgid "جست‌وجوی موضوعات"
+msgstr "Search Topics"
+
+msgid "جست‌وجوی نسخه‌های هدر"
+msgstr "Search Header Versions"
+
+msgid "جست‌وجوی نسخه‌های هدر سایت"
+msgstr "Search Site Header Versions"
+
+msgid "جست‌وجوی نشریات"
+msgstr "Search Publications"
+
+msgid "جست‌وجوی کتاب‌ها"
+msgstr "Search Books"
+
+msgid "جست‌وجوی گزارش‌ها"
+msgstr "Search Reports"
+
+msgid "جست‌وجوی گزیده‌ها"
+msgstr "Search Picks"
+
+msgid "حذف"
+msgstr "Delete"
+
+msgid "حذف «%s» و همهٔ زیردسته‌های آن"
+msgstr "Delete \"%s\" and all its subcategories"
+
+msgid "حذف ردیف"
+msgstr "Delete Row"
+
+msgid "خالی‌گذاشتن این فیلد، این قابلیت را کاملاً غیرفعال می‌کند و wp-login.php دوباره مثل یک سایت وردپرسی معمولی کار خواهد کرد — راه بازگشت امن در صورت هر مشکلی."
+msgstr "Leaving this field empty completely disables this feature, and wp-login.php works again like an ordinary WordPress site — a safe way back if anything goes wrong."
+
+msgid "در توضیح متای صفحات انگلیسی که چکیدهٔ خاص خود را ندارند (مانند صفحهٔ اصلی) استفاده می‌شود. اگر خالی بماند، همان شعار فارسی سایت نشان داده می‌شود."
+msgstr "Used in the meta description of English pages that don't have their own excerpt (like the homepage). If left empty, the site's Persian tagline is shown instead."
+
+msgid "در حال استفاده از تصویر پیش‌فرض طراحی‌شده برای این بخش."
+msgstr "Currently using the default image designed for this section."
+
+msgid "در صورت خالی بودن، «شمارهٔ N» به‌جای آن نمایش داده می‌شود."
+msgstr "If left empty, \"Issue N\" is shown instead."
+
+msgid "در صورت خاموش بودن، هیچ صفحهٔ بارگذاری‌ای نمایش داده نمی‌شود و سایت دقیقاً مانند حالت عادی مرورگر — بدون هیچ افکت انتقالی — کار می‌کند. برای خاموش‌کردن کامل و آزمایشی این جلوه، همین گزینه کافی است؛ نیازی به حذف کد نیست."
+msgstr "When turned off, no loading screen is shown at all, and the site works exactly like a normal browser, with no transition effect. This one setting is enough to fully and reversibly turn this effect off — no need to remove any code."
+
+msgid "در صورت نیاز به نام مستعار به‌جای نام کاربری وردپرس، اینجا وارد کنید؛ اختیاری است."
+msgstr "If you need a pen name instead of the WordPress username, enter it here; optional."
+
+msgid "در عنوان تب مرورگر و اطلاعات اشتراک‌گذاری صفحات انگلیسی استفاده می‌شود. اگر خالی بماند، همان نام فارسی سایت نشان داده می‌شود."
+msgstr "Used in the browser tab title and share info of English pages. If left empty, the site's Persian name is shown instead."
+
+msgid "در مجموع %d مورد در این دسته و زیردسته‌های آن وجود دارد. با ادامه، دسته‌بندی آن‌ها برداشته می‌شود و این دسته و همهٔ زیردسته‌هایش برای همیشه حذف خواهند شد."
+msgstr "There are %d items in total across this category and its subcategories. Continuing will remove their categorization, and this category and all its subcategories will be permanently deleted."
+
+msgid "در مجموع %d مورد در این دسته و زیردسته‌های آن وجود دارد. با ادامه، همهٔ آن‌ها به «دسته‌بندی‌نشده» منتقل می‌شوند و این دسته و همهٔ زیردسته‌هایش برای همیشه حذف خواهند شد."
+msgstr "There are %d items in total across this category and its subcategories. Continuing will move all of them to \"Uncategorized\", and this category and all its subcategories will be permanently deleted."
+
+msgid "در چیدمان دوستونی و کارت شناور استفاده می‌شود؛ آخرین شمارهٔ این نشریه نمایش داده خواهد شد. در چیدمان تک‌ستونی نادیده گرفته می‌شود."
+msgstr "Used in the two-column and floating-card layouts; this publication's latest issue will be shown. Ignored in the single-column layout."
+
+msgid "درخواست نامعتبر است."
+msgstr "Invalid request."
+
+msgid "دستهٔ سند"
+msgstr "Document Category"
+
+msgid "دستهٔ مقصد معتبر نیست."
+msgstr "The destination category is not valid."
+
+msgid "دستهٔ گزیده"
+msgstr "Pick Category"
+
+msgid "دسته‌بندی‌نشده"
+msgstr "Uncategorized"
+
+msgid "دسته‌ها"
+msgstr "Categories"
+
+msgid "دسته‌های اسناد حزب"
+msgstr "Party Document Categories"
+
+msgid "دسته‌های گزیده"
+msgstr "Pick Categories"
+
+msgid "دوره"
+msgstr "Volume"
+
+msgid "دورهٔ اول"
+msgstr "Volume 1"
+
+msgid "دورهٔ دوم"
+msgstr "Volume 2"
+
+msgid "دورهٔ سوم"
+msgstr "Volume 3"
+
+msgid "دورهٔ چهارم"
+msgstr "Volume 4"
+
+msgid "دوستونی: کارت مقالهٔ ویژه + ستون نشریه"
+msgstr "Two Columns: Featured Article Card + Publication Column"
+
+msgid "ذخیره"
+msgstr "Save"
+
+msgid "راه نجات در صورت فراموشی نشانی:"
+msgstr "Rescue option if you forget the address:"
+
+msgid "راهنمای ویدیویی"
+msgstr "Video Guide"
+
+msgid "رمز عبور"
+msgstr "Password"
+
+msgid "رمز عبور صفحهٔ عمومی"
+msgstr "Public Page Password"
+
+msgid "رمز عبور نادرست است."
+msgstr "The password is incorrect."
+
+msgid "زبان"
+msgstr "Language"
+
+msgid "زبان این محتوا را مشخص کنید."
+msgstr "Set this content's language."
+
+msgid "زبان و نسخهٔ ترجمه"
+msgstr "Language & Translation Version"
+
+msgid "زبان پیشخان: "
+msgstr "Admin Language: "
+
+msgid "زیرعنوان"
+msgstr "Subtitle"
+
+msgid "ستون «بخش» فقط نمایشی است، نه موضوع واقعی مقاله."
+msgstr "The \"Section\" column is for display only, not the article's actual topic."
+
+msgid "سرعت انیمیشن"
+msgstr "Animation Speed"
+
+msgid "سرعت ضربان‌زدن لوگو و سه نقطهٔ زیر آن را تنظیم می‌کند. «متوسط» برای بیشتر سایت‌ها مناسب است؛ فقط در صورتی تغییر دهید که در بازدید واقعی سایت احساس کردید حرکت خیلی سریع یا خیلی کند به‌نظر می‌رسد — تغییر این گزینه چیز دیگری را در سایت دگرگون نمی‌کند."
+msgstr "Controls how fast the logo and the three dots beneath it pulse. \"Medium\" suits most sites; only change this if, on an actual site visit, the motion feels too fast or too slow — changing this setting affects nothing else on the site."
+
+msgid "سریع"
+msgstr "Fast"
+
+msgid "سند جدید"
+msgstr "New Document"
+
+msgid "سند حزب"
+msgstr "Party Document"
+
+msgid "سندی در زباله‌دان یافت نشد"
+msgstr "No documents found in Trash"
+
+msgid "سندی یافت نشد"
+msgstr "No documents found"
+
+msgid "سیگنال"
+msgstr "Signal"
+
+msgid "شبکه‌های اجتماعی"
+msgstr "Social Media"
+
+msgid "شعار سایت به انگلیسی"
+msgstr "Site Tagline in English"
+
+msgid "شمارهٔ ثبت یا سریال داخلی این سند را وارد کنید؛ اختیاری است."
+msgstr "Enter this document's registration or internal serial number; optional."
+
+msgid "شمارهٔ جدید"
+msgstr "New Issue"
+
+msgid "شمارهٔ سریال"
+msgstr "Serial Number"
+
+msgid "شمارهٔ شماره"
+msgstr "Issue Number"
+
+msgid "شمارهٔ صفحه"
+msgstr "Page Number"
+
+msgid "شمارهٔ نشریه"
+msgstr "Publication Issue"
+
+msgid "شمارهٔ پیاپی این نشریه را وارد کنید؛ مثلاً ۳۱."
+msgstr "Enter this publication's sequential issue number; e.g. 31."
+
+msgid "شماره‌ای در زباله‌دان یافت نشد"
+msgstr "No issues found in Trash"
+
+msgid "شماره‌ای یافت نشد"
+msgstr "No issues found"
+
+msgid "شماره‌های نشریه"
+msgstr "Publication Issues"
+
+msgid "شناسهٔ ویدیو از این آدرس قابل تشخیص نیست."
+msgstr "The video ID could not be detected from this address."
+
+msgid "صفحهٔ «موضوعات» — عنوان اصلی"
+msgstr "\"Topics\" Page — Main Title"
+
+msgid "صفحهٔ اصلی — عنوان بخش «اسناد حزب»"
+msgstr "Homepage — \"Party Documents\" Section Title"
+
+msgid "صفحهٔ اصلی — عنوان بخش «کتابخانه»"
+msgstr "Homepage — \"Library\" Section Title"
+
+msgid "صفحهٔ اصلی — عنوان بخش «گزارش»"
+msgstr "Homepage — \"Report\" Section Title"
+
+msgid "صفحهٔ اصلی — عنوان بخش موضوعات"
+msgstr "Homepage — Topics Section Title"
+
+msgid "صفحهٔ اصلی — پیوند «همهٔ موضوعات» کنار بخش تازه‌ترین"
+msgstr "Homepage — \"All Topics\" Link Next to the Latest Section"
+
+msgid "صفحهٔ مقاله — پیوند «موضوعات» در مسیر ناوبری"
+msgstr "Article Page — \"Topics\" Link in Breadcrumb"
+
+msgid "صفحه‌ای که هنگام بار شدن اولیهٔ سایت، جابه‌جایی بین صفحات، و جست‌وجو نمایش داده می‌شود — لوگوی سایت با یک ضربان ملایم، به‌همراه سه نقطهٔ زیر آن."
+msgstr "The screen shown while the site first loads, moves between pages, and searches — the site logo with a gentle pulse, plus three dots beneath it."
+
+msgid "عددی کوچک‌تر زودتر نمایش داده می‌شود. خالی یعنی آخر فهرست."
+msgstr "A smaller number shows earlier. Empty means last in the list."
+
+msgid "عنوان"
+msgstr "Title"
+
+msgid "عنوان اختصاصی (اختیاری)"
+msgstr "Custom Title (Optional)"
+
+msgid "عنوان صفحه به انگلیسی (اختیاری)"
+msgstr "Page Title in English (Optional)"
+
+msgid "عنوان ویدیو"
+msgstr "Video Title"
+
+msgid "غیرفعال"
+msgstr "Disabled"
+
+msgid "فارسی"
+msgstr "Persian"
+
+msgid "فایل PDF"
+msgstr "PDF File"
+
+msgid "فایل PDF این محتوا را از کتابخانهٔ رسانه انتخاب یا بارگذاری کنید."
+msgstr "Select or upload this content's PDF file from the Media Library."
+
+msgid "فعال"
+msgstr "Active"
+
+msgid "فعال‌سازی"
+msgstr "Activate"
+
+msgid "فعال‌سازی این نسخه، آن را در سراسر سایت نمایش می‌دهد و فعال بودن سایر نسخه‌های هدر سایت را خودکار غیرفعال می‌کند."
+msgstr "Activating this version shows it across the whole site, and automatically deactivates any other active site header version."
+
+msgid "فعال‌سازی این نسخه، آن را در صفحهٔ اصلی نمایش می‌دهد و فعال بودن سایر نسخه‌های هدر را خودکار غیرفعال می‌کند."
+msgstr "Activating this version shows it on the homepage, and automatically deactivates any other active header version."
+
+msgid "فقط برای صفحاتی لازم است که در هر دو زبان روی یک نشانی یکسان نمایش داده می‌شوند (مانند کتابخانه). اگر خالی بماند، همان عنوان فارسی در تب مرورگر نشان داده می‌شود."
+msgstr "Only needed for pages that show at the same address in both languages (like the Library). If left empty, the Persian title shows in the browser tab instead."
+
+msgid "فقط حروف لاتین، اعداد و خط تیره؛ مثلاً world یا labor. برای لینک این دسته در نسخهٔ انگلیسی استفاده می‌شود."
+msgstr "Latin letters, numbers, and hyphens only; e.g. world or labor. Used for this category's link in the English version."
+
+msgid "فهرست مطالب (اختیاری)"
+msgstr "Table of Contents (Optional)"
+
+msgid "فهرست ویدیوهای آموزشی داخلی (یوتیوب، خصوصی/فهرست‌نشده) — فقط برای مدیران سایت، در هیچ‌کجای سایت عمومی نمایش داده نمی‌شود."
+msgstr "List of internal training videos (YouTube, private/unlisted) — for site admins only, never shown anywhere on the public site."
+
+msgid "فهرست ویدیوهای آموزشی داخلی — فقط برای مدیران سایت."
+msgstr "List of internal training videos — for site admins only."
+
+msgid "فیس‌بوک"
+msgstr "Facebook"
+
+msgid "لوگوی صفحهٔ بارگذاری"
+msgstr "Loading-Screen Logo"
+
+msgid "لینک «EN / فارسی» را از سربرگ و منوی سایت پنهان کن"
+msgstr "Hide the \"EN / فارسی\" Link from the Site Header and Menu"
+
+msgid "لینکدین"
+msgstr "LinkedIn"
+
+msgid "ماستودون"
+msgstr "Mastodon"
+
+msgid "مترجم"
+msgstr "Translator"
+
+msgid "متن‌های رابط کاربری"
+msgstr "UI Text"
+
+msgid "متوسط (پیشنهادی)"
+msgstr "Medium (Recommended)"
+
+msgid "مثلاً ۱۲"
+msgstr "e.g. 12"
+
+msgid "مثلاً: sj-2026-access"
+msgstr "e.g.: sj-2026-access"
+
+msgid "مجموعه"
+msgstr "Collection"
+
+msgid "مجموعه‌ها"
+msgstr "Collections"
+
+msgid "محدودیت: این نام فعلاً در صفحهٔ عمومی نمایش داده نمی‌شود."
+msgstr "Note: this name is not currently shown anywhere on the public page."
+
+msgid "محدودیت: تنها فایل‌های PDF پذیرفته می‌شوند."
+msgstr "Note: only PDF files are accepted."
+
+msgid "مشاهدهٔ اثر"
+msgstr "View Work"
+
+msgid "مشاهدهٔ اطلاعیه"
+msgstr "View Announcement"
+
+msgid "مشاهدهٔ تراکت"
+msgstr "View Leaflet"
+
+msgid "مشاهدهٔ دسته"
+msgstr "View Category"
+
+msgid "مشاهدهٔ سند"
+msgstr "View Document"
+
+msgid "مشاهدهٔ شماره"
+msgstr "View Issue"
+
+msgid "مشاهدهٔ مجموعه"
+msgstr "View Collection"
+
+msgid "مشاهدهٔ موضوع"
+msgstr "View Topic"
+
+msgid "مشاهدهٔ نسخهٔ هدر"
+msgstr "View Header Version"
+
+msgid "مشاهدهٔ نسخهٔ هدر سایت"
+msgstr "View Site Header Version"
+
+msgid "مشاهدهٔ نشریه"
+msgstr "View Publication"
+
+msgid "مشاهدهٔ ویدیوها"
+msgstr "View Videos"
+
+msgid "مشاهدهٔ کتاب"
+msgstr "View Book"
+
+msgid "مشاهدهٔ گزارش"
+msgstr "View Report"
+
+msgid "مشاهدهٔ گزیده"
+msgstr "View Pick"
+
+msgid "مقالهٔ سرخط + ستون نشریه"
+msgstr "Lead Article + Publication Column"
+
+msgid "مقالهٔ سرخط + ستون نشریهٔ تمام‌عرض"
+msgstr "Lead Article + Full-Width Publication Column"
+
+msgid "مقالهٔ سرخط + نوار افقی آخرین مقالات"
+msgstr "Lead Article + Horizontal Strip of Latest Articles"
+
+msgid "مقالهٔ سرخط با کارت شناور روی تصویر"
+msgstr "Lead Article with Floating Card on Image"
+
+msgid "مقالهٔ سرخط با کاور مینیمال روی تصویر"
+msgstr "Lead Article with Minimal Cover on Image"
+
+msgid "منوی بازشو — عنوان بخش «بیشتر»"
+msgstr "Dropdown Menu — \"More\" Section Title"
+
+msgid "موضوع"
+msgstr "Topic"
+
+msgid "موضوعات"
+msgstr "Topics"
+
+msgid "موضوعات فرم تماس"
+msgstr "Contact Form Topics"
+
+msgid "موضوعات فرم تماس — نسخهٔ انگلیسی"
+msgstr "Contact Form Topics — English Version"
+
+msgid "نام انگلیسی"
+msgstr "English Name"
+
+msgid "نام سایت به انگلیسی"
+msgstr "Site Name in English"
+
+msgid "نام مترجم یا مترجمان این متن را وارد کنید."
+msgstr "Enter the translator(s)' name(s) for this text."
+
+msgid "نام مستعار نویسنده"
+msgstr "Author Pen Name"
+
+msgid "نام نویسنده یا نویسندگان اثر اصلی را وارد کنید."
+msgstr "Enter the name(s) of the original work's author(s)."
+
+msgid "نام نویسندهٔ اصلی این سند یا منبع را بنویسید؛ اختیاری است."
+msgstr "Write this document or source's original author's name; optional."
+
+msgid "نسخهٔ انگلیسی سایت"
+msgstr "English Version of the Site"
+
+msgid "نسخهٔ ترجمه"
+msgstr "Translation Version"
+
+msgid "نسخهٔ هدر"
+msgstr "Header Version"
+
+msgid "نسخهٔ هدر جدید"
+msgstr "New Header Version"
+
+msgid "نسخهٔ هدر سایت"
+msgstr "Site Header Version"
+
+msgid "نسخهٔ هدر سایت جدید"
+msgstr "New Site Header Version"
+
+msgid "نسخه‌ای در زباله‌دان یافت نشد"
+msgstr "No versions found in Trash"
+
+msgid "نسخه‌ای یافت نشد"
+msgstr "No versions found"
+
+msgid "نشانی ایمیلی که در پایین فرم تماس، برای پاسخگویی مستقیم مخاطبان، نمایش داده می‌شود."
+msgstr "The email address shown at the bottom of the contact form, for replying to visitors directly."
+
+msgid "نشانی صفحات شبکه‌های اجتماعی که در پاورقی و منوی سایت نمایش داده می‌شوند. هر شبکه‌ای که نشانی نداشته باشد، آیکونش در سایت اصلاً نمایش داده نمی‌شود — نیازی نیست همهٔ فیلدها پر شوند."
+msgstr "Addresses of the social-media pages shown in the site's footer and menu. Any network left without an address simply won't show its icon on the site — you don't need to fill in every field."
+
+msgid "نشانی ورود"
+msgstr "Login Address"
+
+msgid "نشانی ورود فعلی: %s — در هر زمان که احساس کردید لازم است (مثلاً پس از پایان همکاری یک برنامه‌نویس یا مدیر که این نشانی را می‌دانست)، همین‌جا نشانی را تغییر دهید؛ نشانی قبلی بلافاصله از کار می‌افتد."
+msgstr "Current login address: %s — change it here any time you feel it's needed (for example, after a developer or manager who knew this address stops working with you); the previous address stops working immediately."
+
+msgid "نشریات"
+msgstr "Publications"
+
+msgid "نشریه"
+msgstr "Publication"
+
+msgid "نشریهٔ کارت/ستون نشریه"
+msgstr "Card/Publication-Column Publication"
+
+msgid "نمایش در ترجمه"
+msgstr "Show in Translation"
+
+msgid "نمایش صفحهٔ بارگذاری در سراسر سایت"
+msgstr "Show Loading Screen Site-Wide"
+
+msgid "نمایش لینک تغییر زبان"
+msgstr "Show Language-Switch Link"
+
+msgid "نمونه"
+msgstr "Sample"
+
+msgid "نوشته‌های این فهرست فقط در PDF چاپ می‌شوند؛ همهٔ ستون‌ها اختیاری‌اند."
+msgstr "Items in this list only print in the PDF; all columns are optional."
+
+msgid "نوع چیدمان"
+msgstr "Layout Type"
+
+msgid "نویسنده"
+msgstr "Author"
+
+msgid "نویسنده / منبع"
+msgstr "Author / Source"
+
+msgid "نویسنده اصلی"
+msgstr "Original Author"
+
+msgid "هدر صفحهٔ اصلی"
+msgstr "Homepage Header"
+
+msgid "هدر و ناوبری سایت"
+msgstr "Site Header & Navigation"
+
+msgid "هدر پیش‌فرض (تک‌ستونی)"
+msgstr "Default Header (Single Column)"
+
+msgid "هدر پیش‌فرض (چیدمان فعلی)"
+msgstr "Default Header (Current Layout)"
+
+msgid "هر سطر یک گزینه برای فهرست کشویی «موضوع پیام» در فرم تماس است. سطرهای خالی نادیده گرفته می‌شوند."
+msgstr "Each line is one option for the \"Message Topic\" dropdown in the contact form. Empty lines are ignored."
+
+msgid "همان فهرست بالا، برای فرم تماس در نسخهٔ انگلیسی سایت. هر سطر یک گزینه."
+msgstr "The same list as above, for the contact form on the site's English version. One option per line."
+
+msgid "همهٔ آثار"
+msgstr "All Works"
+
+msgid "همهٔ اسناد"
+msgstr "All Documents"
+
+msgid "همهٔ اطلاعیه‌ها"
+msgstr "All Announcements"
+
+msgid "همهٔ تراکت‌ها"
+msgstr "All Leaflets"
+
+msgid "همهٔ دسته‌ها"
+msgstr "All Categories"
+
+msgid "همهٔ زبان‌ها"
+msgstr "All Languages"
+
+msgid "همهٔ شماره‌ها"
+msgstr "All Issues"
+
+msgid "همهٔ مجموعه‌ها"
+msgstr "All Collections"
+
+msgid "همهٔ موضوعات"
+msgstr "All Topics"
+
+msgid "همهٔ نسخه‌های هدر"
+msgstr "All Header Versions"
+
+msgid "همهٔ نسخه‌های هدر سایت"
+msgstr "All Site Header Versions"
+
+msgid "همهٔ نشریات"
+msgstr "All Publications"
+
+msgid "همهٔ کتاب‌ها"
+msgstr "All Books"
+
+msgid "همهٔ گزارش‌ها"
+msgstr "All Reports"
+
+msgid "همهٔ گزیده‌ها"
+msgstr "All Picks"
+
+msgid "هنوز ویدیویی افزوده نشده است."
+msgstr "No videos have been added yet."
+
+msgid "واتساپ"
+msgstr "WhatsApp"
+
+msgid "ورود"
+msgstr "Login"
+
+msgid "ورود امن"
+msgstr "Secure Login"
+
+msgid "وضعیت"
+msgstr "Status"
+
+msgid "ویرایش اثر"
+msgstr "Edit Work"
+
+msgid "ویرایش اطلاعیه"
+msgstr "Edit Announcement"
+
+msgid "ویرایش برچسب‌های کوتاه رابط کاربری سایت (مانند «تازه‌ترین»، «موضوعات») بدون نیاز به تغییر کد. هر فیلدی که خالی بماند، متن پیش‌فرض همان‌جا نمایش داده می‌شود."
+msgstr "Edit short site-UI labels (like \"Latest\", \"Topics\") without touching code. Any field left empty shows its default text instead."
+
+msgid "ویرایش تراکت"
+msgstr "Edit Leaflet"
+
+msgid "ویرایش دسته"
+msgstr "Edit Category"
+
+msgid "ویرایش سند"
+msgstr "Edit Document"
+
+msgid "ویرایش شماره"
+msgstr "Edit Issue"
+
+msgid "ویرایش مجموعه"
+msgstr "Edit Collection"
+
+msgid "ویرایش موضوع"
+msgstr "Edit Topic"
+
+msgid "ویرایش نسخهٔ هدر"
+msgstr "Edit Header Version"
+
+msgid "ویرایش نسخهٔ هدر سایت"
+msgstr "Edit Site Header Version"
+
+msgid "ویرایش نشریه"
+msgstr "Edit Publication"
+
+msgid "ویرایش کتاب"
+msgstr "Edit Book"
+
+msgid "ویرایش گزارش"
+msgstr "Edit Report"
+
+msgid "ویرایش گزیده"
+msgstr "Edit Pick"
+
+msgid "پاورقی و منوی بازشو — برچسب «موضوعات»"
+msgstr "Footer & Dropdown Menu — \"Topics\" Label"
+
+msgid "پرخواننده‌ترین"
+msgstr "Most Read"
+
+msgid "چیدمان با لوگو (پس‌زمینهٔ سفید)"
+msgstr "Logo Layout (White Background)"
+
+msgid "چیدمان با لوگو (پس‌زمینهٔ قرمز)"
+msgstr "Logo Layout (Red Background)"
+
+msgid "چیدمان با لوگو (گرادیان شعاعی)"
+msgstr "Logo Layout (Radial Gradient)"
+
+msgid "چیدمان دو ردیفه (نوار تیره + نوار قرمز)"
+msgstr "Two-Row Layout (Dark Bar + Red Bar)"
+
+msgid "چیدمان فعلی (نام‌بردهٔ متنی)"
+msgstr "Current Layout (Text Wordmark)"
+
+msgid "چیدمان فعلی: هدر کنونی سایت (نام‌بردهٔ متنی، پیوندهای ناوبری، جست‌وجو، منو). چیدمان با لوگو (پس‌زمینهٔ قرمز): همان هدر، با این تفاوت که به‌جای نام‌بردهٔ متنی، لوگوی سایت (از بخش نمایش ← شخصی‌سازی ← هویت سایت) نمایش داده می‌شود. چیدمان با لوگو (پس‌زمینهٔ سفید): دقیقاً همان چیدمانِ لوگو، با رنگ‌های معکوس — پس‌زمینه سفید و متن/آیکن‌ها قرمز؛ خودِ لوگو تغییر رنگ نمی‌کند. چیدمان با لوگو (گرادیان شعاعی): دقیقاً همان چیدمانِ لوگوی قرمز، با این تفاوت که پس‌زمینه از سفید در پشت لوگو به‌صورت شعاعی به همان قرمز می‌رسد؛ متن و آیکن‌ها همچنان سفید. چیدمان دو ردیفه: یک نوار تیرهٔ بالایی (جست‌وجو، پیوندهای کمکی، تاریخ، دکمهٔ منو) روی یک نوار پایینی با گرادیان قرمز (لوگو/پرچم، نام سایت، تاریخ)."
+msgstr "Current Layout: the site's current header (text wordmark, nav links, search, menu). Logo Layout (Red Background): same header, except instead of the text wordmark, the site logo is shown (from Appearance → Customize → Site Identity). Logo Layout (White Background): exactly the same logo layout, with colors reversed — white background, red text/icons; the logo itself doesn't change color. Logo Layout (Radial Gradient): exactly the same red logo layout, except the background goes from white behind the logo to that same red in a radial gradient; text and icons stay white. Two-Row Layout: a dark top bar (search, helper links, date, menu button) over a bottom bar with a red gradient (logo/flag, site name, date)."
+
+msgid "کتاب جدید"
+msgstr "New Book"
+
+msgid "کتاب کتابخانه"
+msgstr "Library Book"
+
+msgid "کتابخانه"
+msgstr "Library"
+
+msgid "کتابی در زباله‌دان یافت نشد"
+msgstr "No books found in Trash"
+
+msgid "کتابی یافت نشد"
+msgstr "No books found"
+
+msgid "کتاب‌های کتابخانه"
+msgstr "Library Books"
+
+msgid "گزارش"
+msgstr "Report"
+
+msgid "گزیده"
+msgstr "Pick"
+
+msgid "گزیدهٔ جدید"
+msgstr "New Pick"
+
+msgid "گزیده‌ای در زباله‌دان یافت نشد"
+msgstr "No picks found in Trash"
+
+msgid "گزیده‌ای یافت نشد"
+msgstr "No picks found"
+
+msgid "گزیده‌ها"
+msgstr "Picks"
+
+msgid "یوتیوب"
+msgstr "YouTube"
+
+msgid "یک برنامه‌نویس می‌تواند با دستور زیر (از طریق WP-CLI یا مستقیماً در پایگاه‌دادهٔ سایت) این تنظیم را حذف و دسترسی به wp-login.php را بازیابی کند:"
+msgstr "A developer can use the following command (via WP-CLI, or directly in the site's database) to remove this setting and restore access to wp-login.php:"
+
+msgid "— بدون بخش —"
+msgstr "— No Section —"
+
+msgid "— بدون پیوند —"
+msgstr "— No Link —"
+
+msgid "↑ دستهٔ مادر: %s"
+msgstr "↑ Parent Category: %s"
+

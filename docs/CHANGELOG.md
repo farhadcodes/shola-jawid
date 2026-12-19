@@ -16376,3 +16376,30 @@ real launch is Farhad's own step to take on the production site.
   never a site-wide one. This project's own untranslated admin strings
   (موضوعات, کتابخانه, metabox titles, etc.) still show Persian in English
   mode -- expected, that's Phase 2.
+
+## 2026-12-19 (2)
+- **Changed:** Phase 2 of
+  english-version/09-admin-interface-localization/00-plan.md --
+  translated the admin-only string gap (334 shola-core strings, 8
+  shola-jawid strings) and added them to the existing
+  shola-core-en_US.mo / theme en_US.mo files, merging with what was
+  already there (10 / 188 entries) rather than replacing it. Also
+  wrote a real .po source file for each domain for the first time --
+  neither existed before, only the compiled .mo, so there was no
+  editable catalog for a future translator to work from.
+- **Fixed (found during Phase 2, not a pre-existing known gap):** this
+  plugin's own translation-loading call
+  (load_theme_textdomain()/load_plugin_textdomain(), inside
+  load_translation_files()) was only ever wired to fire for front-end
+  /en/ requests -- it explicitly returned early for is_admin(), so no
+  amount of adding translations would ever have shown them in
+  wp-admin. Fixed by also calling load_translation_files() for admin
+  requests, at the same after_setup_theme hook (needed before init,
+  since register_post_type()'s own labels are built then). WordPress
+  core's own per-user locale (Phase 1) already picks the right
+  language per admin -- this just lets this project's own .mo files
+  ride along with it, same as core's own strings already did.
+  Verified live in both directions: English admin mode now shows
+  every CPT menu label, taxonomy submenu label, and the "Language &
+  Translation Version" sidebar box in English; Persian admin mode and
+  the public front end (both /fa and /en) are unaffected.

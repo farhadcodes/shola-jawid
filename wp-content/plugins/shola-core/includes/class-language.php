@@ -383,7 +383,31 @@ class Language {
 	 * @return void
 	 */
 	public static function maybe_switch_locale_for_english_request() {
-		if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_cron() ) {
+		if ( is_admin() ) {
+			/*
+			 * wp-admin's own locale already switches correctly per the
+			 * logged-in user's own `locale` preference -- that's
+			 * WordPress core's own doing (see get_admin_language()'s
+			 * docblock), never forced here. But WordPress only
+			 * auto-finds a *plugin's* own .mo file automatically, never
+			 * a theme's, and neither of this project's text domains
+			 * were ever wired into that on the admin side before
+			 * (found 2026-12-19, Phase 2 of
+			 * english-version/09-admin-interface-localization/: every
+			 * one of this plugin/theme's own admin strings stayed
+			 * Persian in English admin mode, no matter how many
+			 * translations were added, because this load call never
+			 * ran for wp-admin at all). Loading them here, at
+			 * after_setup_theme, runs before register_post_type()'s
+			 * labels get built at init -- the same timing reason the
+			 * front-end case below needs it at this exact hook, not
+			 * later.
+			 */
+			self::load_translation_files();
+			return;
+		}
+
+		if ( ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_cron() ) {
 			return;
 		}
 

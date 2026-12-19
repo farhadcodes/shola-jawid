@@ -10,9 +10,9 @@ Done until it's been verified live, not just coded.
 | 1 | One-time migration of existing `shcore_admin_language` values | Done | tested: carries 'en' over, retires old key, no-op on 2nd run |
 | 1 | Verify live: chrome + direction flip automatically | Done | English: dir="", lang="en-US", core menu (Dashboard/Posts/Add Post/...) in English. Persian: dir="rtl", lang="fa-IR", rtl body class |
 | 1 | Verify front end is unaffected either way | Done | public `get_locale()`/`is_rtl()` stayed fa_IR/true regardless of admin's own locale |
-| 2 | Inventory admin-only strings not yet translated | Not started | |
-| 2 | Translate inventoried strings | Not started | |
-| 2 | Add translations to `shola-core-en_US.mo` / theme `en_US.mo` | Not started | |
+| 2 | Inventory admin-only strings not yet translated | Done | token-based extractor found 334 untranslated `shola-core` strings, 8 `shola-jawid` strings |
+| 2 | Translate inventoried strings | Done | all 334 + 8 translated, verified exact key match + placeholder (%s/%d) consistency against the inventory before compiling |
+| 2 | Add translations to `shola-core-en_US.mo` / theme `en_US.mo` | Done | merged with the 10/188 pre-existing entries (344/196 total); also wrote real `.po` source files for both domains for the first time. **Found and fixed a real bug along the way**: `load_translation_files()` never ran in wp-admin at all (explicit `is_admin()` early-return) -- no translation would ever have shown up in admin regardless of how many strings were added. Fixed in `class-language.php`; verified live both directions (English admin: every CPT/taxonomy menu label + sidebar box now English; Persian admin + front end: unaffected). Commit pending. |
 | 3 | Audit admin-only CSS/JS for hardcoded left/right | Not started | |
 | 3 | Fix anything found | Not started | |
 | 4 | Verify: post | Not started | |
