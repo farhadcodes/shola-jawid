@@ -16307,3 +16307,13 @@ English single-post URL both returned `302` to the Persian home; the
 post-type and page sitemaps were re-fetched and contained zero `/en/`
 URLs. Reverted the setting back off afterward — turning it on for the
 real launch is Farhad's own step to take on the production site.
+
+## 2026-12-19
+- **Fixed:** the "hide the English switcher" setting now defaults to hidden
+  when uploaded to a site that has never touched it, instead of defaulting to
+  visible -- and a second bug was found where WordPress's own update_option()
+  silently refuses to persist a brand-new boolean-false option, which would
+  have made the setting appear to save but never actually take effect the
+  first time an admin unchecked it. Both fixed in class-language.php; found
+  and verified while preparing the deploy package for the production
+  handover, before any upload happened.

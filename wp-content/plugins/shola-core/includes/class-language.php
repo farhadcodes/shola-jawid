@@ -156,7 +156,8 @@ class Language {
 	 * @return bool
 	 */
 	public static function is_switcher_hidden() {
-		return (bool) get_option( self::HIDE_SWITCHER_OPTION, false );
+		// Defaults to hidden until someone explicitly unchecks the setting.
+		return (bool) get_option( self::HIDE_SWITCHER_OPTION, true );
 	}
 
 	/**
@@ -218,13 +219,18 @@ class Language {
 	 * @return void
 	 */
 	public static function register_hide_switcher_setting() {
+		// Makes sure a real row exists (default hidden) before the first
+		// save, so unchecking this box on a brand-new install actually
+		// sticks. See CHANGELOG for the WP core quirk this works around.
+		add_option( self::HIDE_SWITCHER_OPTION, true );
+
 		register_setting(
 			'shcore_language_settings',
 			self::HIDE_SWITCHER_OPTION,
 			array(
 				'type'              => 'boolean',
 				'sanitize_callback' => 'rest_sanitize_boolean',
-				'default'           => false,
+				'default'           => true,
 			)
 		);
 		register_setting(
