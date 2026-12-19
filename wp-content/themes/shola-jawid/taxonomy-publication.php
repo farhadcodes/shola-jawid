@@ -42,12 +42,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+$term       = get_queried_object();
+$shola_lang = \SholaCore\Language::current();
+
+/*
+ * A term hidden from this page's language (english-version/10-category-
+ * term-visibility/00-plan.md "نمایش در" field) redirects to that
+ * language's homepage instead of rendering -- same non-404 pattern
+ * already used for other hidden-content cases. Checked before
+ * get_header() so no output has started yet.
+ */
+if ( class_exists( '\SholaCore\Category_Manager' ) && ! \SholaCore\Category_Manager::term_matches_language( $term, $shola_lang ) ) {
+	wp_safe_redirect( home_url( 'en' === $shola_lang ? '/en/' : '/' ), 301 );
+	exit;
+}
+
 get_header();
 
-$term = get_queried_object();
-
 // Language-aware term name/link, not the raw Persian-only values.
-$shola_lang = \SholaCore\Language::current();
 $term_label = shola_get_term_label( $term, $shola_lang );
 $term_link  = shola_build_term_link_for_lang( $term, $shola_lang );
 $term_link  = $term_link ? $term_link : get_term_link( $term );

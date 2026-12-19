@@ -16506,3 +16506,65 @@ real launch is Farhad's own step to take on the production site.
   This closes out
   english-version/09-admin-interface-localization/00-plan.md --
   every phase (1 through 6) is now Done, see STATUS.md.
+
+## 2026-12-19 (6)
+- **Added:** Per-category language visibility --
+  english-version/10-category-term-visibility/00-plan.md, all 5
+  phases Done, see STATUS.md. New request from Farhad, 2026-12-19:
+  an organization's content may genuinely not exist in both languages
+  for a given category (e.g. a topic only ever covered in Persian),
+  so every managed taxonomy's (topic, collection,
+  party_document_category, report, publication,
+  editors_pick_category) Add/Edit term screen now has a "نمایش در"
+  ("Show in") dropdown -- هر دو زبان (default, unchanged) / فقط
+  فارسی / فقط انگلیسی -- stored as a new `shcore_term_visibility`
+  term-meta field, same pattern as the existing English name/slug
+  fields.
+  Deliberately a single three-way `<select>`, not two independent
+  checkboxes, so "hidden from both languages" is structurally
+  impossible rather than just discouraged.
+  Public-side enforcement: a new `Category_Manager::
+  term_matches_language()` helper is the one place this rule is
+  decided; a front-end-only `get_terms` filter
+  (`filter_hidden_terms_from_public_listing()`) strips an
+  excluded-language term from every existing get_terms()-based
+  listing (front-page.php's publication terms, taxonomy-publication.
+  php's دوره sub-terms, page-party-documents.php/taxonomy-
+  party_document_category.php's tiles, the collection/
+  party_document_category helpers in inc/template-tags.php) with
+  zero changes needed in any of them; a separate fix was needed in
+  `shola_get_ordered_term_slugs_from_menu()` (the engine behind the
+  Topics/Publications directory, footer, and dropdown menus) since it
+  resolves terms via get_term(), not get_terms(), so the generic
+  filter doesn't reach it. All 4 taxonomy-*.php archive templates now
+  redirect (301) to that language's homepage if the queried term is
+  hidden from it, checked before get_header() -- same non-404 pattern
+  already used elsewhere for hidden content.
+  Deliberately does NOT restrict wp-admin's own term list, Quick
+  Edit, dropdowns, or the block editor's own term picker -- an editor
+  must always be able to see and (knowingly) assign any term,
+  regardless of this setting; the filter is gated off entirely for
+  is_admin()/REST requests. Also does not restrict which terms an
+  editor can pick based on a post's own language -- out of scope per
+  the plan, an accepted limitation (a hidden-for-English term could
+  still technically be assigned to an English post; its archive link
+  just won't resolve for that language).
+  Verified live end to end on a real `topic` term (علم و هنر /
+  Science and Art, chosen since it carried zero real content): saved
+  `en`-only, confirmed it disappeared from the Persian "All Topics"
+  page while still showing correctly on the English one; confirmed
+  direct access to its Persian archive URL redirected to the Persian
+  homepage while its English archive rendered normally; confirmed
+  WordPress core's own taxonomy XML sitemap already excluded it from
+  the Persian context with no new sitemap-specific code required, per
+  Phase 4's verify-don't-assume approach. Reset the test term back to
+  its default (visible in both languages) once verification was
+  complete.
+  Updated docs/ADMIN-GUIDE-CONTENT-WORKFLOW.md with a new section 5
+  on the "نمایش در" field, explicit about it being a category-level
+  setting distinct from a post's own زبان field, and a matching
+  "common mistakes" entry; renumbered the guide's later sections
+  accordingly.
+  Approved by: Farhad, in this session (2026-12-19) -- "I think we
+  should have this capability in the system... this capability should
+  be on all categories."

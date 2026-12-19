@@ -650,6 +650,13 @@ function shola_get_publication_slugs_ordered() {
  * mistakenly add) are skipped rather than erroring, since this only feeds
  * display order — a stray item type just doesn't contribute a slug.
  *
+ * Skips a term whose "نمایش در" visibility setting excludes the
+ * current page's language (english-version/10-category-term-visibility/
+ * 00-plan.md) — this is the one place that check needs adding for this
+ * helper's own two callers, since `get_term()` here never goes through
+ * `get_terms()`, where `Category_Manager`'s own filter already handles
+ * it for every other listing.
+ *
  * @param string $location Registered nav menu location (see
  *                          register_nav_menus() in inc/setup.php).
  * @param string $taxonomy  Taxonomy slug to filter menu items by.
@@ -667,15 +674,21 @@ function shola_get_ordered_term_slugs_from_menu( $location, $taxonomy ) {
 		return array();
 	}
 
+	$lang = \SholaCore\Language::current();
+
 	$slugs = array();
 	foreach ( $menu_items as $item ) {
 		if ( 'taxonomy' !== $item->type || $taxonomy !== $item->object ) {
 			continue;
 		}
 		$term = get_term( $item->object_id, $taxonomy );
-		if ( $term && ! is_wp_error( $term ) ) {
-			$slugs[] = $term->slug;
+		if ( ! $term || is_wp_error( $term ) ) {
+			continue;
 		}
+		if ( class_exists( '\SholaCore\Category_Manager' ) && ! \SholaCore\Category_Manager::term_matches_language( $term, $lang ) ) {
+			continue;
+		}
+		$slugs[] = $term->slug;
 	}
 	return $slugs;
 }

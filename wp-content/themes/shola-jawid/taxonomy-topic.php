@@ -12,9 +12,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+$term = get_queried_object();
+
+/*
+ * A term hidden from this page's language (english-version/10-category-
+ * term-visibility/00-plan.md "نمایش در" field) redirects to that
+ * language's homepage instead of rendering -- same non-404 pattern
+ * already used for other hidden-content cases. Checked before
+ * get_header() so no output has started yet.
+ */
+if ( class_exists( '\SholaCore\Category_Manager' ) && ! \SholaCore\Category_Manager::term_matches_language( $term, \SholaCore\Language::current() ) ) {
+	wp_safe_redirect( home_url( 'en' === \SholaCore\Language::current() ? '/en/' : '/' ), 301 );
+	exit;
+}
+
 get_header();
 
-$term  = get_queried_object();
 $paged = max( 1, get_query_var( 'paged' ) );
 $sort  = sanitize_key( get_query_var( 'sort' ) );
 

@@ -186,6 +186,37 @@ class Category_Manager {
 		add_filter( 'wp_terms_checklist_args', array( __CLASS__, 'use_admin_language_checklist_walker' ) );
 
 		/*
+		 * Per-category language visibility (2026-12-19, Farhad's ask --
+		 * english-version/10-category-term-visibility/00-plan.md): not
+		 * every category has content in both languages, so a term can be
+		 * marked visible on only one of them. Same add/edit/save pattern
+		 * as the English name/slug fields just above, plus a single
+		 * front-end-only get_terms filter (not here -- see init()'s
+		 * closing lines below) that's the one enforcement point for
+		 * every listing already built on get_terms().
+		 */
+		add_action( 'init', array( __CLASS__, 'register_term_visibility_meta' ) );
+		foreach ( array_keys( self::MANAGED ) as $taxonomy ) {
+			add_action( "{$taxonomy}_add_form_fields", array( __CLASS__, 'render_term_visibility_add_field' ) );
+			add_action( "{$taxonomy}_edit_form_fields", array( __CLASS__, 'render_term_visibility_edit_field' ) );
+			add_action( "created_{$taxonomy}", array( __CLASS__, 'save_term_visibility' ) );
+			add_action( "edited_{$taxonomy}", array( __CLASS__, 'save_term_visibility' ) );
+		}
+		/*
+		 * Gated to the public front end only -- is_admin() covers the
+		 * classic term-list screens/dropdowns, and REST_REQUEST covers
+		 * the block editor's own term picker, both deliberately: an
+		 * editor must always see every term to manage it, per this
+		 * plan's own "What this does NOT change" section. Priority 10,
+		 * default args -- this runs on every get_terms() call already in
+		 * the theme (front-page.php, taxonomy-publication.php,
+		 * page-party-documents.php, the collection/party_document_category
+		 * helpers in inc/template-tags.php) and on core's own sitemap
+		 * taxonomy provider, with zero changes needed in any of them.
+		 */
+		add_filter( 'get_terms', array( __CLASS__, 'filter_hidden_terms_from_public_listing' ), 10, 2 );
+
+		/*
 		 * Two more core paths render a managed taxonomy's term name
 		 * without ever going through a walker at all -- found live
 		 * 2026-12-19 (Phase 4): the classic checklist's own "Most Used"
@@ -619,6 +650,172 @@ class Category_Manager {
 				update_term_meta( $term_id, 'shcore_term_slug_en', $slug_en );
 			}
 		}
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* نمایش در — per-category language visibility.                        */
+	/* english-version/10-category-term-visibility/00-plan.md              */
+	/* ------------------------------------------------------------------ */
+
+	/**
+	 * Registers `shcore_term_visibility` on every managed taxonomy. Empty
+	 * string (the default for every existing term, unchanged) means
+	 * "visible on both languages" -- only `fa` or `en` restrict it.
+	 *
+	 * @return void
+	 */
+	public static function register_term_visibility_meta() {
+		$auth_callback = function () {
+			return current_user_can( 'manage_categories' );
+		};
+
+		foreach ( array_keys( self::MANAGED ) as $taxonomy ) {
+			register_term_meta(
+				$taxonomy,
+				'shcore_term_visibility',
+				array(
+					'type'              => 'string',
+					'single'            => true,
+					'show_in_rest'      => true,
+					'sanitize_callback' => array( __CLASS__, 'sanitize_term_visibility' ),
+					'auth_callback'     => $auth_callback,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Restricts `shcore_term_visibility` to one of its three valid values
+	 * -- anything else (a stray value from a malformed request) silently
+	 * falls back to "both languages", the safest default, rather than
+	 * saving something `term_matches_language()` wouldn't recognize.
+	 *
+	 * @param mixed $value Raw value being saved.
+	 * @return string
+	 */
+	public static function sanitize_term_visibility( $value ) {
+		return in_array( $value, array( 'fa', 'en' ), true ) ? $value : '';
+	}
+
+	/**
+	 * "نمایش در" select field on the "Add New Term" screen -- same
+	 * `<div class="form-field">` convention as the English name/slug
+	 * fields just above.
+	 *
+	 * @return void
+	 */
+	public static function render_term_visibility_add_field() {
+		?>
+		<div class="form-field">
+			<label for="shcore-term-visibility"><?php esc_html_e( 'نمایش در', 'shola-core' ); ?></label>
+			<select name="shcore_term_visibility" id="shcore-term-visibility">
+				<option value=""><?php esc_html_e( 'هر دو زبان', 'shola-core' ); ?></option>
+				<option value="fa"><?php esc_html_e( 'فقط فارسی', 'shola-core' ); ?></option>
+				<option value="en"><?php esc_html_e( 'فقط انگلیسی', 'shola-core' ); ?></option>
+			</select>
+			<p><?php esc_html_e( 'اگر این دسته محتوایی فقط در یک زبان دارد، همان زبان را انتخاب کنید. این دسته در زبان دیگر، در هیچ‌جای سایت عمومی نمایش داده نمی‌شود.', 'shola-core' ); ?></p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * "نمایش در" select field on the term "Edit" screen -- same
+	 * `<tr class="form-field">` convention as the English name/slug
+	 * fields just above.
+	 *
+	 * @param \WP_Term $term Term being edited.
+	 * @return void
+	 */
+	public static function render_term_visibility_edit_field( $term ) {
+		$visibility = get_term_meta( $term->term_id, 'shcore_term_visibility', true );
+		?>
+		<tr class="form-field">
+			<th scope="row"><label for="shcore-term-visibility"><?php esc_html_e( 'نمایش در', 'shola-core' ); ?></label></th>
+			<td>
+				<select name="shcore_term_visibility" id="shcore-term-visibility">
+					<option value="" <?php selected( $visibility, '' ); ?>><?php esc_html_e( 'هر دو زبان', 'shola-core' ); ?></option>
+					<option value="fa" <?php selected( $visibility, 'fa' ); ?>><?php esc_html_e( 'فقط فارسی', 'shola-core' ); ?></option>
+					<option value="en" <?php selected( $visibility, 'en' ); ?>><?php esc_html_e( 'فقط انگلیسی', 'shola-core' ); ?></option>
+				</select>
+				<p class="description"><?php esc_html_e( 'اگر این دسته محتوایی فقط در یک زبان دارد، همان زبان را انتخاب کنید. این دسته در زبان دیگر، در هیچ‌جای سایت عمومی نمایش داده نمی‌شود.', 'shola-core' ); ?></p>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * Saves the visibility field on both create and edit -- same
+	 * `created_{$taxonomy}`/`edited_{$taxonomy}` pairing as
+	 * save_term_translation() above.
+	 *
+	 * @param int $term_id Term ID.
+	 * @return void
+	 */
+	public static function save_term_visibility( $term_id ) {
+		if ( ! current_user_can( 'manage_categories' ) || ! isset( $_POST['shcore_term_visibility'] ) ) {
+			return;
+		}
+
+		$visibility = self::sanitize_term_visibility( wp_unslash( $_POST['shcore_term_visibility'] ) );
+		if ( '' === $visibility ) {
+			delete_term_meta( $term_id, 'shcore_term_visibility' );
+		} else {
+			update_term_meta( $term_id, 'shcore_term_visibility', $visibility );
+		}
+	}
+
+	/**
+	 * Whether a term should be visible to a given language -- the one
+	 * place this rule is decided, so every enforcement point below (the
+	 * get_terms filter, the menu-slug helper, the archive-page redirect)
+	 * reads the same logic.
+	 *
+	 * @param \WP_Term|int $term Term object or ID.
+	 * @param string       $lang 'fa' or 'en'.
+	 * @return bool
+	 */
+	public static function term_matches_language( $term, $lang ) {
+		$term_id    = is_object( $term ) ? $term->term_id : (int) $term;
+		$visibility = get_term_meta( $term_id, 'shcore_term_visibility', true );
+		return '' === $visibility || $lang === $visibility;
+	}
+
+	/**
+	 * The one enforcement point for every `get_terms()`-based listing in
+	 * the theme -- strips out a managed-taxonomy term whose visibility
+	 * excludes the current page's language. Gated to the public front end
+	 * only: wp-admin's own term screens/dropdowns and the block editor's
+	 * REST term picker must keep showing every term regardless, per this
+	 * plan's own "What this does NOT change" section, so editors can
+	 * always manage (or knowingly assign) a hidden term.
+	 *
+	 * @param \WP_Term[] $terms      Terms get_terms() is about to return.
+	 * @param string[]   $taxonomies Taxonomies queried.
+	 * @return \WP_Term[]
+	 */
+	public static function filter_hidden_terms_from_public_listing( $terms, $taxonomies ) {
+		if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || empty( $terms ) || ! is_array( $terms ) ) {
+			return $terms;
+		}
+
+		$managed = array_intersect( $taxonomies, array_keys( self::MANAGED ) );
+		if ( empty( $managed ) ) {
+			return $terms;
+		}
+
+		$lang = Language::current();
+
+		return array_values(
+			array_filter(
+				$terms,
+				function ( $term ) use ( $managed, $lang ) {
+					if ( ! is_object( $term ) || ! in_array( $term->taxonomy, $managed, true ) ) {
+						return true;
+					}
+					return self::term_matches_language( $term, $lang );
+				}
+			)
+		);
 	}
 
 	/* ------------------------------------------------------------------ */

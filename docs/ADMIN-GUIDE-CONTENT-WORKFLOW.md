@@ -101,7 +101,34 @@ was probably left on فارسی by mistake.
 
 ---
 
-## 5. The "is the English site public yet" switch — who touches it, and when
+## 5. Category/topic visibility — "نمایش در" (a category setting, not a post setting)
+
+This is a different, separate switch from a post's own **زبان** field — it lives on
+the **category itself** (Topics, Library's categories, Party Documents' categories,
+etc.), not on any individual article.
+
+Categories are normally shared — one "World" topic works for both the Persian and
+the English site. But sometimes a category genuinely only has content in one
+language (e.g. a topic your organization only covers in Persian). For exactly that
+case, every category's Add/Edit screen has a **"نمایش در"** ("Show in") dropdown with
+three options:
+
+- **هر دو زبان** (both languages) — the default, unchanged behavior.
+- **فقط فارسی** (Persian only) — this category disappears from every English page
+  (All Topics, footer, menus) — a visitor going directly to its English URL is sent
+  to the English homepage instead.
+- **فقط انگلیسی** (English only) — same thing in reverse.
+
+**Important:** this only hides the category from the *public* site in the excluded
+language. In wp-admin, every editor always sees every category, in both admin
+languages, no matter what this is set to — so you can still (knowingly) file an
+English post under a Persian-only category if you really mean to. The dropdown
+doesn't stop that; it's your team's judgment call, same as picking the right زبان
+field on a post.
+
+---
+
+## 6. The "is the English site public yet" switch — who touches it, and when
 
 Under **Settings → نسخهٔ انگلیسی سایت**, there's one checkbox:
 **"لینک «EN / فارسی» را از سربرگ و منوی سایت پنهان کن"** ("hide the EN/Persian
@@ -119,7 +146,7 @@ in, no action needed there unless the tagline is ever updated.
 
 ---
 
-## 6. Common mistakes to call out explicitly in the video
+## 7. Common mistakes to call out explicitly in the video
 
 - **Writing English content but forgetting to change زبان from فارسی.** This is the
   single most likely mistake — always the first thing to check if an English piece
@@ -137,10 +164,13 @@ in, no action needed there unless the tagline is ever updated.
   does not, by itself, publish anything in English. You still have to set that
   specific post's own **زبان** field and publish it. Two separate switches, on
   purpose: one is your personal preference, the other is what a visitor sees.
+- **Confusing a category's "نمایش در" (§5) with a post's own زبان field.** The
+  category setting hides the *category* from one language's public pages; it has no
+  effect on which language an individual article is filed under.
 
 ---
 
-## 7. Suggested video structure (timing is a guide, not a rule)
+## 8. Suggested video structure (timing is a guide, not a rule)
 
 1. **(1 min)** The one-sentence explanation from §0 — one site, one language field.
 2. **(1–2 min)** The admin-bar language switch (§1) — flip it live on screen so the
@@ -149,7 +179,8 @@ in, no action needed there unless the tagline is ever updated.
 3. **(2 min)** Publish a Persian article start to finish — establish the familiar baseline.
 4. **(4–5 min)** Publish an English article start to finish (§3) — this is the core of the video. Zoom in on the زبان dropdown and نسخهٔ ترجمه dropdown specifically; these are the two fields that matter.
 5. **(1 min)** Click View Post, check the `/en/` URL (§4).
-6. **(2 min)** Show Settings → نسخهٔ انگلیسی سایت, explain the hide/unhide switch and when to use it (§5).
-7. **(1–2 min)** Quick recap of the "common mistakes" list (§6) as a closing checklist.
+6. **(1–2 min)** A category's "نمایش در" setting (§5) — when a category only has content in one language.
+7. **(2 min)** Show Settings → نسخهٔ انگلیسی سایت, explain the hide/unhide switch and when to use it (§6).
+8. **(1–2 min)** Quick recap of the "common mistakes" list (§7) as a closing checklist.
 
 Total: roughly 12–15 minutes — long enough to be thorough, short enough that the team will actually watch it in one sitting.
