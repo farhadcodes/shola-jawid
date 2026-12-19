@@ -16339,3 +16339,22 @@ real launch is Farhad's own step to take on the production site.
   decision an editor should make, but it was buried several scrolls
   down. Single-select dropdown + server-side sanitize_language()
   already guaranteed exactly one language at a time; unchanged.
+
+
+## 2026-12-19 (4)
+- **Changed:** the موضوعات/گزارش/مجموعه/نشریات/دسته‌بندی term checklist
+  (and the party_document_category classic checklist) now shows each
+  term's English label, not its Persian name, while the editor's own
+  admin-language preference is English. Farhad found live that writing
+  an English post still showed an all-Persian category list and called
+  it unprofessional/confusing -- agreed. Two hooks: rest_prepare_
+  {taxonomy} for the block editor's own REST-backed panel (every
+  managed taxonomy has show_in_rest => true), plus a
+  Walker_Category_Checklist subclass (new
+  class-admin-language-checklist-walker.php) via the existing
+  wp_terms_checklist_args filter for party_document_category, which
+  class-taxonomies.php deliberately keeps on the classic checklist.
+  Falls back to the Persian name untouched when a term has no English
+  label yet, same rule as the public-facing shola_get_term_label().
+  Verified live both directions (admin language fa vs en) with no
+  change to the Persian editing experience.

@@ -167,7 +167,67 @@ class Category_Manager {
 			add_action( "{$taxonomy}_edit_form_fields", array( __CLASS__, 'render_term_translation_edit_fields' ) );
 			add_action( "created_{$taxonomy}", array( __CLASS__, 'save_term_translation' ) );
 			add_action( "edited_{$taxonomy}", array( __CLASS__, 'save_term_translation' ) );
+
+			/*
+			 * Show the English label, not the Persian one, in the term
+			 * picker while an editor is working in English (2026-12-19) —
+			 * Farhad found live that writing an English post still showed
+			 * a Persian-only موضوعات checklist, which he rightly called
+			 * confusing. Two hooks because these taxonomies render two
+			 * different ways: `rest_prepare_{$taxonomy}` covers the block
+			 * editor's own REST-backed panel (every taxonomy here has
+			 * show_in_rest => true); the checklist walker below covers
+			 * `party_document_category`, which class-taxonomies.php swaps
+			 * back to the classic PHP checklist on purpose (see its own
+			 * comment) and so never reaches the REST hook at all.
+			 */
+			add_filter( "rest_prepare_{$taxonomy}", array( __CLASS__, 'translate_rest_term_name_for_admin_language' ), 10, 2 );
 		}
+		add_filter( 'wp_terms_checklist_args', array( __CLASS__, 'use_admin_language_checklist_walker' ) );
+	}
+
+	/**
+	 * Swaps a managed taxonomy's REST term `name` for its stored English
+	 * label while the current user's admin-language preference
+	 * (`Language::get_admin_language()`) is English — this is what the
+	 * block editor's own term-selector panel actually renders from, for
+	 * every taxonomy here (all registered with `show_in_rest => true`).
+	 * Falls back to the Persian name untouched when no English label has
+	 * been filled in yet, same as the public-facing `shola_get_term_label()`
+	 * fallback in the theme.
+	 *
+	 * @param \WP_REST_Response $response REST response for one term.
+	 * @param \WP_Term          $term     Term being prepared.
+	 * @return \WP_REST_Response
+	 */
+	public static function translate_rest_term_name_for_admin_language( $response, $term ) {
+		if ( 'en' !== Language::get_admin_language() ) {
+			return $response;
+		}
+
+		$name_en = get_term_meta( $term->term_id, 'shcore_term_name_en', true );
+		if ( '' !== $name_en ) {
+			$response->data['name'] = $name_en;
+		}
+
+		return $response;
+	}
+
+	/**
+	 * Points the classic term checklist (`wp_terms_checklist()`) at
+	 * `Admin_Language_Checklist_Walker` for this plugin's own managed
+	 * taxonomies only — same English-label swap as the REST filter above,
+	 * for the one taxonomy (`party_document_category`) that still uses
+	 * the classic checklist instead of the block editor's REST panel.
+	 *
+	 * @param array $args Args as passed to wp_terms_checklist().
+	 * @return array
+	 */
+	public static function use_admin_language_checklist_walker( $args ) {
+		if ( isset( $args['taxonomy'] ) && array_key_exists( $args['taxonomy'], self::MANAGED ) ) {
+			$args['walker'] = new Admin_Language_Checklist_Walker();
+		}
+		return $args;
 	}
 
 	/* ------------------------------------------------------------------ */
