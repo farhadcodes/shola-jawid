@@ -5,11 +5,11 @@ Done until it's been verified live, not just coded.
 
 | Phase | Step | Status | Notes |
 |---|---|---|---|
-| 1 | Swap `get_admin_language()` to read the real WP `locale` field | Not started | |
-| 1 | Swap `handle_admin_language_switch()` to write the real `locale` field | Not started | |
-| 1 | One-time migration of existing `shcore_admin_language` values | Not started | |
-| 1 | Verify live: chrome + direction flip automatically | Not started | |
-| 1 | Verify front end is unaffected either way | Not started | |
+| 1 | Swap `get_admin_language()` to read the real WP `locale` field | Done | commit `d3fca4c` |
+| 1 | Swap `handle_admin_language_switch()` to write the real `locale` field | Done | commit `d3fca4c` |
+| 1 | One-time migration of existing `shcore_admin_language` values | Done | tested: carries 'en' over, retires old key, no-op on 2nd run |
+| 1 | Verify live: chrome + direction flip automatically | Done | English: dir="", lang="en-US", core menu (Dashboard/Posts/Add Post/...) in English. Persian: dir="rtl", lang="fa-IR", rtl body class |
+| 1 | Verify front end is unaffected either way | Done | public `get_locale()`/`is_rtl()` stayed fa_IR/true regardless of admin's own locale |
 | 2 | Inventory admin-only strings not yet translated | Not started | |
 | 2 | Translate inventoried strings | Not started | |
 | 2 | Add translations to `shola-core-en_US.mo` / theme `en_US.mo` | Not started | |
