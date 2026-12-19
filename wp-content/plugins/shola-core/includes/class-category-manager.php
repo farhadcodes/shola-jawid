@@ -184,6 +184,41 @@ class Category_Manager {
 			add_filter( "rest_prepare_{$taxonomy}", array( __CLASS__, 'translate_rest_term_name_for_admin_language' ), 10, 2 );
 		}
 		add_filter( 'wp_terms_checklist_args', array( __CLASS__, 'use_admin_language_checklist_walker' ) );
+
+		/*
+		 * Two more core paths render a managed taxonomy's term name
+		 * without ever going through a walker at all -- found live
+		 * 2026-12-19 (Phase 4): the classic checklist's own "Most Used"
+		 * tab (wp_popular_terms_checklist(), wp-admin/includes/
+		 * template.php) and the "+ Add Category" box's parent-term
+		 * dropdown (wp_dropdown_categories()) both just run the name
+		 * through this filter directly, with no term ID in the filter's
+		 * own arguments to look up meta by. Scoped to admin + English
+		 * admin-language only, so it can never reach front-end category
+		 * display (get_the_category_list() uses this same filter).
+		 */
+		add_filter( 'the_category', array( __CLASS__, 'translate_the_category_name_for_admin_language' ) );
+
+		/*
+		 * The "+ Add Category" box's own "Parent Category:" dropdown
+		 * (wp_dropdown_categories(), via Walker_CategoryDropdown) is a
+		 * third core path again, going through neither of the two
+		 * filters above -- it's `list_cats`, which conveniently passes
+		 * the term object itself, so this one can look up by term ID
+		 * directly instead of matching by name.
+		 */
+		add_filter( 'list_cats', array( __CLASS__, 'translate_list_cats_name_for_admin_language' ), 10, 2 );
+
+		/*
+		 * The main term-listing screen itself (Topics -> wp-admin,
+		 * WP_Terms_List_Table::column_name()) is a fourth core path --
+		 * found live 2026-12-19, same Phase 4 pass: every one of the
+		 * three paths above is a side panel or dropdown, but the actual
+		 * table of terms (the thing an editor spends the most time
+		 * looking at) was still unaffected by any of them. `term_name`
+		 * also hands over the term object, like `list_cats` above.
+		 */
+		add_filter( 'term_name', array( __CLASS__, 'translate_term_name_for_admin_language' ), 10, 2 );
 	}
 
 	/**
@@ -220,14 +255,112 @@ class Category_Manager {
 	 * for the one taxonomy (`party_document_category`) that still uses
 	 * the classic checklist instead of the block editor's REST panel.
 	 *
+	 * Only steps in when nothing already set a walker: found live
+	 * 2026-12-19 (Phase 4 of
+	 * english-version/09-admin-interface-localization/) that this was
+	 * unconditionally overwriting `Term_Radio_Walker`
+	 * (class-term-radio-walker.php's own single-select radio UI for
+	 * `issue`'s `publication` field) with this checkbox walker instead —
+	 * silently turning that picker from single-select back into
+	 * multi-select, the exact bug it exists to prevent. `Term_Radio_Walker`
+	 * now does its own English-label swap directly instead.
+	 *
 	 * @param array $args Args as passed to wp_terms_checklist().
 	 * @return array
 	 */
 	public static function use_admin_language_checklist_walker( $args ) {
-		if ( isset( $args['taxonomy'] ) && array_key_exists( $args['taxonomy'], self::MANAGED ) ) {
+		if ( empty( $args['walker'] ) && isset( $args['taxonomy'] ) && array_key_exists( $args['taxonomy'], self::MANAGED ) ) {
 			$args['walker'] = new Admin_Language_Checklist_Walker();
 		}
 		return $args;
+	}
+
+	/**
+	 * English-label swap for the two core admin paths that render a term
+	 * name with no term ID available to look up meta by (see the
+	 * `the_category` registration in init() for which two). Builds one
+	 * name => English-label map, across every managed taxonomy's terms,
+	 * the first time it's needed per request rather than querying per
+	 * call -- this filter can fire many times in one page load (once per
+	 * term in a dropdown or popular-terms list).
+	 *
+	 * @param string $name Term name as WordPress core is about to render it.
+	 * @return string
+	 */
+	public static function translate_the_category_name_for_admin_language( $name ) {
+		if ( ! is_admin() || 'en' !== Language::get_admin_language() ) {
+			return $name;
+		}
+
+		static $name_en_by_name = null;
+		if ( null === $name_en_by_name ) {
+			$name_en_by_name = array();
+			foreach ( array_keys( self::MANAGED ) as $taxonomy ) {
+				$terms = get_terms(
+					array(
+						'taxonomy'   => $taxonomy,
+						'hide_empty' => false,
+					)
+				);
+				if ( is_wp_error( $terms ) ) {
+					continue;
+				}
+				foreach ( $terms as $term ) {
+					$name_en = get_term_meta( $term->term_id, 'shcore_term_name_en', true );
+					if ( '' !== $name_en ) {
+						$name_en_by_name[ $term->name ] = $name_en;
+					}
+				}
+			}
+		}
+
+		return isset( $name_en_by_name[ $name ] ) ? $name_en_by_name[ $name ] : $name;
+	}
+
+	/**
+	 * English-label swap for `wp_dropdown_categories()`'s own
+	 * `list_cats` filter, which unlike `the_category` above already
+	 * hands over the full term object -- a direct term-meta lookup, no
+	 * name-matching needed.
+	 *
+	 * @param string   $name Term name as WordPress core is about to render it.
+	 * @param \WP_Term $term Term object.
+	 * @return string
+	 */
+	public static function translate_list_cats_name_for_admin_language( $name, $term ) {
+		if ( ! is_admin() || 'en' !== Language::get_admin_language() || ! array_key_exists( $term->taxonomy, self::MANAGED ) ) {
+			return $name;
+		}
+
+		$name_en = get_term_meta( $term->term_id, 'shcore_term_name_en', true );
+		return '' !== $name_en ? $name_en : $name;
+	}
+
+	/**
+	 * English-label swap for the main Topics/etc. term-listing screen
+	 * (`WP_Terms_List_Table::column_name()`'s own `term_name` filter).
+	 * That filter hands over the name already padded with
+	 * `&#8212; &#8212; ` for each level of hierarchy depth -- replacing
+	 * only the trailing, unpadded portion (whose length is always the
+	 * untouched `$term->name`'s own length) keeps that padding intact
+	 * instead of guessing at it.
+	 *
+	 * @param string   $padded_name Term name, prefixed with hierarchy padding.
+	 * @param \WP_Term $term        Term object.
+	 * @return string
+	 */
+	public static function translate_term_name_for_admin_language( $padded_name, $term ) {
+		if ( ! is_admin() || 'en' !== Language::get_admin_language() || ! array_key_exists( $term->taxonomy, self::MANAGED ) ) {
+			return $padded_name;
+		}
+
+		$name_en = get_term_meta( $term->term_id, 'shcore_term_name_en', true );
+		if ( '' === $name_en ) {
+			return $padded_name;
+		}
+
+		$prefix_length = strlen( $padded_name ) - strlen( $term->name );
+		return substr( $padded_name, 0, max( 0, $prefix_length ) ) . $name_en;
 	}
 
 	/* ------------------------------------------------------------------ */

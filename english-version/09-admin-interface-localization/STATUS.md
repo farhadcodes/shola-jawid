@@ -15,16 +15,17 @@ Done until it's been verified live, not just coded.
 | 2 | Add translations to `shola-core-en_US.mo` / theme `en_US.mo` | Done | merged with the 10/188 pre-existing entries (344/196 total); also wrote real `.po` source files for both domains for the first time. **Found and fixed a real bug along the way**: `load_translation_files()` never ran in wp-admin at all (explicit `is_admin()` early-return) -- no translation would ever have shown up in admin regardless of how many strings were added. Fixed in `class-language.php`; verified live both directions (English admin: every CPT/taxonomy menu label + sidebar box now English; Persian admin + front end: unaffected). Commit pending. |
 | 3 | Audit admin-only CSS/JS for hardcoded left/right | Done | checked every admin CSS/JS file: `shola-core/admin/css/{meta-boxes,video-guide}.css`, `shola-core/admin/js/*.js` (4 files), `shola-jawid/assets/css/login.css`, `shola-jawid/assets/js/admin-{jalali-months,quickedit-jalali}.js`, plus every inline `<style>`/`style=""`/`wp_add_inline_style()` in admin-rendering PHP. All already use logical properties (`padding-inline`, `margin-block`, `inset-inline-end`, etc.) or direction-agnostic layout (flex/grid/native table bidi) |
 | 3 | Fix anything found | Done | nothing needed fixing — one explicit non-issue noted: `login.css`'s RTL-only grid-column comments are correct as-is, since wp-login.php renders pre-authentication, before any per-user locale (Phase 1) is known, so it can't and shouldn't flip with the admin-language switch |
-| 4 | Verify: post | Not started | |
-| 4 | Verify: issue | Not started | |
-| 4 | Verify: document | Not started | |
-| 4 | Verify: party_publication | Not started | |
-| 4 | Verify: party_document | Not started | |
-| 4 | Verify: leaflet | Not started | |
-| 4 | Verify: editors_pick | Not started | |
-| 4 | Verify: announcement | Not started | |
-| 4 | Verify: page | Not started | |
-| 4 | Verify: taxonomy/settings screens | Not started | |
+| 4 | Verify: post | Done | metabox-level fields all English; found + fixed primary-topic.js sidebar panel (wp.i18n pipeline, separate from Phase 2's PHP `.mo` files -- `wp_set_script_translations()` was never called) |
+| 4 | Verify: issue | Done | "Issue Information" panel clean; found + fixed a real Phase-2 regression on the Publications picker (see Notes column of the row below) |
+| 4 | Verify: document | Done | "Document Information" panel clean, no issues |
+| 4 | Verify: party_publication | Done | "Work Information" panel clean, no issues |
+| 4 | Verify: party_document | Done | "Document Information" panel clean; found + fixed "Most Used" tab + "Parent Category" dropdown on the classic checklist still showing Persian term names (two core paths the Phase-2 walker/REST fixes don't cover) |
+| 4 | Verify: leaflet | Done | "Language & Translation Version" panel clean, no issues |
+| 4 | Verify: editors_pick | Done | "Pick Categories" (REST-based) + language panel clean, no issues |
+| 4 | Verify: announcement | Done | no Topics/Categories box by design (matches "announcements show no thumbnail/topics" rule); everything else clean |
+| 4 | Verify: page | Done | including the custom "Page Title in English (Optional)" field, clean |
+| 4 | Verify: taxonomy/settings screens | Done | found + fixed 3 more term-name rendering paths (`the_category` for "Most Used"/link-checklist, `list_cats` for the "+ Add Category" parent dropdown, `term_name` for the main term-list table itself -- this last one is the screen an editor actually spends time on); checked every managed taxonomy (topic, publication, party_document_category) + all 6 shola-core settings pages (English Version, Contact Form Topics, UI Text, Page Loading, Secure Login, Social Media, Video Guide), all fully English in English mode, fully Persian in Persian mode |
+| 4 | Fix the Phase-2 regression on the Issue/Publication picker | Done | `use_admin_language_checklist_walker()` was unconditionally overwriting `Term_Radio_Walker` (single-select radio UI, built 2026-09-04 specifically so an issue can't belong to >1 publication) with the checklist's checkbox walker, for every managed taxonomy including `publication` -- silently re-enabled multi-select. Fixed: only sets a walker when none is already set; `Term_Radio_Walker` now does its own English-label swap directly. Verified both languages: radio (not checkbox) role AND correct-language label, together, in each. |
 | 5 | Re-verify new-content language defaults correctly from toggle | Not started | |
 | 5 | Re-verify Persian/English content stays fully separate on public site | Not started | |
 | 6 | Update `docs/ADMIN-GUIDE-CONTENT-WORKFLOW.md` | Not started | |

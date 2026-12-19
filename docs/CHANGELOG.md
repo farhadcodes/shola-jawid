@@ -16403,3 +16403,54 @@ real launch is Farhad's own step to take on the production site.
   every CPT menu label, taxonomy submenu label, and the "Language &
   Translation Version" sidebar box in English; Persian admin mode and
   the public front end (both /fa and /en) are unaffected.
+
+## 2026-12-19 (3)
+- **Fixed (regression introduced in Phase 2's own commit, caught live
+  during Phase 4 verification, never shipped to a client-visible
+  state):** Category_Manager::use_admin_language_checklist_walker()
+  unconditionally set $args['walker'] for every managed taxonomy,
+  including publication -- overwriting Term_Radio_Walker (the
+  single-select radio UI an issue's publication/دوره field uses on
+  purpose, per Farhad's 2026-09-04 report that an issue must never
+  belong to more than one publication) with the checklist's own
+  checkbox walker. Caught by noticing the picker rendered as
+  checkboxes, not radios, while checking English admin mode --
+  re-enabling multi-select was the exact bug that walker exists to
+  prevent. Fixed two ways: the override now only applies when
+  $args['walker'] is empty, never replacing a caller-supplied one;
+  and Term_Radio_Walker now does its own English-label swap directly,
+  since it builds its own radio markup rather than calling through to
+  a shared method. Verified in both languages: single-select behavior
+  and the correct-language label are both correct together, in each.
+- **Fixed (Phase 4 of
+  english-version/09-admin-interface-localization/00-plan.md --
+  verifying every content type and taxonomy screen in both
+  languages):** three more core admin paths render a term's name
+  outside any of this project's existing translation hooks, so terms
+  stayed Persian in English admin mode even after Phase 2:
+  (1) wp_popular_terms_checklist()'s "Most Used" tab and
+  wp_link_category_checklist() both go through the the_category
+  filter with no term ID available, so a name->English-label lookup
+  map is built once per request instead; (2) wp_dropdown_categories()
+  (the "+ Add Category" box's "Parent Category" dropdown) uses its
+  own list_cats filter, which does hand over the term object, so this
+  one is a direct term-meta lookup; (3) the main term-listing table
+  itself (WP_Terms_List_Table::column_name(), the actual list of
+  terms on e.g. Topics -> wp-admin -- the screen an editor spends the
+  most time on) uses a fourth filter, term_name, which hands over a
+  pre-padded name string (hierarchy depth) plus the term object; the
+  fix replaces only the string's trailing, unpadded portion so
+  indentation under a parent term survives. All three gated on
+  is_admin() so front-end category rendering (which also uses
+  the_category) is never touched. Also found and fixed the same class
+  of gap in wp.i18n-based JS (primary-topic.js's "موضوع اصلی"
+  sidebar panel) -- that pipeline is entirely separate from the PHP
+  .mo files Phase 2 built, since wp_set_script_translations() was
+  never called for it; added that call plus a JSON catalog at
+  languages/shola-core-en_US-shcore-primary-topic.json (WordPress
+  names this file after the literal script handle, not an md5 hash of
+  it -- confirmed by reading wp-includes/l10n.php directly after an
+  md5-named file silently failed to load). Verified every one of the
+  9 content types' post-new.php screens, every managed taxonomy's
+  term-list screen, and every shola-core settings page, in both
+  languages.

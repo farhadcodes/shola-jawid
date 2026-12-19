@@ -265,6 +265,23 @@ class Taxonomies {
 		);
 		wp_localize_script( 'shcore-primary-topic', 'shcoreTopics', array( 'terms' => $options ) );
 
+		/*
+		 * This script's own wp.i18n.__() calls use a completely separate
+		 * translation pipeline from the rest of this project's PHP
+		 * strings (JSON files, not .mo) -- found missing 2026-12-19,
+		 * Phase 4 of english-version/09-admin-interface-localization/:
+		 * the panel's own title ("موضوع اصلی") and both its helper
+		 * sentences stayed Persian in English admin mode even after
+		 * Phase 2 translated every PHP string, because nothing ever
+		 * called this for ANY admin script. Looks for
+		 * languages/shola-core-en_US-shcore-primary-topic.json (this WP
+		 * version's own convention: domain-locale-handle.json, when a
+		 * path is given -- not the older md5(handle) scheme some docs
+		 * describe, confirmed live against a real wp_set_script_
+		 * translations() lookup, not assumed from memory).
+		 */
+		wp_set_script_translations( 'shcore-primary-topic', 'shola-core', SHCORE_PATH . 'languages' );
+
 		// Sidebar panel order (Farhad, 2026-09-02): موضوعات, موضوع اصلی,
 		// برچسب‌ها. Depends on 'shcore-primary-topic' only so its panel
 		// exists in the DOM before this looks for it; see

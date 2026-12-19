@@ -1,0 +1,23 @@
+{
+	"translation-revision-date": "2026-12-19 00:00:00+0000",
+	"generator": "manual",
+	"domain": "messages",
+	"locale_data": {
+		"messages": {
+			"": {
+				"domain": "messages",
+				"plural-forms": "nplurals=2; plural=(n != 1);",
+				"lang": "en_US"
+			},
+			"ابتدا حداقل یک موضوع را از بالا انتخاب کنید.": [
+				"First select at least one topic above."
+			],
+			"اگر انتخاب نکنید، یکی از موضوعات انتخاب‌شده به‌صورت پیش‌فرض در breadcrumb نمایش داده می‌شود.": [
+				"If you don't choose one, one of the selected topics will be shown by default in the breadcrumb."
+			],
+			"موضوع اصلی": [
+				"Primary Topic"
+			]
+		}
+	}
+}

@@ -49,6 +49,20 @@ class Term_Radio_Walker extends \Walker_Category_Checklist {
 
 		$args['selected_cats'] = empty( $args['selected_cats'] ) ? array() : $args['selected_cats'];
 
+		/*
+		 * Same English-label swap as Admin_Language_Checklist_Walker --
+		 * duplicated here rather than inherited from it (found missing
+		 * live 2026-12-19, Phase 4), since that class's own start_el()
+		 * renders a checkbox, not this one's radio, so there's no
+		 * shared method to call through to.
+		 */
+		if ( 'en' === Language::get_admin_language() ) {
+			$name_en = get_term_meta( $category->term_id, 'shcore_term_name_en', true );
+			if ( '' !== $name_en ) {
+				$category->name = $name_en;
+			}
+		}
+
 		$output .= "\n<li id='{$taxonomy}-{$category->term_id}'>" .
 			'<label class="selectit"><input value="' . (int) $category->term_id . '" type="radio" name="tax_input[' . esc_attr( $taxonomy ) . '][]" id="in-' . esc_attr( $taxonomy ) . '-' . (int) $category->term_id . '"' .
 			checked( in_array( $category->term_id, $args['selected_cats'], true ), true, false ) .
