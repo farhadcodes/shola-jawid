@@ -28,8 +28,12 @@ Done until it's been verified live, not just coded.
 | 4 | Fix the Phase-2 regression on the Issue/Publication picker | Done | `use_admin_language_checklist_walker()` was unconditionally overwriting `Term_Radio_Walker` (single-select radio UI, built 2026-09-04 specifically so an issue can't belong to >1 publication) with the checklist's checkbox walker, for every managed taxonomy including `publication` -- silently re-enabled multi-select. Fixed: only sets a walker when none is already set; `Term_Radio_Walker` now does its own English-label swap directly. Verified both languages: radio (not checkbox) role AND correct-language label, together, in each. |
 | 5 | Re-verify new-content language defaults correctly from toggle | Done | found + fixed a real bug: `register_post_meta()`'s `'default' => 'fa'` on all 9 content types made `get_post_meta()` return `'fa'` for a brand-new post even before any meta row existed (WordPress's `default_post_metadata` filter), so `render_language_field()`'s own "default to the admin's current language" fallback never ran. Removed the schema default (no post needs it -- every real post already has a saved value from the earlier backfill). Verified both directions: new leaflet in English admin mode now defaults to English; new post in Persian admin mode still defaults to Persian |
 | 5 | Re-verify Persian/English content stays fully separate on public site | Done | Persian homepage shows only Persian content (no English demo items); `/en/` homepage shows only English content; `/en/topics/world/` archive correctly lists only the English demo article. **Noted, not fixed (pre-existing, out of this plan's scope per its own "Out of scope" section):** the English demo article's own in-page link omits the `/en/` prefix -- WordPress's `redirect_canonical` already corrects this to the right URL on click, so separation itself is intact, just an extra redirect hop. Flagged to Farhad, not changed. |
-| 6 | Update `docs/ADMIN-GUIDE-CONTENT-WORKFLOW.md` | Not started | |
-| 6 | `docs/CHANGELOG.md` entry | Not started | |
-| 6 | Mark this plan complete | Not started | |
+| 6 | Update `docs/ADMIN-GUIDE-CONTENT-WORKFLOW.md` | Done | §1 rewritten to describe the real full-dashboard switch (menus, buttons, direction) instead of the old "convenience default only" description; §3 step 3 corrected to say the زبان field is its own top-of-sidebar box on every content type (an earlier-session change this doc hadn't caught up to); added a "common mistakes" entry distinguishing the admin-bar switch (personal, dashboard-only) from a post's own زبان field, now that the switch does enough that the two are easier to confuse |
+| 6 | `docs/CHANGELOG.md` entry | Done | |
+| 6 | Mark this plan complete | Done | all 6 phases verified live; plan complete 2026-12-19 |
 
 **Status values:** Not started · In progress · Done · Blocked (note why in Notes).
+
+**This plan is complete.** All 6 phases landed and were verified live, both admin
+languages, both directions. See `docs/CHANGELOG.md` for the full history of what was
+found and fixed along the way.

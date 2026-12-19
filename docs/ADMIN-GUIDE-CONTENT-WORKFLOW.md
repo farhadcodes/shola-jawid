@@ -24,11 +24,22 @@ field.** Everything else follows from it.
 At the very top of every wp-admin screen, in the dark toolbar, there's a label that
 reads **"زبان پیشخان: فارسی"** (or **English**). Hover it to see the two options.
 
-- This does **not** change the live website. It's a personal setting, per logged-in
-  user, that just decides what language a brand-new post *defaults* to when you open
-  it, so you don't have to change the Language dropdown by hand every single time.
+- This does **not** change the live website — it only changes **your own view of
+  wp-admin**. It's a personal, per-logged-in-user setting.
+- Flip it to English and your *entire* dashboard switches with it: every menu,
+  every button, every screen label — "Posts" instead of "نوشته‌ها", "Publish" instead
+  of "انتشار" — and the whole layout mirrors left-to-right instead of right-to-left.
+  Flip it back to فارسی and everything reverts, direction included. It's the same
+  idea as changing the language on your phone's settings screen — the content on the
+  phone doesn't change, just the buttons around it.
+- It also still does the convenience thing it always did: a brand-new post you open
+  while this is set to English starts with its own **زبان** field already set to
+  English, so you don't have to change that dropdown by hand every time. (If you ever
+  see a brand-new post *not* pre-set to match — that's worth mentioning to the
+  developer; it should always match.)
 - If you're about to spend the next hour writing English content, switch this to
-  English first — it's a convenience, not a requirement.
+  English first. Work however you like otherwise — this is about your own comfort
+  reading the dashboard, not a requirement for anything else in this guide to work.
 
 ---
 
@@ -55,9 +66,10 @@ Announcement, Page) — same labels, same position, same rule.
    Documents, etc.) — the **same** "Add New" button used for Persian. There is no
    separate "Add New English Article" button anywhere, and there shouldn't be.
 2. Write the title and body in English, as normal.
-3. In the editing screen, find the box titled **"زبان و نسخهٔ ترجمه"** (or, on an
-   Article, the **زبان** field inside the main "اطلاعات مقاله" box). Set the
-   **زبان** dropdown to **English**.
+3. In the editing screen's right-hand sidebar, the very first box — above Topics,
+   above everything else — is titled **"زبان و نسخهٔ ترجمه"**. This is true for
+   every content type, including Article; it's the first thing you see, not
+   something you have to scroll down for. Set the **زبان** dropdown to **English**.
 4. Right below it is **"نسخهٔ ترجمه"** (Translation version) — a dropdown listing
    every *Persian* post of this same content type. **If this English piece is a
    translation of an existing Persian article**, select it here. This does two
@@ -120,13 +132,20 @@ in, no action needed there unless the tagline is ever updated.
 - **Un-checking the "hide" setting before the content is actually ready.** That
   setting is all-or-nothing for the whole English site, not per-article — treat it
   as a single launch switch, not a draft/publish toggle.
+- **Confusing your own dashboard language (§1) with a piece of content's language.**
+  Flipping the admin-bar switch to English changes what *you* see in wp-admin — it
+  does not, by itself, publish anything in English. You still have to set that
+  specific post's own **زبان** field and publish it. Two separate switches, on
+  purpose: one is your personal preference, the other is what a visitor sees.
 
 ---
 
 ## 7. Suggested video structure (timing is a guide, not a rule)
 
 1. **(1 min)** The one-sentence explanation from §0 — one site, one language field.
-2. **(1 min)** The admin-bar language switch (§1) — show it, explain it's personal/convenience only.
+2. **(1–2 min)** The admin-bar language switch (§1) — flip it live on screen so the
+   dashboard visibly switches language and direction, then explain it's personal to
+   you and doesn't publish anything by itself.
 3. **(2 min)** Publish a Persian article start to finish — establish the familiar baseline.
 4. **(4–5 min)** Publish an English article start to finish (§3) — this is the core of the video. Zoom in on the زبان dropdown and نسخهٔ ترجمه dropdown specifically; these are the two fields that matter.
 5. **(1 min)** Click View Post, check the `/en/` URL (§4).

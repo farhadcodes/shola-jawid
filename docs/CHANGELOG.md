@@ -16485,3 +16485,24 @@ real launch is Farhad's own step to take on the production site.
   WordPress's own redirect_canonical already sends a visitor who
   follows it to the correct /en/ URL, so no content leaks between
   languages -- it's an extra redirect hop, not a separation bug.
+
+## 2026-12-19 (5)
+- **Changed:** Phase 6 (final) of
+  english-version/09-admin-interface-localization/00-plan.md --
+  updated docs/ADMIN-GUIDE-CONTENT-WORKFLOW.md's section 1 to
+  describe the real, now-corrected behavior of the admin-bar language
+  switch: it used to only be described as a convenience default for a
+  new post's own language field; it now also flips the entire
+  wp-admin dashboard's language and text direction, per Farhad's
+  2026-12-19 request. Also corrected section 3's description of
+  where the زبان field lives -- it used to say "or, on an Article,
+  inside the main اطلاعات مقاله box", which stopped being true once
+  that field was moved into its own "زبان و نسخهٔ ترجمه" box at the
+  top of the sidebar for every content type, Article included, in an
+  earlier session. Added a new "common mistakes" entry distinguishing
+  the admin-bar switch (personal, dashboard-only) from a post's own
+  زبان field (what a visitor actually sees), since the switch now
+  doing much more makes that distinction easier to blur than before.
+  This closes out
+  english-version/09-admin-interface-localization/00-plan.md --
+  every phase (1 through 6) is now Done, see STATUS.md.
