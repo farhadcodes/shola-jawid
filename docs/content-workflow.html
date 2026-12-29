@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content workflow</title>
+<style>
+:root{--red:#8E1B1B;--deep:#4A0E0E;--tint:#F5DCDC;--ink:#0F0F0F;--soft:#55534f;--line:#ddd9d0;--cream:#FAF8F3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.55 Inter,"Segoe UI",Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.red{background:var(--red);color:#fff}.cream{background:var(--cream)}.dark{background:var(--deep);color:#fff}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px}h2{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:0 0 8px}h3{margin:0;font-size:20px;line-height:1.3}
+p{max-width:68ch;margin:0 0 12px}bdi{font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}nav a{color:#fff;border:1px solid #ffffff80;padding:9px 14px;text-decoration:none}nav a:hover,nav a:focus-visible{background:#fff;color:var(--red)}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.map .top{grid-column:1/-1;background:#fff;color:var(--ink);padding:16px;text-align:center;font-weight:600}
+.map div.l{background:var(--deep);padding:18px}.map ul{margin:8px 0 0;padding-inline-start:20px}
+.steps{list-style:none;counter-reset:s;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);padding:14px;color:var(--ink)}
+.steps li::before{content:counter(s);display:block;font-size:26px;font-weight:700;color:var(--red);line-height:1.1}
+.steps b{display:block}
+.t{border-top:2px solid var(--red);padding:20px 0 24px}
+.t header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px}.t header span{color:var(--soft)}
+.flow{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:26px}
+.flow>div{position:relative;background:#fff;border:1px solid var(--line);padding:12px 14px}
+.flow>div:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;translate:0 -50%;color:var(--red);font-size:20px}
+.flow>div:last-child{background:var(--tint);border-color:var(--tint)}
+.flow b{display:block;font-size:14px;color:var(--red)}.flow ul{margin:4px 0 0;padding-inline-start:18px}
+code{overflow-wrap:anywhere;font:14px Consolas,monospace}
+.note{margin:10px 0 0;color:var(--soft);font-size:15px}
+.home{display:grid;gap:6px;margin-top:18px}.home div{display:grid;grid-template-columns:230px 1fr;gap:14px;background:#fff;border:1px solid var(--line);padding:11px 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.box{border:1px solid var(--line);background:#fff;color:var(--ink);padding:18px}.box h3{margin-bottom:6px}.box ul,.box ol{margin:0;padding-inline-start:20px}.box li{margin-bottom:5px}
+.dark a{color:#fff}
+@media(max-width:860px){.steps,.two{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr;gap:24px}.flow>div:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-25px;translate:-50% 0}}
+@media(max-width:600px){.steps,.two,.map,.home div{grid-template-columns:1fr}.home div{gap:0}}
+@media print{.band{padding:14px 0}.t,.box,.steps li{break-inside:avoid}nav{display:none}}
+</style></head><body>
+<section class="band red"><div class="in">
+<h1>How content moves through the website</h1>
+<p>There is one website, one dashboard and one “Add New” button per content type. The <b>Language</b> field on each item decides which site it appears on.</p>
+<div class="map"><div class="top">Content manager writes an item → chooses Language → Publish</div>
+<div class="l"><h3><bdi>فارسی</bdi> Persian</h3><ul><li>Address has no prefix: <code>/topics/…</code></li><li>Right to left</li><li>Dates in Solar Hijri: <bdi>۸ جدی ۱۴۰۵</bdi></li><li>Persian category names</li></ul></div>
+<div class="l"><h3>English</h3><ul><li>Address starts with <code>/en/</code></li><li>Left to right</li><li>Dates in Gregorian: 29 December 2026</li><li>English category names</li></ul></div></div>
+<nav aria-label="Sections"><a href="#fa">Persian workflow</a><a href="#en">English workflow</a><a href="#home">Homepage</a><a href="#cat">Categories</a><a href="#ctl">Dates and settings</a><a href="#limits">Good to know</a></nav>
+</div></section>
+
+<section class="band cream" id="fa"><div class="in"><h2>Persian: publishing step by step</h2>
+<p>These steps are the same for every type. The list below shows what each type needs.</p>
+<ol class="steps">
+<li><b>Open the type</b>Choose it in the dashboard menu, then “Add New”.</li>
+<li><b>Check the language</b><bdi>زبان</bdi> in the side panel must be <bdi>فارسی</bdi>. It already is in a Persian dashboard.</li>
+<li><b>Write</b>Title and text. Add a short summary (<bdi>چکیده</bdi>) where the type has one.</li>
+<li><b>Choose the category</b>In the side panel, for types that have categories.</li>
+<li><b>Add the picture</b>Featured image. Articles without one get the site’s default picture.</li>
+<li><b>Fill the type’s own fields</b>PDF, issue number, author and so on, below the text.</li>
+<li><b>Set the date if needed</b>Default is now. An earlier date files it in the past; a future date publishes it by itself.</li>
+<li><b>Publish and look</b>Click “View”. The address has no <code>/en/</code>.</li></ol>
+<div id="lfa" style="margin-top:32px"></div></div></section>
+
+<section class="band" id="en"><div class="in"><h2>English: the same steps, with three differences</h2>
+<p>Tip: switch <bdi>زبان پیشخان</bdi> in the top bar to English first. The dashboard turns English, and new items start as English.</p>
+<ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+<li><b>Set Language to English</b>First box in the side panel: “Language &amp; Translation Version”.</li>
+<li><b>Link the Persian version</b>If this translates a Persian item, choose it under “Translation Version”. The site’s language link then goes straight between the two. Otherwise leave “No Link”.</li>
+<li><b>Use the same categories</b>Economy and <bdi>اقتصاد</bdi> are one category with two names. Never create a second one for English.</li></ol>
+<p class="note">After publishing, click “View”: the address must contain <code>/en/</code>. If not, the Language field is still Persian.</p>
+<div id="len" style="margin-top:32px"></div></div></section>
+
+<section class="band cream" id="home"><div class="in"><h2>The homepage fills itself, newest first</h2>
+<p>Each language has its own homepage and shows only its own items. A section with no items in that language is hidden.</p>
+<div class="home" id="lhome"></div></div></section>
+
+<section class="band" id="cat"><div class="in"><h2>Categories: one list, two names</h2>
+<div class="two"><div class="box"><h3>Adding a category</h3><ol><li>Open the type’s menu, then its category screen.</li><li>Write the Persian name.</li><li>Write the <b>English Name</b> (<bdi>نام انگلیسی</bdi>). Without it, the category stays hidden on the English site.</li><li>Choose <b>Show In</b> (<bdi>نمایش در</bdi>): both languages, Persian only, or English only.</li><li>Save. It can be used right away.</li></ol></div>
+<div class="box"><h3>Deleting a category</h3><ol><li>If it is empty, it is simply deleted.</li><li>If it holds items, the system asks where to move them first.</li><li>Items are moved, never deleted.</li></ol><p class="note">Categories can have one level of sub-categories, such as the volumes (<bdi>دوره</bdi>) of Shola Jawid.</p></div></div></div></section>
+
+<section class="band cream" id="ctl"><div class="in"><h2>Dates and settings</h2>
+<div class="two"><div class="box"><h3>Dates</h3><ul><li>One date is saved per item, and each site shows it in its own calendar.</li><li>In a Persian dashboard the date picker is Solar Hijri; in an English one it is Gregorian.</li><li>Issue and book pages show month and year only.</li></ul></div>
+<div class="box"><h3>Editors and administrators</h3><ul><li><b>Homepage Header</b>: layout of the top of the homepage, one active per language.</li><li><b>Site Header &amp; Navigation</b>: the bar at the top of every page.</li><li><b>Menus</b>: the links and their order.</li></ul></div>
+<div class="box"><h3>Administrators, under Settings</h3><ul><li><b>UI Text</b> (<bdi>متن‌های رابط کاربری</bdi>): section titles, one column per language.</li><li><b>English Version of the Site</b>: hide or show the whole English site. While hidden, only signed-in staff can open it.</li><li>Contact form topics, separate for each language.</li></ul></div>
+<div class="box"><h3>Who can publish</h3><ul><li><b>Contributor</b>: writes, then sends for review.</li><li><b>Author</b>: publishes their own items.</li><li><b>Editor</b>: publishes and edits everyone’s items.</li><li><b>Administrator</b>: everything, including settings.</li></ul></div></div></div></section>
+
+<section class="band dark" id="limits"><div class="in"><h2>Good to know</h2>
+<div class="two"><div class="box"><h3>How it works today</h3><ul><li>A <b>leaflet without a picture</b> is not listed anywhere.</li><li>The pen name, collaboration note, original author and translator are saved but <b>not shown</b> to visitors.</li><li>The newest article, report or translation becomes the large item at the top of the homepage.</li><li>Changing an item’s language moves it to the other site.</li></ul></div>
+<div class="box"><h3>Waiting for your decision</h3><ul><li>An issue, book or party document <b>without a category</b> does not appear on its section page.</li><li>Text written inside an <b>issue</b> is not shown on the issue’s own page.</li><li><b>Search</b> does not include announcements, leaflets or picks.</li><li>Every book page shows “M. Saleh” (<bdi>م. صالح</bdi>) as editor.</li></ul></div></div></div></section>
+<script>{
+// name fa/en, menu fa/en, fields fa/en, category fa/en, picture+files fa/en, address, homepage, note
+const T=[
+["مقاله","Article","نوشته‌ها","Posts",["عنوان، متن، چکیده","زیرعنوان (اختیاری)"],["Title, text, excerpt","Subtitle (optional)"],["موضوعات"],["Topics"],["تصویر شاخص"],["Featured image"],"/topics/{topic}/","Articles",""],
+["گزارش","Report","نوشته‌ها","Posts",["همان مقاله"],["Same as an article"],["موضوعات","گزارش ← «گزارش»"],["Topics","Reports → “Reports”"],["تصویر شاخص"],["Featured image"],"/reports/ and /topics/{topic}/","Reports","Ticking the report category is what makes an article a report. It then leaves the homepage’s Articles section."],
+["ترجمه","Translation","نوشته‌ها","Posts",["همان مقاله","نویسنده اصلی، مترجم"],["Same as an article","Original author, translator"],["موضوعات","تیک «نمایش در ترجمه»"],["Topics","Tick “Show in Translation”"],["تصویر شاخص"],["Featured image"],"/selected/ and /topics/{topic}/","Translations","This tick is about the Translations section. It is not the same as the Language field."],
+["شمارهٔ نشریه","Publication issue","شماره‌های نشریه","Publication Issues",["شمارهٔ شماره","عنوان اختصاصی (اختیاری)","فهرست مطالب (اختیاری)"],["Issue Number","Custom Title (optional)","Table of Contents (optional)"],["نشریه: جهان برای فتح یا دورهٔ شعله جاوید"],["Publication: A World to Win, or a volume of Shola Jawid"],["تصویر جلد","فایل PDF"],["Cover image","PDF file"],"/publications/{publication}/","Publications","For Shola Jawid, choose the volume (دوره)."],
+["کتاب کتابخانه","Library book","کتابخانه","Library",["عنوان، توضیح کتاب","زیرعنوان","نویسنده / منبع"],["Title, description","Subtitle","Author / Source"],["مجموعه"],["Collection"],["تصویر جلد","فایل PDF"],["Cover image","PDF file"],"/library/{collection}/","Library",""],
+["اثر انتشارات حزب","Party publication","انتشارات حزب","Party Publications",["عنوان، توضیح","زیرعنوان"],["Title, description","Subtitle"],["ندارد"],["None"],["تصویر جلد","فایل PDF"],["Cover image","PDF file"],"/party-publications/","Party Publications",""],
+["سند حزب","Party document","اسناد حزب","Party Documents",["عنوان، توضیح","زیرعنوان","شمارهٔ سریال"],["Title, description","Subtitle","Serial Number"],["دستهٔ سند: اسناد پایه یا اسناد کنگره"],["Document Category: Foundational or Congress"],["تصویر جلد","فایل PDF"],["Cover image","PDF file"],"/party-documents/{category}/","Party Documents","The Party Documents page lists the categories first; items are inside each one."],
+["تراکت","Leaflet","تراکت‌ها","Leaflets",["عنوان، متن (اختیاری)"],["Title, text (optional)"],["ندارد"],["None"],["تصویر شاخص: ضروری"],["Featured image: required"],"/leaflets/","Leaflets","Opens as a full-size picture."],
+["اطلاعیه","Announcement","اطلاعیه‌ها","Announcements",["عنوان، متن"],["Title, text"],["ندارد"],["None"],["ندارد"],["None"],"/announcements/","Announcements",""],
+["گزیده","Editor’s pick","گزیده‌ها","Picks",["عنوان، متن، چکیده"],["Title, text, excerpt"],["دستهٔ گزیده"],["Pick Category"],["تصویر شاخص"],["Featured image"],"/editors-picks/","Editor’s Picks","A pick is written as its own item, not chosen from existing articles."]];
+const ul=(a,fa)=>`<ul>${a.map(x=>`<li${fa?' dir="auto"':''}>${fa?`<bdi>${x}</bdi>`:x}</li>`).join('')}</ul>`;
+const draw=(id,fa)=>document.getElementById(id).innerHTML=T.map(t=>{const p=fa?0:1;return `<article class="t"><header><h3>${fa?`${t[1]} <bdi>${t[0]}</bdi>`:t[1]}</h3><span>Menu: <bdi>${t[2+p]}</bdi></span></header><div class="flow"><div><b>Write</b>${ul(t[4+p],fa)}</div><div><b>Category</b>${ul(t[6+p],fa)}</div><div><b>Picture and file</b>${ul(t[8+p],fa)}</div><div><b>Appears at</b><ul>${t[10].split(' and ').map(a=>`<li><code>${fa?'':'/en'}${a.replaceAll('/{','/<wbr>{')}</code></li>`).join('')}<li>Homepage: ${t[11]}</li></ul></div></div>${t[12]?`<p class="note">${t[12]}</p>`:''}</article>`}).join('');
+draw('lfa',true);draw('len',false);
+document.getElementById('lhome').innerHTML=[["Top of the page","The newest article, report or translation"],["Articles <bdi>مقالات</bdi>","4 newest articles, without reports and translations"],["Announcements <bdi>اطلاعیه‌ها</bdi>","5 newest, beside the articles"],["Editor’s Picks <bdi>گزیده‌ها</bdi>","5 newest"],["Leaflets <bdi>تراکت</bdi>","The newest one"],["Reports <bdi>گزارش</bdi>","6 newest, moving row"],["Publications <bdi>نشریات</bdi>","The newest issue of each publication"],["Translations <bdi>ترجمه</bdi>","6 newest"],["Party Publications <bdi>انتشارات حزب</bdi>","6 newest"],["Library <bdi>کتابخانه</bdi>","10 newest books"],["Party Documents <bdi>اسناد حزب</bdi>","6 newest"],["Topics <bdi>موضوعات</bdi>","Every topic, with its number of articles in that language"]].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+}</script></body></html>

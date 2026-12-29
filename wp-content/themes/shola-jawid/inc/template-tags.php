@@ -1947,9 +1947,7 @@ function shola_get_paired_url_or_fallback( $post, $target_lang, $fallback_url ) 
 		return $fallback_url;
 	}
 
-	// get_permalink() alone has no /en/ prefix — add it explicitly.
-	$path = (string) wp_parse_url( get_permalink( $paired_id ), PHP_URL_PATH );
-	return ( 'en' === $target_lang ) ? home_url( '/en' . $path ) : home_url( $path );
+	return \SholaCore\Language::url_in_language( get_permalink( $paired_id ), $target_lang );
 }
 
 /**
@@ -1985,8 +1983,7 @@ function shola_get_language_switch_url( $target_lang ) {
 		$template = basename( (string) get_page_template() );
 
 		if ( in_array( $template, $structural_templates, true ) ) {
-			$path = (string) wp_parse_url( get_permalink( $post ), PHP_URL_PATH );
-			return ( 'en' === $target_lang ) ? home_url( '/en' . $path ) : home_url( $path );
+			return \SholaCore\Language::url_in_language( get_permalink( $post ), $target_lang );
 		}
 
 		// A genuine editorial Page (دربارهٔ ما, ارتباط با حزب, ...).

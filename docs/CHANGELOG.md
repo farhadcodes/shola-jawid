@@ -16607,6 +16607,7 @@ real launch is Farhad's own step to take on the production site.
   basic security headers come from the plugin as a fallback to host settings.
 - **Changed (§2):** without Shola Core, visitors get a short 503 page. The templates need the
   plugin to know the language, and every page crashed before.
-- **Deferred:** English item links lack `/en/` and pass through one redirect.
-  Reason: many functions build on the current form; too risky days before handover.
-  Approved by: Farhad, in this session (2026-12-29): "go, start testing one by one".
+- **Changed (§1):** every English item's address now has `/en/` wherever WordPress builds it
+  (`Language::add_prefix_to_english_item`). Never add `/en/` by hand to an item address; use
+  `Language::url_in_language()`. Reason: 1.27.0 sent English readers to the Persian page when
+  an item had a Persian version. Fixed in plugin 1.27.1 and theme 1.53.1.

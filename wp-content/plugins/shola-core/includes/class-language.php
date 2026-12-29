@@ -144,7 +144,10 @@ class Language {
 		// News feed: an English one at /en/feed/, and English names in it.
 		add_filter( 'bloginfo_rss', array( __CLASS__, 'filter_bloginfo_for_english' ), 10, 2 );
 		add_filter( 'feed_link', array( __CLASS__, 'use_english_feed_link' ) );
-		add_filter( 'the_permalink_rss', array( __CLASS__, 'use_english_item_link' ) );
+		// Late, so it runs after the filters that build each type's address.
+		add_filter( 'post_link', array( __CLASS__, 'add_prefix_to_english_item' ), 99, 2 );
+		add_filter( 'post_type_link', array( __CLASS__, 'add_prefix_to_english_item' ), 99, 2 );
+		add_filter( 'page_link', array( __CLASS__, 'add_prefix_to_english_item' ), 99, 2 );
 		// Per-category feeds have no working address on this site.
 		remove_action( 'wp_head', 'feed_links_extra', 3 );
 
@@ -558,13 +561,35 @@ class Language {
 	}
 
 	/**
-	 * Adds /en/ to item links inside the English feed.
+	 * Gives every English item its /en/ address, wherever it is linked.
 	 *
-	 * @param string $link Item address.
+	 * @param string       $link Item address.
+	 * @param \WP_Post|int $post Item, or its ID.
 	 * @return string
 	 */
-	public static function use_english_item_link( $link ) {
-		return 'en' === self::current() ? str_replace( home_url( '/' ), home_url( '/en/' ), $link ) : $link;
+	public static function add_prefix_to_english_item( $link, $post ) {
+		$post = get_post( $post );
+		if ( ! $post || 'en' !== get_post_meta( $post->ID, 'shcore_language', true ) ) {
+			return $link;
+		}
+		// These pages serve both languages at one address.
+		if ( 'page' === $post->post_type && in_array( $post->post_name, self::STRUCTURAL_PAGE_SLUGS, true ) ) {
+			return $link;
+		}
+		// Drafts have a plain ?p= address, which has no prefix.
+		return wp_parse_url( $link, PHP_URL_QUERY ) ? $link : self::url_in_language( $link, 'en' );
+	}
+
+	/**
+	 * Returns a site address with or without /en/, never adding it twice.
+	 *
+	 * @param string $url  Address on this site.
+	 * @param string $lang 'fa' or 'en'.
+	 * @return string
+	 */
+	public static function url_in_language( $url, $lang ) {
+		$path = preg_replace( '#^/en(?=/|$)#', '', (string) wp_parse_url( $url, PHP_URL_PATH ) );
+		return home_url( ( 'en' === $lang ? '/en' : '' ) . $path );
 	}
 
 	/**
@@ -601,10 +626,7 @@ class Language {
 			$post_lang = self::current();
 		}
 
-		$path   = (string) wp_parse_url( get_permalink( $post ), PHP_URL_PATH );
-		$target = ( 'en' === $post_lang ) ? home_url( '/en' . $path ) : home_url( $path );
-
-		wp_safe_redirect( $target, 301 );
+		wp_safe_redirect( self::url_in_language( get_permalink( $post ), $post_lang ), 301 );
 		exit;
 	}
 

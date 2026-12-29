@@ -49,8 +49,7 @@ class SEO {
 			return $sitemap_entry;
 		}
 
-		$path                 = (string) wp_parse_url( $sitemap_entry['loc'], PHP_URL_PATH );
-		$sitemap_entry['loc'] = home_url( '/en' . $path );
+		$sitemap_entry['loc'] = Language::url_in_language( $sitemap_entry['loc'], 'en' );
 
 		return $sitemap_entry;
 	}
@@ -148,8 +147,7 @@ class SEO {
 		if ( 'en' !== \SholaCore\Language::current() || ! $url ) {
 			return $url;
 		}
-		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
-		return home_url( '/en' . $path );
+		return Language::url_in_language( $url, 'en' );
 	}
 
 	/**
@@ -212,16 +210,14 @@ class SEO {
 
 			$own_lang = get_post_meta( $post->ID, 'shcore_language', true );
 			$own_lang = ( 'en' === $own_lang ) ? 'en' : 'fa';
-			$own_path = (string) wp_parse_url( get_permalink( $post ), PHP_URL_PATH );
 			$urls     = array(
-				$own_lang => ( 'en' === $own_lang ) ? home_url( '/en' . $own_path ) : home_url( $own_path ),
+				$own_lang => Language::url_in_language( get_permalink( $post ), $own_lang ),
 			);
 
 			$paired_id = (int) get_post_meta( $post->ID, 'shcore_translation_id', true );
 			if ( $paired_id && 'publish' === get_post_status( $paired_id ) ) {
 				$other_lang          = ( 'en' === $own_lang ) ? 'fa' : 'en';
-				$other_path          = (string) wp_parse_url( get_permalink( $paired_id ), PHP_URL_PATH );
-				$urls[ $other_lang ] = ( 'en' === $other_lang ) ? home_url( '/en' . $other_path ) : home_url( $other_path );
+				$urls[ $other_lang ] = Language::url_in_language( get_permalink( $paired_id ), $other_lang );
 			}
 
 			return $urls;
@@ -232,11 +228,15 @@ class SEO {
 			if ( ! ( $term instanceof \WP_Term ) ) {
 				return array();
 			}
-			$fa = self::get_term_url_for_lang( $term, 'fa' );
-			return $fa ? array(
-				'fa' => $fa,
-				'en' => self::get_term_url_for_lang( $term, 'en' ),
-			) : array();
+			// Only the languages this category is really shown in.
+			$urls = array();
+			foreach ( array( 'fa', 'en' ) as $lang ) {
+				$url = Category_Manager::term_matches_language( $term, $lang ) ? self::get_term_url_for_lang( $term, $lang ) : '';
+				if ( $url ) {
+					$urls[ $lang ] = $url;
+				}
+			}
+			return $urls;
 		}
 
 		if ( is_post_type_archive() ) {

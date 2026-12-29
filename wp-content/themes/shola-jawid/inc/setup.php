@@ -625,7 +625,7 @@ function shola_hide_empty_language_nav_items( $items, $args ) {
 
 	foreach ( $items as $key => $item ) {
 		$path = untrailingslashit( (string) wp_parse_url( $item->url, PHP_URL_PATH ) );
-		$path = $path ? $path . '/' : '/';
+		$path = preg_replace( '#^/en(?=/|$)#', '', $path ) . '/';
 
 		// Links to other websites: keep, unless their name is Persian.
 		$host = wp_parse_url( $item->url, PHP_URL_HOST );

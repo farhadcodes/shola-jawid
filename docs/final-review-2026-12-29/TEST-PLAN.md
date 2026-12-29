@@ -2,7 +2,7 @@
 
 - **Prepared:** 2026-12-29
 - **State:** tested on the local site on 2026-12-29. Section W follows the upload.
-- **Versions:** started on theme 1.52.0 and plugin 1.26.0; fixes are in theme 1.53.0 and plugin 1.27.0
+- **Versions:** started on theme 1.52.0 and plugin 1.26.0; fixes are in theme 1.53.1 and plugin 1.27.1
 - **Total checks:** 304
 
 ## The rule that decides every test
@@ -271,7 +271,7 @@ Every type gets the same eight tests, with its own fields and places. "Persian" 
 | S2 | Hidden text | Tab titles, image descriptions, screen-reader labels, buttons, placeholders and form messages are in one language | Pass | Pass |  |
 | S3 | Digits and punctuation | ۱۲۳ and «» on the Persian site, 123 and "" on the English one | Pass | Fixed | Search results used «» in English |
 | S4 | Lists, related items, "most viewed", previous/next | Only items of the same language | Pass | Pass |  |
-| S5 | Opening an item under the wrong language's address | Goes to the right address | Pass | Pass |  |
+| S5 | Opening an item under the wrong language's address | Goes to the right address | Pass | Fixed | English items now have their own /en/ address everywhere |
 | S6 | News feed (RSS) and sitemap | Each language only lists its own items, with names in that language | Pass | Fixed | There was no English feed; now `/en/feed/` |
 | S7 | Google and Facebook/Telegram preview | Title, description, site name and image in the page's language | Decision | Decision | Correct language. The tagline is still the old text. See decision 6 |
 | S8 | Direction, fonts and layout | Right-to-left or left-to-right throughout, with arrows and icons pointing the right way | Pass | Fixed | Contact form ran right-to-left; the date was cut on phones |
@@ -320,7 +320,7 @@ Every type gets the same eight tests, with its own fields and places. "Persian" 
 
 | # | Test | It passes when | Status | Notes |
 |---|---|---|---|---|
-| W1 | Backup, then upload plugin 1.27.0 and theme 1.53.0 | Installed without errors (done by Farhad) | Not started | |
+| W1 | Backup, then upload plugin 1.27.1 and theme 1.53.1 | Installed without errors (done by Farhad) | Not started | |
 | W2 | Opening the Dashboard once | Leaflets page, Reports link and English names appear | Not started | |
 | W3 | Read-only scan of the live site: links, language separation, codes, HTTPS | Same results as on the local site | Not started | |
 | W4 | Date picker with the live site's Persian Calendar version | Works (Farhad checks, or updates the plugin) | Not started | |
@@ -368,6 +368,7 @@ Every row marked Fixed above names its problem. The serious ones:
 
 | Test | Problem | Result |
 |---|---|---|
+| Q2, S5 | An English item with a Persian version opened the Persian page. Found after the first review; it came from a fix made during it | Fixed in 1.27.1. 168 pages and every link rechecked |
 | K1, R3 | English visitors could not contact the party: no form, and every message refused. The live site also has no form there | Fixed |
 | U7 | Switching our plugin off crashed every page | Fixed |
 | M2, Q4, T1 | Persian category names, menu items and interface texts on the English site | Fixed |

@@ -973,13 +973,13 @@ class Category_Manager {
 	 * @return void
 	 */
 	public static function seed_uncategorized_terms() {
-		if ( get_option( 'shcore_uncategorized_terms_seeded' ) ) {
+		if ( get_option( 'shcore_uncategorized_terms_seeded_v2' ) ) {
 			return;
 		}
 		foreach ( array_keys( self::MANAGED ) as $taxonomy ) {
 			self::ensure_uncategorized_term( $taxonomy );
 		}
-		update_option( 'shcore_uncategorized_terms_seeded', true );
+		update_option( 'shcore_uncategorized_terms_seeded_v2', true );
 	}
 
 	/**
@@ -1000,6 +1000,7 @@ class Category_Manager {
 
 		$existing = self::get_uncategorized_term_id( $taxonomy );
 		if ( $existing ) {
+			self::add_uncategorized_english_name( $existing );
 			return $existing;
 		}
 		$result = wp_insert_term(
@@ -1007,7 +1008,23 @@ class Category_Manager {
 			$taxonomy,
 			array( 'slug' => self::uncategorized_slug( $taxonomy ) )
 		);
-		return is_wp_error( $result ) ? 0 : (int) $result['term_id'];
+		if ( is_wp_error( $result ) ) {
+			return 0;
+		}
+		self::add_uncategorized_english_name( (int) $result['term_id'] );
+		return (int) $result['term_id'];
+	}
+
+	/**
+	 * Gives the fallback category an English name if it has none.
+	 *
+	 * @param int $term_id Term ID.
+	 * @return void
+	 */
+	private static function add_uncategorized_english_name( $term_id ) {
+		if ( '' === (string) get_term_meta( $term_id, 'shcore_term_name_en', true ) ) {
+			update_term_meta( $term_id, 'shcore_term_name_en', 'Uncategorized' );
+		}
 	}
 
 	/**
