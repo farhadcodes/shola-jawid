@@ -1038,3 +1038,41 @@ msgstr "— No Link —"
 msgid "↑ دستهٔ مادر: %s"
 msgstr "↑ Parent Category: %s"
 
+msgid "تصویر در هدر صفحهٔ اصلی"
+msgstr "Image in Homepage Header"
+
+msgid "بخشی از تصویر که همیشه دیده شود"
+msgstr "Part of the image that always stays visible"
+
+msgid "بالای تصویر"
+msgstr "Top of the image"
+
+msgid "وسط تصویر"
+msgstr "Center of the image"
+
+msgid "پایین تصویر"
+msgstr "Bottom of the image"
+
+msgid "وقتی این مقاله در هدر صفحهٔ اصلی است و تصویر آن بلندتر از قاب هدر باشد، این بخش بریده نمی‌شود."
+msgstr "When this article is in the homepage header and its image is taller than the header frame, this part is not cut off."
+
+msgid "فعال در صفحهٔ اصلی فارسی"
+msgstr "Active on the Persian homepage"
+
+msgid "فعال در صفحهٔ اصلی انگلیسی"
+msgstr "Active on the English homepage"
+
+msgid "در هر زبان فقط یک هدر فعال است؛ فعال‌کردن این نسخه، نسخهٔ قبلی همان زبان را خودکار غیرفعال می‌کند. اگر برای انگلیسی هیچ نسخه‌ای انتخاب نشود، صفحهٔ انگلیسی از همان هدر فارسی پیروی می‌کند. محتوای هدر (مقاله و شمارهٔ نشریه) همیشه به زبان همان صفحه است."
+msgstr "Only one header is active per language; activating this one automatically deactivates the previous one for that language. If none is chosen for English, the English homepage follows the Persian header. The header's content (article and publication issue) is always in the page's own language."
+
+msgid "فعال در فارسی"
+msgstr "Active in Persian"
+
+msgid "فعال در انگلیسی"
+msgstr "Active in English"
+
+msgid "فعال‌کردن در فارسی"
+msgstr "Activate in Persian"
+
+msgid "فعال‌کردن در انگلیسی"
+msgstr "Activate in English"

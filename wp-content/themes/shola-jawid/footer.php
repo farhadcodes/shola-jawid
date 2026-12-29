@@ -42,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				$shola_footer_lang    = \SholaCore\Language::current();
 				$shola_footer_home    = ( 'en' === $shola_footer_lang ) ? home_url( '/en/' ) : home_url( '/' );
 				?>
-				<a href="<?php echo esc_url( $shola_footer_home ); ?>" class="footer-logo-link" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) . ' — ' . __( 'صفحهٔ اصلی', 'shola-jawid' ) ); ?>">
+				<a href="<?php echo esc_url( $shola_footer_home ); ?>" class="footer-logo-link" aria-label="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) . ' — ' . __( 'صفحهٔ اصلی', 'shola-jawid' ) ); ?>">
 					<?php
 					if ( $shola_footer_logo_id ) {
 						echo wp_get_attachment_image(
@@ -52,7 +52,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							array(
 								'class'   => 'footer-logo',
 								'loading' => 'lazy',
-								'alt'     => get_bloginfo( 'name' ),
+								'alt'     => get_bloginfo( 'name', 'display' ),
 							)
 						);
 					} else {
@@ -70,7 +70,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					 * longer a hardcoded string, so changing the party
 					 * description here doesn't require a code deploy.
 					 */
-					echo esc_html( get_theme_mod( 'shola_footer_tagline', shola_get_default_footer_tagline() ) );
+					echo esc_html( shola_get_footer_tagline( $shola_footer_lang ) );
 					?>
 				</p>
 				<ul class="footer-social" aria-label="<?php esc_attr_e( 'شبکه‌های اجتماعی', 'shola-jawid' ); ?>">
@@ -136,7 +136,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			 * inc/template-tags.php. Added 2026-10-01, spec-audit gap B1.
 			 */
 			?>
-			<p><?php echo esc_html( sprintf( /* translators: 1: Jalali year, 2: site name. */ __( '© %1$s · %2$s · بازنشر با ذکر منبع آزاد است', 'shola-jawid' ), wp_date( 'Y' ), get_bloginfo( 'name' ) ) ); ?></p>
+			<p><?php echo esc_html( sprintf( /* translators: 1: Jalali year, 2: site name. */ __( '© %1$s · %2$s · بازنشر با ذکر منبع آزاد است', 'shola-jawid' ), wp_date( 'Y' ), get_bloginfo( 'name', 'display' ) ) ); ?></p>
 			<?php
 			/*
 			 * Search + language switcher, every breakpoint — added

@@ -88,6 +88,8 @@ class Language {
 		add_action( 'init', array( __CLASS__, 'add_homepage_rule' ) );
 		add_action( 'parse_request', array( __CLASS__, 'set_language_context' ) );
 		add_action( 'admin_init', array( __CLASS__, 'backfill_legacy_language_meta' ) );
+		// Priority 20: after the theme has created any missing section page.
+		add_action( 'admin_init', array( __CLASS__, 'seed_missing_english_names' ), 20 );
 
 		// Switches locale to English early, so is_rtl()/dir/dates are
 		// correct before Persian Calendar's own init check runs. Full
@@ -280,7 +282,12 @@ class Language {
 			return $output;
 		}
 
-		return $override ? $override : $output;
+		if ( $override ) {
+			return $override;
+		}
+
+		// No English tagline saved: leave it out rather than show the Persian one.
+		return ( 'description' === $show && preg_match( '/\p{Arabic}/u', $output ) ) ? '' : $output;
 	}
 
 	/**
@@ -662,6 +669,96 @@ class Language {
 			$done[ $post_type ] = true;
 			update_option( 'shcore_language_meta_backfilled', $done );
 		}
+	}
+
+	/**
+	 * English names for the site's own categories, by taxonomy and slug.
+	 *
+	 * @var array<string,array<string,string>>
+	 */
+	const DEFAULT_ENGLISH_TERM_NAMES = array(
+		'topic'                   => array(
+			'world'                            => 'World',
+			'afghanistan'                      => 'Afghanistan',
+			'labor'                            => 'Labor',
+			'women'                            => 'Women',
+			'politics'                         => 'Politics',
+			'economy'                          => 'Economy',
+			'science-and-art'                  => 'Science and Art',
+			'taliban'                          => 'Taliban',
+			'afghanistan-left-movement'        => 'Afghanistan Left Movement',
+			'international-communist-movement' => 'International Communist Movement',
+			'topic-uncategorized'              => 'Uncategorized',
+		),
+		'publication'             => array(
+			'shola-jawid'         => 'Shola Jawid',
+			'shola-jawid-dowre-1' => 'First Period',
+			'shola-jawid-dowre-2' => 'Second Period',
+			'shola-jawid-dowre-3' => 'Third Period',
+			'shola-jawid-dowre-4' => 'Fourth Period',
+			'a-world-to-win'      => 'A World to Win',
+		),
+		'collection'              => array(
+			'classics'                 => 'Classics',
+			'international-movement'   => 'International Movement',
+			'critique-polemic'         => 'Critique and Polemic',
+			'collection-uncategorized' => 'Uncategorized',
+		),
+		'party_document_category' => array(
+			'foundational-documents' => 'Foundational Documents',
+			'congress-documents'     => 'Congress Documents',
+		),
+		'report'                  => array(
+			'reports'              => 'Reports',
+			'report-uncategorized' => 'Uncategorized',
+		),
+	);
+
+	/**
+	 * English titles for the section Pages both languages share, by slug.
+	 *
+	 * @var array<string,string>
+	 */
+	const DEFAULT_ENGLISH_PAGE_TITLES = array(
+		'publications'       => 'Publications',
+		'library'            => 'Library',
+		'reports'            => 'Reports',
+		'party-documents'    => 'Party Documents',
+		'party-publications' => 'Party Publications',
+		'topics'             => 'Topics',
+		'selected'           => 'Translations',
+		'leaflets'           => 'Leaflets',
+	);
+
+	/**
+	 * Fills in the English names above once, only where the field is empty —
+	 * a name an editor typed is never replaced, and one they later clear
+	 * stays cleared.
+	 *
+	 * @return void
+	 */
+	public static function seed_missing_english_names() {
+		if ( get_option( 'shcore_english_names_seeded' ) ) {
+			return;
+		}
+
+		foreach ( self::DEFAULT_ENGLISH_TERM_NAMES as $taxonomy => $names ) {
+			foreach ( $names as $slug => $name_en ) {
+				$term = get_term_by( 'slug', $slug, $taxonomy );
+				if ( $term && '' === (string) get_term_meta( $term->term_id, 'shcore_term_name_en', true ) ) {
+					update_term_meta( $term->term_id, 'shcore_term_name_en', $name_en );
+				}
+			}
+		}
+
+		foreach ( self::DEFAULT_ENGLISH_PAGE_TITLES as $slug => $title_en ) {
+			$page = get_page_by_path( $slug );
+			if ( $page && '' === (string) get_post_meta( $page->ID, 'shcore_page_title_en', true ) ) {
+				update_post_meta( $page->ID, 'shcore_page_title_en', $title_en );
+			}
+		}
+
+		update_option( 'shcore_english_names_seeded', 1 );
 	}
 
 	/* ------------------------------------------------------------------ */

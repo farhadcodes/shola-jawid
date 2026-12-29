@@ -47,7 +47,7 @@ $party_publications_query = new WP_Query(
 				'items' => array(
 					array(
 						'label' => __( 'انتشارات حزب', 'shola-jawid' ),
-						'url'   => home_url( '/party-publications/' ),
+						'url'   => shola_get_section_url( '/party-publications/' ),
 					),
 				),
 			)

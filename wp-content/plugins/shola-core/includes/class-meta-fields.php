@@ -644,6 +644,32 @@ class Meta_Fields {
 				'auth_callback'     => $auth_callback,
 			)
 		);
+		// Same flag for the English homepage; none set = English follows Persian.
+		register_post_meta(
+			'hero_section',
+			'shcore_hero_active_en',
+			array(
+				'type'              => 'boolean',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'default'           => false,
+				'sanitize_callback' => 'rest_sanitize_boolean',
+				'auth_callback'     => $auth_callback,
+			)
+		);
+		// Which part of an article's photo stays visible in the homepage header.
+		register_post_meta(
+			'post',
+			'shcore_hero_image_position',
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'default'           => 'center',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_hero_image_position' ),
+				'auth_callback'     => $auth_callback,
+			)
+		);
 		register_post_meta(
 			'hero_section',
 			'shcore_hero_layout',
@@ -934,6 +960,16 @@ class Meta_Fields {
 	}
 
 	/**
+	 * Restrict the header photo's visible part to the three choices offered.
+	 *
+	 * @param mixed $value Raw meta value.
+	 * @return string
+	 */
+	public static function sanitize_hero_image_position( $value ) {
+		return in_array( $value, array( 'top', 'center', 'bottom' ), true ) ? $value : 'center';
+	}
+
+	/**
 	 * Restrict to the sitewide-header layouts this feature ships with —
 	 * just `default` (today's existing header) for now. New layouts get
 	 * added here as they're built, same as sanitize_hero_layout() above.
@@ -1069,6 +1105,7 @@ class Meta_Fields {
 		 * position/collapsed state, not user-facing text.
 		 */
 		add_meta_box( 'shcore_selected_field', __( 'ترجمه', 'shola-core' ), array( __CLASS__, 'render_selected_metabox' ), 'post', 'side', 'high' );
+		add_meta_box( 'shcore_hero_image_position_field', __( 'تصویر در هدر صفحهٔ اصلی', 'shola-core' ), array( __CLASS__, 'render_hero_image_position_metabox' ), 'post', 'side', 'default' );
 		add_meta_box( 'shcore_hero_fields', __( 'تنظیمات هدر', 'shola-core' ), array( __CLASS__, 'render_hero_metabox' ), 'hero_section', 'normal', 'high' );
 		add_meta_box( 'shcore_masthead_fields', __( 'تنظیمات هدر سایت', 'shola-core' ), array( __CLASS__, 'render_masthead_metabox' ), 'masthead_section', 'normal', 'high' );
 		/*
@@ -1376,6 +1413,28 @@ class Meta_Fields {
 	}
 
 	/**
+	 * Render the "which part of the photo stays visible" choice for an article.
+	 *
+	 * @param \WP_Post $post Post object.
+	 * @return void
+	 */
+	public static function render_hero_image_position_metabox( $post ) {
+		wp_nonce_field( 'shcore_save_meta', 'shcore_meta_nonce' );
+		$position = self::sanitize_hero_image_position( get_post_meta( $post->ID, 'shcore_hero_image_position', true ) );
+		?>
+		<p>
+			<label for="shcore_hero_image_position"><strong><?php esc_html_e( 'بخشی از تصویر که همیشه دیده شود', 'shola-core' ); ?></strong></label><br>
+			<select id="shcore_hero_image_position" name="shcore_hero_image_position">
+				<option value="top" <?php selected( $position, 'top' ); ?>><?php esc_html_e( 'بالای تصویر', 'shola-core' ); ?></option>
+				<option value="center" <?php selected( $position, 'center' ); ?>><?php esc_html_e( 'وسط تصویر', 'shola-core' ); ?></option>
+				<option value="bottom" <?php selected( $position, 'bottom' ); ?>><?php esc_html_e( 'پایین تصویر', 'shola-core' ); ?></option>
+			</select>
+		</p>
+		<p class="description"><?php esc_html_e( 'وقتی این مقاله در هدر صفحهٔ اصلی است و تصویر آن بلندتر از قاب هدر باشد، این بخش بریده نمی‌شود.', 'shola-core' ); ?></p>
+		<?php
+	}
+
+	/**
 	 * Render the hero_section metabox fields: the active-flag checkbox,
 	 * the layout picker, and (only meaningful for the "lead_rail" layout)
 	 * the rail-publication picker. The headline article itself is
@@ -1388,6 +1447,7 @@ class Meta_Fields {
 	public static function render_hero_metabox( $post ) {
 		wp_nonce_field( 'shcore_save_meta', 'shcore_meta_nonce' );
 		$is_active        = (bool) get_post_meta( $post->ID, 'shcore_hero_active', true );
+		$is_active_en     = (bool) get_post_meta( $post->ID, 'shcore_hero_active_en', true );
 		$layout           = get_post_meta( $post->ID, 'shcore_hero_layout', true );
 		$rail_publication = get_post_meta( $post->ID, 'shcore_hero_rail_publication', true );
 		$layout           = $layout ? $layout : 'single';
@@ -1412,10 +1472,15 @@ class Meta_Fields {
 		<p>
 			<label>
 				<input type="checkbox" id="shcore_hero_active" name="shcore_hero_active" value="1" <?php checked( $is_active ); ?>>
-				<strong><?php esc_html_e( 'این نسخه هم‌اکنون فعال است', 'shola-core' ); ?></strong>
+				<strong><?php esc_html_e( 'فعال در صفحهٔ اصلی فارسی', 'shola-core' ); ?></strong>
+			</label>
+			<br>
+			<label>
+				<input type="checkbox" id="shcore_hero_active_en" name="shcore_hero_active_en" value="1" <?php checked( $is_active_en ); ?>>
+				<strong><?php esc_html_e( 'فعال در صفحهٔ اصلی انگلیسی', 'shola-core' ); ?></strong>
 			</label>
 		</p>
-		<p class="description"><?php esc_html_e( 'فعال‌سازی این نسخه، آن را در صفحهٔ اصلی نمایش می‌دهد و فعال بودن سایر نسخه‌های هدر را خودکار غیرفعال می‌کند.', 'shola-core' ); ?></p>
+		<p class="description"><?php esc_html_e( 'در هر زبان فقط یک هدر فعال است؛ فعال‌کردن این نسخه، نسخهٔ قبلی همان زبان را خودکار غیرفعال می‌کند. اگر برای انگلیسی هیچ نسخه‌ای انتخاب نشود، صفحهٔ انگلیسی از همان هدر فارسی پیروی می‌کند. محتوای هدر (مقاله و شمارهٔ نشریه) همیشه به زبان همان صفحه است.', 'shola-core' ); ?></p>
 		<p>
 			<label for="shcore_hero_layout"><strong><?php esc_html_e( 'نوع چیدمان', 'shola-core' ); ?></strong></label><br>
 			<select id="shcore_hero_layout" name="shcore_hero_layout">
@@ -1727,8 +1792,8 @@ class Meta_Fields {
 			'document'          => array( 'shcore_subtitle', 'shcore_author_source', 'shcore_pdf_id', 'shcore_language', 'shcore_translation_id' ),
 			'party_publication' => array( 'shcore_subtitle', 'shcore_pdf_id', 'shcore_language', 'shcore_translation_id' ),
 			'party_document'    => array( 'shcore_subtitle', 'shcore_serial_number', 'shcore_pdf_id', 'shcore_language', 'shcore_translation_id' ),
-			'post'              => array( 'shcore_subtitle', 'shcore_byline', 'shcore_author_note', 'shcore_language', 'shcore_translation_id', 'shcore_is_selected', 'shcore_translation_original_author', 'shcore_translation_translator' ),
-			'hero_section'      => array( 'shcore_hero_active', 'shcore_hero_layout', 'shcore_hero_rail_publication' ),
+			'post'              => array( 'shcore_subtitle', 'shcore_byline', 'shcore_author_note', 'shcore_language', 'shcore_translation_id', 'shcore_is_selected', 'shcore_translation_original_author', 'shcore_translation_translator', 'shcore_hero_image_position' ),
+			'hero_section'      => array( 'shcore_hero_active', 'shcore_hero_active_en', 'shcore_hero_layout', 'shcore_hero_rail_publication' ),
 			'masthead_section'  => array( 'shcore_masthead_active', 'shcore_masthead_layout' ),
 			// leaflet, editors_pick, announcement, page (English-version rollout).
 			'leaflet'           => array( 'shcore_language', 'shcore_translation_id' ),
@@ -1742,16 +1807,16 @@ class Meta_Fields {
 		}
 
 		foreach ( $fields_by_type[ $post->post_type ] as $field ) {
-			if ( 'shcore_hero_active' === $field ) {
+			if ( 'shcore_hero_active' === $field || 'shcore_hero_active_en' === $field ) {
 				// A checkbox is absent from $_POST entirely when unchecked
 				// — unlike every other field here, "not present" is a real,
 				// meaningful value (inactive), not "leave the old value
 				// alone", so this can't use the generic isset() branch
 				// below.
-				$is_active = isset( $_POST['shcore_hero_active'] );
-				update_post_meta( $post_id, 'shcore_hero_active', $is_active );
+				$is_active = isset( $_POST[ $field ] );
+				update_post_meta( $post_id, $field, $is_active );
 				if ( $is_active ) {
-					self::deactivate_other_hero_sections( $post_id );
+					self::deactivate_other_hero_sections( $post_id, $field );
 				}
 				continue;
 			}
@@ -1840,10 +1905,11 @@ class Meta_Fields {
 	 * never from register_meta()'s sanitize_callback, since that callback
 	 * has no way to see or modify *other* posts.
 	 *
-	 * @param int $active_id Post ID of the hero_section just marked active.
+	 * @param int    $active_id Post ID of the hero_section just marked active.
+	 * @param string $meta_key  Which language's flag: shcore_hero_active (Persian) or shcore_hero_active_en.
 	 * @return void
 	 */
-	private static function deactivate_other_hero_sections( $active_id ) {
+	private static function deactivate_other_hero_sections( $active_id, $meta_key ) {
 		$others = get_posts(
 			array(
 				'post_type'      => 'hero_section',
@@ -1855,8 +1921,37 @@ class Meta_Fields {
 		);
 
 		foreach ( $others as $other_id ) {
-			update_post_meta( $other_id, 'shcore_hero_active', false );
+			update_post_meta( $other_id, $meta_key, false );
 		}
+	}
+
+	/**
+	 * The homepage header in use for one language. English uses the Persian
+	 * one until an English choice is made.
+	 *
+	 * @param string $lang 'fa' or 'en'.
+	 * @return \WP_Post|null
+	 */
+	public static function get_active_hero_section( $lang ) {
+		$meta_keys = ( 'en' === $lang ) ? array( 'shcore_hero_active_en', 'shcore_hero_active' ) : array( 'shcore_hero_active' );
+		foreach ( $meta_keys as $meta_key ) {
+			$found = get_posts(
+				array(
+					'post_type'      => 'hero_section',
+					'posts_per_page' => 1,
+					'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- single boolean flag, tiny post type, admin-managed.
+						array(
+							'key'   => $meta_key,
+							'value' => '1',
+						),
+					),
+				)
+			);
+			if ( $found ) {
+				return $found[0];
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -1889,9 +1984,16 @@ class Meta_Fields {
 		if ( 'shcore_hero_status' !== $column ) {
 			return;
 		}
-		$is_active = (bool) get_post_meta( $post_id, 'shcore_hero_active', true );
-		if ( $is_active ) {
-			echo '<strong style="color:#0a7d2c">' . esc_html__( 'فعال', 'shola-core' ) . '</strong>';
+		$active_in = array();
+		if ( get_post_meta( $post_id, 'shcore_hero_active', true ) ) {
+			$active_in[] = __( 'فعال در فارسی', 'shola-core' );
+		}
+		$english_hero = self::get_active_hero_section( 'en' );
+		if ( $english_hero && $english_hero->ID === (int) $post_id ) {
+			$active_in[] = __( 'فعال در انگلیسی', 'shola-core' );
+		}
+		if ( $active_in ) {
+			echo '<strong style="color:#0a7d2c">' . implode( '<br>', array_map( 'esc_html', $active_in ) ) . '</strong>';
 		} else {
 			echo '<span style="color:#777">' . esc_html__( 'غیرفعال', 'shola-core' ) . '</span>';
 		}
@@ -1959,16 +2061,21 @@ class Meta_Fields {
 		if ( 'hero_section' !== $post->post_type || ! current_user_can( 'edit_post', $post->ID ) ) {
 			return $actions;
 		}
-		if ( (bool) get_post_meta( $post->ID, 'shcore_hero_active', true ) ) {
-			return $actions;
-		}
-
-		$url = wp_nonce_url(
-			admin_url( 'admin.php?action=shcore_set_active_hero&post=' . $post->ID ),
-			'shcore_set_active_hero_' . $post->ID
+		$choices = array(
+			'fa' => array( 'shcore_hero_active', __( 'فعال‌کردن در فارسی', 'shola-core' ) ),
+			'en' => array( 'shcore_hero_active_en', __( 'فعال‌کردن در انگلیسی', 'shola-core' ) ),
 		);
+		foreach ( $choices as $lang => list( $meta_key, $label ) ) {
+			if ( get_post_meta( $post->ID, $meta_key, true ) ) {
+				continue;
+			}
+			$url = wp_nonce_url(
+				admin_url( 'admin.php?action=shcore_set_active_hero&post=' . $post->ID . '&hero_lang=' . $lang ),
+				'shcore_set_active_hero_' . $post->ID
+			);
 
-		$actions['shcore_set_active_hero'] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'تنظیم به‌عنوان فعال', 'shola-core' ) . '</a>';
+			$actions[ 'shcore_set_active_hero_' . $lang ] = '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
+		}
 		return $actions;
 	}
 
@@ -1992,8 +2099,9 @@ class Meta_Fields {
 			wp_die( esc_html__( 'درخواست نامعتبر است.', 'shola-core' ) );
 		}
 
-		update_post_meta( $post_id, 'shcore_hero_active', true );
-		self::deactivate_other_hero_sections( $post_id );
+		$meta_key = ( isset( $_GET['hero_lang'] ) && 'en' === $_GET['hero_lang'] ) ? 'shcore_hero_active_en' : 'shcore_hero_active';
+		update_post_meta( $post_id, $meta_key, true );
+		self::deactivate_other_hero_sections( $post_id, $meta_key );
 
 		wp_safe_redirect( admin_url( 'edit.php?post_type=hero_section' ) );
 		exit;

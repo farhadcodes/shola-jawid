@@ -37,15 +37,6 @@ $shola_lang = \SholaCore\Language::current();
 				<p class="section-marker"></p>
 				<h1 class="h-page"><?php esc_html_e( 'نشرات', 'shola-jawid' ); ?></h1>
 			</div>
-			<?php
-			/*
-			 * Publication name updated, Phase D (2026-08-26,
-			 * docs/CHANGELOG.md) — organization-name rename; sentence
-			 * structure and the جهان برای فتح reference left unchanged
-			 * per instruction.
-			 */
-			?>
-			<p class="dek"><?php esc_html_e( 'دو نشریه با آرشیو کامل PDF. «حزب کمونیست (مائوئیست) افغانستان» جاری منتشر می‌شود؛ «جهان برای فتح» به‌صورت آرشیو تاریخی نگه‌داری می‌شود.', 'shola-jawid' ); ?></p>
 		</header>
 
 		<div class="publications-list">
@@ -64,8 +55,8 @@ $shola_lang = \SholaCore\Language::current();
 					<div>
 						<p class="<?php echo $is_current ? 'badge-current' : 'badge-archive'; ?>"><?php echo esc_html( shola_publication_status_label( $slug ) ); ?></p>
 						<h2 class="h-page"><?php echo esc_html( shola_get_term_label( $term, $shola_lang ) ); ?></h2>
-						<?php if ( $term->description ) : ?>
-							<p class="dek"><?php echo esc_html( $term->description ); ?></p>
+						<?php if ( shola_get_term_description( $term ) ) : ?>
+							<p class="dek"><?php echo esc_html( shola_get_term_description( $term ) ); ?></p>
 						<?php endif; ?>
 						<?php if ( $meta_line ) : ?>
 							<?php // lang="en" removed, 2026-09-10: $meta_line is pure Persian now (shola_get_publication_meta_line()'s own "ISSUE(S)" bug fixed at the source). ?>

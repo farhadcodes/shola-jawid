@@ -98,8 +98,8 @@ $archive_query = new WP_Query(
 				<p class="section-marker"></p>
 				<h1 class="h-page"><?php echo esc_html( $term_label ); ?></h1>
 			</div>
-			<?php if ( $term->description ) : ?>
-				<p class="dek"><?php echo esc_html( $term->description ); ?></p>
+			<?php if ( shola_get_term_description( $term ) ) : ?>
+				<p class="dek"><?php echo esc_html( shola_get_term_description( $term ) ); ?></p>
 			<?php endif; ?>
 		</header>
 

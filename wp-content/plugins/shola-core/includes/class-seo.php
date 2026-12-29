@@ -83,12 +83,14 @@ class SEO {
 			}
 		} elseif ( is_category() || is_tag() || is_tax() ) {
 			$term = get_queried_object();
-			if ( $term instanceof \WP_Term && $term->description ) {
+			// The description field has no English version, so skip Persian text on English pages.
+			$wrong_language = $term instanceof \WP_Term && 'en' === Language::current() && preg_match( '/\p{Arabic}/u', $term->description );
+			if ( $term instanceof \WP_Term && $term->description && ! $wrong_language ) {
 				return wp_strip_all_tags( $term->description );
 			}
 		}
 
-		return get_bloginfo( 'description' );
+		return get_bloginfo( 'description', 'display' );
 	}
 
 	/**
@@ -321,7 +323,9 @@ class SEO {
 
 		echo "\n<!-- Shola Core SEO (class-seo.php) -->\n";
 
-		printf( '<meta name="description" content="%s" />' . "\n", esc_attr( $description ) );
+		if ( $description ) {
+			printf( '<meta name="description" content="%s" />' . "\n", esc_attr( $description ) );
+		}
 
 		if ( ! is_singular() ) {
 			// Singular already gets rel_canonical() from core; this fills the gap for everything else.
@@ -340,10 +344,12 @@ class SEO {
 			printf( '<link rel="alternate" hreflang="x-default" href="%s" />' . "\n", esc_url( $x_default ) );
 		}
 
-		printf( '<meta property="og:site_name" content="%s" />' . "\n", esc_attr( get_bloginfo( 'name' ) ) );
+		printf( '<meta property="og:site_name" content="%s" />' . "\n", esc_attr( get_bloginfo( 'name', 'display' ) ) );
 		printf( '<meta property="og:type" content="%s" />' . "\n", esc_attr( $is_singular ? 'article' : 'website' ) );
 		printf( '<meta property="og:title" content="%s" />' . "\n", esc_attr( $title ) );
-		printf( '<meta property="og:description" content="%s" />' . "\n", esc_attr( $description ) );
+		if ( $description ) {
+			printf( '<meta property="og:description" content="%s" />' . "\n", esc_attr( $description ) );
+		}
 		printf( '<meta property="og:url" content="%s" />' . "\n", esc_url( $canonical ) );
 		printf( '<meta property="og:locale" content="%s" />' . "\n", esc_attr( is_rtl() ? 'fa_AF' : get_locale() ) );
 		printf( '<meta property="og:image" content="%s" />' . "\n", esc_url( $image_url ) );

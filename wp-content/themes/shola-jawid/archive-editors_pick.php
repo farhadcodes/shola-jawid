@@ -37,7 +37,7 @@ $paged = max( 1, get_query_var( 'paged' ) );
 				'items' => array(
 					array(
 						'label' => __( 'گزیده‌ها', 'shola-jawid' ),
-						'url'   => home_url( '/editors-picks/' ),
+						'url'   => shola_get_section_url( '/editors-picks/' ),
 					),
 				),
 			)

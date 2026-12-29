@@ -74,7 +74,7 @@ $shola_quick_nav        = shola_get_masthead_quick_nav_items();
 			?>
 		<?php endif; ?>
 		<span class="mast-two-tier-flag-glow" aria-hidden="true"></span>
-		<a href="<?php echo esc_url( $shola_quick_nav['home']['url'] ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) . ' — ' . __( 'صفحهٔ اصلی', 'shola-jawid' ) ); ?>" class="mast-two-tier-brand">
+		<a href="<?php echo esc_url( $shola_quick_nav['home']['url'] ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) . ' — ' . __( 'صفحهٔ اصلی', 'shola-jawid' ) ); ?>" class="mast-two-tier-brand">
 			<span class="mast-nameplate"><?php bloginfo( 'name' ); ?></span>
 			<span class="mast-runner" lang="en"><?php echo esc_html( shola_get_masthead_runner() ); ?></span>
 		</a>

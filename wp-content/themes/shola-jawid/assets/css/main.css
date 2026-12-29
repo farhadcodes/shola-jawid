@@ -2602,6 +2602,9 @@ html:not([dir="rtl"]) .link-more:hover .arr { transform: translateY(-1px) transl
   .hero-media { height: calc(100vh - 120px); height: calc(100dvh - var(--masthead-h, 120px)); min-height: 180px; }
 }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Per-article choice of which part of the photo the frame keeps. */
+.hero-media img.hero-img--top { object-position: center top; }
+.hero-media img.hero-img--bottom { object-position: center bottom; }
 
 /* Gray wash (70%) over the photo */
 .hero-lead::before {
@@ -3273,6 +3276,11 @@ html:not([dir="rtl"]) .link-more:hover .arr { transform: translateY(-1px) transl
   scrollbar-width: none;
 }
 .hero-filmstrip-track::-webkit-scrollbar { display: none; }
+/* English reads the other way, so its far edge is the right one. */
+html:not([dir="rtl"]) .hero-filmstrip-track {
+  mask-image: linear-gradient(to right, black 0%, black 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black 0%, black 78%, transparent 100%);
+}
 .hero-strip-card {
   flex: 0 0 auto;
   scroll-snap-align: start;
@@ -3401,6 +3409,11 @@ html:not([dir="rtl"]) .hero-filmstrip-arrow svg { transform: scaleX(-1); }
   display: block;
   position: absolute;
   inset: 0;
+  /* Undo the full-screen height every other layout gives .hero-media:
+     it made the photo taller than this card, hiding its bottom part. */
+  height: auto;
+  min-height: 0;
+  max-height: none;
   overflow: hidden;
 }
 /*

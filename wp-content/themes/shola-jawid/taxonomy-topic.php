@@ -95,9 +95,6 @@ $term_link  = $term_link ? $term_link : get_term_link( $term );
 				<p class="section-marker"></p>
 				<h1 class="h-page"><?php echo esc_html( $term_label ); ?></h1>
 			</div>
-			<?php if ( $term->description ) : ?>
-				<p class="dek"><?php echo esc_html( $term->description ); ?></p>
-			<?php endif; ?>
 		</header>
 
 		<nav class="topic-nav" aria-label="<?php esc_attr_e( 'پیمایش موضوعات', 'shola-jawid' ); ?>">

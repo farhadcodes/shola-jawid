@@ -43,7 +43,7 @@ $paged = max( 1, get_query_var( 'paged' ) );
 						// single-announcement.php's own breadcrumb, which
 						// already uses this label for the same section.
 						'label' => __( 'اطلاعیه‌ها', 'shola-jawid' ),
-						'url'   => home_url( '/announcements/' ),
+						'url'   => shola_get_section_url( '/announcements/' ),
 					),
 				),
 			)

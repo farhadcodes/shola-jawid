@@ -359,7 +359,7 @@ class Category_Manager {
 	 * @return string
 	 */
 	public static function translate_list_cats_name_for_admin_language( $name, $term ) {
-		if ( ! is_admin() || 'en' !== Language::get_admin_language() || ! array_key_exists( $term->taxonomy, self::MANAGED ) ) {
+		if ( ! is_admin() || 'en' !== Language::get_admin_language() || ! $term instanceof \WP_Term || ! array_key_exists( $term->taxonomy, self::MANAGED ) ) {
 			return $name;
 		}
 
@@ -381,7 +381,7 @@ class Category_Manager {
 	 * @return string
 	 */
 	public static function translate_term_name_for_admin_language( $padded_name, $term ) {
-		if ( ! is_admin() || 'en' !== Language::get_admin_language() || ! array_key_exists( $term->taxonomy, self::MANAGED ) ) {
+		if ( ! is_admin() || 'en' !== Language::get_admin_language() || ! $term instanceof \WP_Term || ! array_key_exists( $term->taxonomy, self::MANAGED ) ) {
 			return $padded_name;
 		}
 

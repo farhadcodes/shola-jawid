@@ -103,5 +103,27 @@ function shola_admin_enqueue_jalali_months_block_editor() {
 		wp_get_theme()->get( 'Version' ),
 		true
 	);
+
+	wp_enqueue_script(
+		'shola-admin-blockeditor-jalali',
+		get_theme_file_uri( 'assets/js/admin-blockeditor-jalali.js' ),
+		array( 'wp-data', 'wp-editor', 'persian-calendar-main', 'shola-admin-jalali-months' ),
+		wp_get_theme()->get( 'Version' ),
+		true
+	);
 }
 add_action( 'enqueue_block_editor_assets', 'shola_admin_enqueue_jalali_months_block_editor', 20 );
+
+/**
+ * WordPress's Dari translation turned the date format "Y/m/d" into the
+ * words «سال/ماه/روز», so every admin list showed those words instead of
+ * the date. Keeps it a format.
+ *
+ * @param string $translation Translated text.
+ * @param string $text        Original text.
+ * @return string
+ */
+function shola_keep_admin_date_format( $translation, $text ) {
+	return 'Y/m/d' === $text ? $text : $translation;
+}
+add_filter( 'gettext_default', 'shola_keep_admin_date_format', 10, 2 );

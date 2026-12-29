@@ -58,7 +58,7 @@ $shola_about_logo_id = get_theme_mod( 'custom_logo' );
 					array(
 						'class'   => 'about-page-logo',
 						'loading' => 'eager',
-						'alt'     => get_bloginfo( 'name' ),
+						'alt'     => get_bloginfo( 'name', 'display' ),
 					)
 				); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() escapes internally.
 				?>

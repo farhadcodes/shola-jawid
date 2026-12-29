@@ -1591,6 +1591,25 @@ function shola_render_hero_body( $hero ) {
 }
 
 /**
+ * The headline article's photo for the homepage header, keeping the part
+ * the editor chose (top/center/bottom) in view. The shola_hero_wide file is
+ * already cut around its center, so top/bottom use the uncut photo.
+ *
+ * @param WP_Post $hero The headline article.
+ * @return string HTML img element.
+ */
+function shola_get_hero_image( $hero ) {
+	$position = get_post_meta( $hero->ID, 'shcore_hero_image_position', true );
+	$attr     = array( 'loading' => 'eager' );
+	if ( ! in_array( $position, array( 'top', 'bottom' ), true ) ) {
+		return shola_get_featured_image( $hero, 'shola_hero_wide', $attr );
+	}
+
+	$attr['class'] = 'hero-img--' . $position;
+	return shola_get_featured_image( $hero, '2048x2048', $attr );
+}
+
+/**
  * Renders the "latest issue of a publication" card content shown by three
  * hero_section layouts (front-page.php): `lead_rail`'s side column,
  * `overlay`'s floating card, and `feature_card`'s rail column. Identical
@@ -1838,6 +1857,20 @@ function shola_get_term_label( $term, $lang ) {
 
 	$name_en = get_term_meta( $term->term_id, 'shcore_term_name_en', true );
 	return $name_en ? $name_en : $term->name;
+}
+
+/**
+ * A term's description for the current page. The field has no English
+ * version, so Persian text is left out of English pages.
+ *
+ * @param \WP_Term $term Term object.
+ * @return string
+ */
+function shola_get_term_description( $term ) {
+	if ( 'en' === \SholaCore\Language::current() && preg_match( '/\p{Arabic}/u', $term->description ) ) {
+		return '';
+	}
+	return $term->description;
 }
 
 /**
@@ -2122,6 +2155,17 @@ function shola_get_masthead_quick_nav_items() {
 			'label' => $is_en ? 'Contact Us' : __( 'تماس', 'shola-jawid' ),
 		),
 	);
+}
+
+/**
+ * URL of a section that lives at the same path in both languages
+ * (/announcements/, /leaflets/, ...), in the current page's language.
+ *
+ * @param string $path Root-relative path with both slashes, e.g. '/leaflets/'.
+ * @return string
+ */
+function shola_get_section_url( $path ) {
+	return home_url( ( 'en' === \SholaCore\Language::current() ? '/en' : '' ) . $path );
 }
 
 /**

@@ -341,13 +341,17 @@ add_action( 'admin_init', 'shola_maybe_seed_selected_page' );
  * @return void
  */
 function shola_maybe_seed_leaflets_page() {
-	if ( get_option( 'shola_seeded_leaflets_page' ) ) {
+	// Versioned flag: the first seed can be marked done on a site where the page was later removed (production, 2026-12-29).
+	if ( 2 === (int) get_option( 'shola_seeded_leaflets_page' ) ) {
 		return;
 	}
 
 	$existing = get_page_by_path( 'leaflets' );
 	if ( $existing ) {
-		update_option( 'shola_seeded_leaflets_page', true );
+		if ( 'publish' !== $existing->post_status ) {
+			wp_publish_post( $existing );
+		}
+		update_option( 'shola_seeded_leaflets_page', 2 );
 		return;
 	}
 
@@ -366,7 +370,7 @@ function shola_maybe_seed_leaflets_page() {
 	}
 
 	update_post_meta( $page_id, '_wp_page_template', 'page-leaflets.php' );
-	update_option( 'shola_seeded_leaflets_page', true );
+	update_option( 'shola_seeded_leaflets_page', 2 );
 }
 add_action( 'admin_init', 'shola_maybe_seed_leaflets_page' );
 
@@ -515,6 +519,48 @@ function shola_maybe_add_party_documents_menu_item() {
 add_action( 'admin_init', 'shola_maybe_add_party_documents_menu_item' );
 
 /**
+ * Adds a گزارش item to the «بخش‌ها» menu once, if it has none — same
+ * reasoning as shola_maybe_add_party_documents_menu_item() above.
+ *
+ * @return void
+ */
+function shola_maybe_add_reports_menu_item() {
+	if ( get_option( 'shola_added_reports_menu_item' ) ) {
+		return;
+	}
+
+	$locations = get_nav_menu_locations();
+	$menu_id   = isset( $locations['menu_sections'] ) ? (int) $locations['menu_sections'] : 0;
+	if ( ! $menu_id || ! wp_get_nav_menu_object( $menu_id ) ) {
+		return;
+	}
+
+	foreach ( (array) wp_get_nav_menu_items( $menu_id ) as $item ) {
+		if ( '/reports' === untrailingslashit( (string) wp_parse_url( $item->url, PHP_URL_PATH ) ) ) {
+			update_option( 'shola_added_reports_menu_item', 1 );
+			return;
+		}
+	}
+
+	$item_id = wp_update_nav_menu_item(
+		$menu_id,
+		0,
+		array(
+			'menu-item-status' => 'publish',
+			'menu-item-type'   => 'custom',
+			// Not translated: the stored title is the Persian one, even when an editor's dashboard is in English.
+			'menu-item-title'  => 'گزارش',
+			'menu-item-url'    => home_url( '/reports/' ),
+		)
+	);
+
+	if ( ! is_wp_error( $item_id ) ) {
+		update_option( 'shola_added_reports_menu_item', 1 );
+	}
+}
+add_action( 'admin_init', 'shola_maybe_add_reports_menu_item' );
+
+/**
  * On an English page: removes popup-menu items with no published
  * English content yet, and rewrites the URL and label of every item
  * that stays (they're all seeded once as hardcoded Persian WP posts,
@@ -540,6 +586,7 @@ function shola_hide_empty_language_nav_items( $items, $args ) {
 		'/publications/'    => 'Publications',
 		'/library/'         => 'Library',
 		'/party-documents/' => 'Party Documents',
+		'/reports/'         => 'Reports',
 		'/announcements/'   => 'Announcements',
 		'/about/'           => 'About Us',
 		'/contact/'         => 'Contact Us',
@@ -761,7 +808,7 @@ function shola_skip_404_for_secondary_query_pagination( $preempt, $query ) {
 	// longer runs a paginated secondary query at all (its flat document
 	// grid was removed the same day; it's tiles-only now).
 	$paginated_taxonomies = array( 'topic', 'collection', 'publication', 'party_document_category' );
-	$paginated_pages      = array( 'party-publications', 'reports' );
+	$paginated_pages      = array( 'party-publications', 'reports', 'leaflets', 'selected' );
 
 	if ( $query->is_tax( $paginated_taxonomies ) || $query->is_page( $paginated_pages ) ) {
 		return true;

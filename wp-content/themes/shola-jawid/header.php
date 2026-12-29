@@ -238,7 +238,7 @@ if ( 'logo-light' === $shola_masthead_layout ) {
 			</nav>
 		</div>
 
-		<a href="<?php echo esc_url( $shola_quick_nav['home']['url'] ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) . ' — ' . __( 'صفحهٔ اصلی', 'shola-jawid' ) ); ?>" class="mast-brand">
+		<a href="<?php echo esc_url( $shola_quick_nav['home']['url'] ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) . ' — ' . __( 'صفحهٔ اصلی', 'shola-jawid' ) ); ?>" class="mast-brand">
 			<?php
 			/*
 			 * `logo` layout (2026-09-14): the site name text is replaced
@@ -259,7 +259,7 @@ if ( 'logo-light' === $shola_masthead_layout ) {
 					array(
 						'class'   => 'mast-logo',
 						'loading' => 'eager',
-						'alt'     => get_bloginfo( 'name' ),
+						'alt'     => get_bloginfo( 'name', 'display' ),
 					)
 				);
 			} else {
@@ -321,7 +321,7 @@ if ( 'logo-light' === $shola_masthead_layout ) {
 			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>
 			<span><?php esc_html_e( 'بستن', 'shola-jawid' ); ?></span>
 		</button>
-		<a href="<?php echo esc_url( $shola_quick_nav['home']['url'] ); ?>" class="mast-nameplate mast-nameplate--menu" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) . ' — ' . __( 'صفحهٔ اصلی', 'shola-jawid' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
+		<a href="<?php echo esc_url( $shola_quick_nav['home']['url'] ); ?>" class="mast-nameplate mast-nameplate--menu" aria-label="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) . ' — ' . __( 'صفحهٔ اصلی', 'shola-jawid' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
 	</div>
 
 	<?php

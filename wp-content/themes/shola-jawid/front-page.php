@@ -95,19 +95,7 @@ $hero       = $hero_query->have_posts() ? $hero_query->posts[0] : null;
  * see class-post-types.php's hero_section docblock for why this CPT
  * never controls *which* article leads, only the layout around it.
  */
-$active_hero_query  = new WP_Query(
-	array(
-		'post_type'      => 'hero_section',
-		'posts_per_page' => 1,
-		'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- single boolean flag, tiny post type, admin-managed.
-			array(
-				'key'   => 'shcore_hero_active',
-				'value' => '1',
-			),
-		),
-	)
-);
-$active_hero        = $active_hero_query->have_posts() ? $active_hero_query->posts[0] : null;
+$active_hero        = \SholaCore\Meta_Fields::get_active_hero_section( \SholaCore\Language::current() );
 $hero_layout        = $active_hero ? get_post_meta( $active_hero->ID, 'shcore_hero_layout', true ) : 'single';
 $hero_layout        = $hero_layout ? $hero_layout : 'single';
 $hero_rail_issue    = null;
@@ -134,6 +122,17 @@ if ( $hero && in_array( $hero_layout, array( 'lead_rail', 'overlay', 'rail_full'
 		);
 		$hero_rail_query = new WP_Query( \SholaCore\Language::add_language_filter( $hero_rail_args ) );
 		$hero_rail_issue = $hero_rail_query->have_posts() ? $hero_rail_query->posts[0] : null;
+
+		// English: with no issue of that publication yet, use the newest English issue of any publication.
+		if ( ! $hero_rail_issue && 'en' === \SholaCore\Language::current() ) {
+			unset( $hero_rail_args['tax_query'] );
+			$hero_rail_query = new WP_Query( \SholaCore\Language::add_language_filter( $hero_rail_args ) );
+			$hero_rail_issue = $hero_rail_query->have_posts() ? $hero_rail_query->posts[0] : null;
+			$hero_rail_terms = $hero_rail_issue ? get_the_terms( $hero_rail_issue, 'publication' ) : array();
+			if ( $hero_rail_terms && ! is_wp_error( $hero_rail_terms ) ) {
+				$hero_rail_pub_term = $hero_rail_terms[0];
+			}
+		}
 	}
 
 	// No issue found for the configured publication (none published
@@ -179,7 +178,7 @@ if ( $hero && 'filmstrip' === $hero_layout ) {
 <?php if ( $hero && 'single' === $hero_layout ) : ?>
 	<section class="hero-lead" aria-label="<?php esc_attr_e( 'مقالهٔ سرخط', 'shola-jawid' ); ?>">
 		<a href="<?php echo esc_url( get_permalink( $hero ) ); ?>" class="hero-media" aria-hidden="true" tabindex="-1">
-			<?php echo shola_get_featured_image( $hero, 'shola_hero_wide', array( 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shola_get_featured_image() escapes internally. ?>
+			<?php echo shola_get_hero_image( $hero ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside shola_get_featured_image(). ?>
 		</a>
 		<div class="wrap">
 			<div class="hero-body">
@@ -211,7 +210,7 @@ if ( $hero && 'filmstrip' === $hero_layout ) {
 	<section class="hero-lead hero-lead--with-rail" aria-label="<?php esc_attr_e( 'مقالهٔ سرخط', 'shola-jawid' ); ?>">
 		<div class="hero-main">
 			<a href="<?php echo esc_url( get_permalink( $hero ) ); ?>" class="hero-media" aria-hidden="true" tabindex="-1">
-				<?php echo shola_get_featured_image( $hero, 'shola_hero_wide', array( 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shola_get_featured_image() escapes internally. ?>
+				<?php echo shola_get_hero_image( $hero ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside shola_get_featured_image(). ?>
 			</a>
 			<div class="wrap">
 				<div class="hero-body">
@@ -247,7 +246,7 @@ if ( $hero && 'filmstrip' === $hero_layout ) {
 	?>
 	<section class="hero-lead hero-lead--overlay" aria-label="<?php esc_attr_e( 'مقالهٔ سرخط', 'shola-jawid' ); ?>">
 		<a href="<?php echo esc_url( get_permalink( $hero ) ); ?>" class="hero-media" aria-hidden="true" tabindex="-1">
-			<?php echo shola_get_featured_image( $hero, 'shola_hero_wide', array( 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shola_get_featured_image() escapes internally. ?>
+			<?php echo shola_get_hero_image( $hero ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside shola_get_featured_image(). ?>
 		</a>
 		<div class="wrap">
 			<div class="hero-body">
@@ -279,7 +278,7 @@ if ( $hero && 'filmstrip' === $hero_layout ) {
 	?>
 	<section class="hero-lead hero-lead--overlay" aria-label="<?php esc_attr_e( 'مقالهٔ سرخط', 'shola-jawid' ); ?>">
 		<a href="<?php echo esc_url( get_permalink( $hero ) ); ?>" class="hero-media" aria-hidden="true" tabindex="-1">
-			<?php echo shola_get_featured_image( $hero, 'shola_hero_wide', array( 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shola_get_featured_image() escapes internally. ?>
+			<?php echo shola_get_hero_image( $hero ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside shola_get_featured_image(). ?>
 		</a>
 		<div class="wrap">
 			<div class="hero-body">
@@ -321,7 +320,7 @@ if ( $hero && 'filmstrip' === $hero_layout ) {
 	<section class="hero-lead hero-lead--rail-full" aria-label="<?php esc_attr_e( 'مقالهٔ سرخط', 'shola-jawid' ); ?>">
 		<div class="hero-main">
 			<a href="<?php echo esc_url( get_permalink( $hero ) ); ?>" class="hero-media" aria-hidden="true" tabindex="-1">
-				<?php echo shola_get_featured_image( $hero, 'shola_hero_wide', array( 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shola_get_featured_image() escapes internally. ?>
+				<?php echo shola_get_hero_image( $hero ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside shola_get_featured_image(). ?>
 			</a>
 			<div class="wrap">
 				<div class="hero-body">
@@ -357,7 +356,7 @@ if ( $hero && 'filmstrip' === $hero_layout ) {
 	?>
 	<section class="hero-lead hero-lead--filmstrip" aria-label="<?php esc_attr_e( 'مقالهٔ سرخط', 'shola-jawid' ); ?>">
 		<a href="<?php echo esc_url( get_permalink( $hero ) ); ?>" class="hero-media" aria-hidden="true" tabindex="-1">
-			<?php echo shola_get_featured_image( $hero, 'shola_hero_wide', array( 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shola_get_featured_image() escapes internally. ?>
+			<?php echo shola_get_hero_image( $hero ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside shola_get_featured_image(). ?>
 		</a>
 		<div class="wrap">
 			<div class="hero-body">
@@ -404,7 +403,7 @@ if ( $hero && 'filmstrip' === $hero_layout ) {
 		<div class="hero-feature-card-inner">
 			<div class="hero-feature-main">
 				<a href="<?php echo esc_url( get_permalink( $hero ) ); ?>" class="hero-media" aria-hidden="true" tabindex="-1">
-					<?php echo shola_get_featured_image( $hero, 'shola_hero_wide', array( 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shola_get_featured_image() escapes internally. ?>
+					<?php echo shola_get_hero_image( $hero ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside shola_get_featured_image(). ?>
 				</a>
 				<div class="hero-feature-card-box">
 					<?php shola_render_hero_body( $hero ); ?>
@@ -591,7 +590,7 @@ if ( $has_editorspicks ) {
 					<p class="section-marker"></p>
 					<h2 class="h-section"><?php esc_html_e( 'مقالات', 'shola-jawid' ); ?></h2>
 				</div>
-				<a class="link-more" href="<?php echo esc_url( home_url( '/topics/' ) ); ?>"><?php esc_html_e( 'همهٔ مقالات', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
+				<a class="link-more" href="<?php echo esc_url( shola_get_section_url( '/topics/' ) ); ?>"><?php esc_html_e( 'همهٔ مقالات', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
 			</div>
 			<div class="<?php echo esc_attr( $grid_cards_classes ); ?>">
 				<?php
@@ -720,7 +719,7 @@ $leaflet_teaser_query = shola_get_leaflets_query( array( 'posts_per_page' => 1 )
 				echo shola_get_featured_image( get_post(), 'full', array( 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shola_get_featured_image() escapes internally.
 				?>
 			</a>
-			<a class="link-more" href="<?php echo esc_url( home_url( '/leaflets/' ) ); ?>"><?php esc_html_e( 'مشاهدهٔ آرشیو تراکت‌ها', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
+			<a class="link-more" href="<?php echo esc_url( shola_get_section_url( '/leaflets/' ) ); ?>"><?php esc_html_e( 'مشاهدهٔ آرشیو تراکت‌ها', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
 		</div>
 	</section>
 	<?php
@@ -841,7 +840,7 @@ $has_reports   = $reports_query->have_posts();
 				 */
 				?>
 				<div class="section-head-actions">
-					<a class="link-more" href="<?php echo esc_url( home_url( '/reports/' ) ); ?>"><?php esc_html_e( 'همهٔ گزارش‌ها', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
+					<a class="link-more" href="<?php echo esc_url( shola_get_section_url( '/reports/' ) ); ?>"><?php esc_html_e( 'همهٔ گزارش‌ها', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
 					<div class="carousel-nav" role="group" aria-label="<?php esc_attr_e( 'پیمایش گزارش‌ها', 'shola-jawid' ); ?>">
 						<button type="button" class="carousel-nav-btn" data-reports-dir="1" aria-label="<?php esc_attr_e( 'گزارش‌های قدیمی‌تر', 'shola-jawid' ); ?>">
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -1142,7 +1141,7 @@ $selected_query = shola_get_selected_query( array( 'posts_per_page' => 6 ) );
 					<p class="section-marker"></p>
 					<h2 class="h-section"><?php esc_html_e( 'ترجمه', 'shola-jawid' ); ?></h2>
 				</div>
-				<a class="link-more" href="<?php echo esc_url( home_url( '/selected/' ) ); ?>"><?php esc_html_e( 'همهٔ ترجمه‌ها', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
+				<a class="link-more" href="<?php echo esc_url( shola_get_section_url( '/selected/' ) ); ?>"><?php esc_html_e( 'همهٔ ترجمه‌ها', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
 			</div>
 			<div class="selected-list">
 				<?php
@@ -1222,7 +1221,7 @@ $party_publications_query = new WP_Query( \SholaCore\Language::add_language_filt
 					<p class="section-marker"></p>
 					<h2 class="h-section"><?php esc_html_e( 'انتشارات حزب', 'shola-jawid' ); ?></h2>
 				</div>
-				<a class="link-more" href="<?php echo esc_url( home_url( '/party-publications/' ) ); ?>"><?php esc_html_e( 'همهٔ آثار', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
+				<a class="link-more" href="<?php echo esc_url( shola_get_section_url( '/party-publications/' ) ); ?>"><?php esc_html_e( 'همهٔ آثار', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
 			</div>
 			<div class="issue-grid">
 				<?php
@@ -1302,7 +1301,7 @@ $library_documents_query = new WP_Query( \SholaCore\Language::add_language_filte
 					<p class="section-marker"></p>
 					<h2 class="h-section"><?php echo esc_html( shola_get_label( 'home_library_heading' ) ); ?></h2>
 				</div>
-				<a class="link-more" href="<?php echo esc_url( home_url( '/library/' ) ); ?>"><?php esc_html_e( 'همهٔ مجموعه‌ها', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
+				<a class="link-more" href="<?php echo esc_url( shola_get_section_url( '/library/' ) ); ?>"><?php esc_html_e( 'همهٔ مجموعه‌ها', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
 			</div>
 			<div class="library-shelf">
 				<div class="library-shelf-track">
@@ -1365,7 +1364,7 @@ $party_documents_query = new WP_Query( \SholaCore\Language::add_language_filter(
 					<p class="section-marker"></p>
 					<h2 class="h-section"><?php echo esc_html( shola_get_label( 'home_latest_documents_heading' ) ); ?></h2>
 				</div>
-				<a class="link-more" href="<?php echo esc_url( home_url( '/party-documents/' ) ); ?>"><?php esc_html_e( 'همهٔ اسناد', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
+				<a class="link-more" href="<?php echo esc_url( shola_get_section_url( '/party-documents/' ) ); ?>"><?php esc_html_e( 'همهٔ اسناد', 'shola-jawid' ); ?> <span class="arr"><?php echo esc_html( shola_link_more_arrow() ); ?></span></a>
 			</div>
 			<div class="issue-grid">
 				<?php

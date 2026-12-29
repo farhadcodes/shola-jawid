@@ -184,3 +184,16 @@ in, no action needed there unless the tagline is ever updated.
 8. **(1–2 min)** Quick recap of the "common mistakes" list (§7) as a closing checklist.
 
 Total: roughly 12–15 minutes — long enough to be thorough, short enough that the team will actually watch it in one sitting.
+
+---
+
+## 9. Homepage header, header image and footer text (added 2026-12-29)
+
+- **Header template per language:** under **هدر صفحهٔ اصلی** (Homepage Header), each
+  template has two switches: active in Persian and active in English. Only one can be
+  active per language. If nothing is chosen for English, it uses the Persian choice.
+  The article and the publication issue shown are always in the page's own language.
+- **Header image:** when editing an article, **تصویر در هدر صفحهٔ اصلی** (Image in
+  Homepage Header) sets which part of a tall image stays visible: top, center or bottom.
+- **Footer text:** under **Appearance → Customize → Site Identity** there are two
+  fields, one for Persian and one for English.

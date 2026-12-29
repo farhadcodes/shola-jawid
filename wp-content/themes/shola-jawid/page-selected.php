@@ -19,15 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-/*
- * `page`, not `paged`: WordPress's rewrite rules expose pagination on a
- * static Page's own URL (`/selected/page/2/`) through the `page` query var
- * — `paged` is reserved for archive/home-style views and is always empty
- * here, a well-known gotcha when a page template runs its own secondary
- * query instead of the main one (confirmed against WP core's rewrite
- * rules for the `page` post type, not assumed).
- */
-$paged          = max( 1, (int) get_query_var( 'page' ) );
+// Page number: core passes it as paged for /selected/page/2/ and as page for /selected/2/.
+$paged          = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
 $selected_query = shola_get_selected_query(
 	array(
 		'posts_per_page' => 12,
@@ -45,7 +38,7 @@ $selected_query = shola_get_selected_query(
 				'items' => array(
 					array(
 						'label' => __( 'ترجمه', 'shola-jawid' ),
-						'url'   => home_url( '/selected/' ),
+						'url'   => shola_get_section_url( '/selected/' ),
 					),
 				),
 			)

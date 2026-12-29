@@ -61,7 +61,7 @@ $reports_query = new WP_Query(
 				'items' => array(
 					array(
 						'label' => __( 'گزارش', 'shola-jawid' ),
-						'url'   => home_url( '/reports/' ),
+						'url'   => shola_get_section_url( '/reports/' ),
 					),
 				),
 			)

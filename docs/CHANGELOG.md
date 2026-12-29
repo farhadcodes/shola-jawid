@@ -16568,3 +16568,25 @@ real launch is Farhad's own step to take on the production site.
   Approved by: Farhad, in this session (2026-12-19) -- "I think we
   should have this capability in the system... this capability should
   be on all categories."
+
+## 2026-12-29
+- **Changed:** Client feedback of 25 December, tracked in
+  `docs/client-feedback-2026-12-25/PLAN.md`. Decisions with a rule behind them:
+  - **Homepage header per language (§1):** the seven templates stay shared; each entry
+    has an extra flag, `shcore_hero_active_en`. English follows Persian until one is set.
+    Reason: one set of templates to maintain instead of two copies.
+  - **English header with no matching issue:** it uses the newest English issue of any
+    publication, and the plain template if there is none. Never a Persian issue.
+  - **Persian-only fields on English pages (§1):** term descriptions and the site tagline
+    have no English version, so Persian text in them is left out of English pages.
+  - **English names seeded once** for the site's own categories and section pages, only
+    where empty, never overwriting an editor's text.
+  - **Rewrite rules are rebuilt once per plugin version**, so uploading files is enough.
+- **Changed (visual, §9):** topic descriptions and the Publications page intro are no
+  longer shown, and the footer text is new. The `feature_card` photo box was taller than
+  its card, which hid the bottom of every photo; it now matches the card.
+- **Fixed around Persian Calendar (§3), plugin files untouched:** it hides WordPress's
+  date picker but does not recognise the current editor's markup, so the date panel was
+  empty in a Persian dashboard. `assets/js/admin-blockeditor-jalali.js` adds the
+  plugin's own picker there. Recheck after updates of WordPress or that plugin.
+  Approved by: Farhad, in this session (2026-12-29), including all six recommendations.

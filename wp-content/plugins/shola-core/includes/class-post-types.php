@@ -36,6 +36,7 @@ class Post_Types {
 		add_filter( 'post_type_link', array( __CLASS__, 'filter_party_document_permalink' ), 10, 2 );
 		add_action( 'admin_init', array( __CLASS__, 'maybe_flush_rewrite_rules_for_party_document' ) );
 		add_action( 'admin_init', array( __CLASS__, 'maybe_flush_rewrite_rules_for_editors_pick' ) );
+		add_action( 'admin_init', array( __CLASS__, 'maybe_flush_rewrite_rules_for_new_version' ) );
 		add_action( 'pre_get_posts', array( __CLASS__, 'include_cpts_in_search' ) );
 		add_action( 'pre_get_posts', array( __CLASS__, 'set_announcement_archive_posts_per_page' ) );
 		add_action( 'pre_get_posts', array( __CLASS__, 'set_editors_pick_archive_posts_per_page' ) );
@@ -732,6 +733,20 @@ class Post_Types {
 	}
 
 	/**
+	 * Rebuilds the rewrite rules once per plugin version, so uploading new
+	 * files is enough and nobody has to re-save Settings → Permalinks.
+	 *
+	 * @return void
+	 */
+	public static function maybe_flush_rewrite_rules_for_new_version() {
+		if ( SHCORE_VERSION === get_option( 'shcore_rewrite_rules_version' ) ) {
+			return;
+		}
+		flush_rewrite_rules();
+		update_option( 'shcore_rewrite_rules_version', SHCORE_VERSION );
+	}
+
+	/**
 	 * Fix a rewrite-rule collision found 2026-09-10 (Farhad reported page
 	 * 2/3 of several listings 404ing): `issue` and `document` are
 	 * registered with a rewrite slug that is a shared URL prefix with a
@@ -775,6 +790,13 @@ class Post_Types {
 			'index.php?collection=$matches[1]&paged=$matches[2]',
 			'top'
 		);
+		add_rewrite_rule(
+			'^leaflets/page/([0-9]+)/?$',
+			'index.php?pagename=leaflets&paged=$matches[1]',
+			'top'
+		);
+		// The menus' "search the archive" link; core only serves /search/<term>/.
+		add_rewrite_rule( '^search/?$', 'index.php?s=', 'top' );
 	}
 
 	/**

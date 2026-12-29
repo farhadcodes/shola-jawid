@@ -1012,3 +1012,6 @@ msgstr ""
 #: template-parts/rows/document-row.php:70
 msgid "دریافت"
 msgstr ""
+
+msgid "توضیح پانویس در نسخهٔ انگلیسی"
+msgstr ""

@@ -34,12 +34,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 /*
- * `page`, not `paged` — same static-Page pagination gotcha already
- * documented in page-selected.php: WordPress exposes pagination on a
- * static Page's own URL (`/leaflets/page/2/`) through the `page` query
- * var, not `paged`.
+ * `/leaflets/page/2/` arrives as `paged`; `page` only covers the bare
+ * `/leaflets/2/` form.
  */
-$leaflets_paged = max( 1, (int) get_query_var( 'page' ) );
+$leaflets_paged = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
 $leaflets_query = shola_get_leaflets_query(
 	array(
 		'posts_per_page' => 12,
@@ -57,7 +55,7 @@ $leaflets_query = shola_get_leaflets_query(
 				'items' => array(
 					array(
 						'label' => __( 'تراکت‌ها', 'shola-jawid' ),
-						'url'   => home_url( '/leaflets/' ),
+						'url'   => shola_get_section_url( '/leaflets/' ),
 					),
 				),
 			)
