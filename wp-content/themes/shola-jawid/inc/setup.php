@@ -779,19 +779,19 @@ function shola_maybe_show_missing_plugin_notice() {
 add_action( 'admin_notices', 'shola_maybe_show_missing_plugin_notice' );
 
 /**
- * Visitors get a short "back soon" page while Shola Core is switched off,
- * instead of an error page: the templates need it to know the language.
+ * Visitors get a short "back soon" page while Shola Core is switched off or
+ * older than this theme needs, instead of an error page.
  *
  * @return void
  */
 function shola_show_missing_plugin_page() {
-	if ( class_exists( '\SholaCore\Language' ) ) {
+	if ( method_exists( '\SholaCore\Language', 'url_in_language' ) ) {
 		return;
 	}
 
 	$message = esc_html__( 'سایت در حال به‌روزرسانی است. لطفاً کمی بعد دوباره سر بزنید.', 'shola-jawid' );
 	if ( current_user_can( 'activate_plugins' ) ) {
-		$message .= '</p><p>' . esc_html__( 'برای مدیر: افزونهٔ «Shola Core» را از بخش افزونه‌ها فعال کنید.', 'shola-jawid' );
+		$message .= '</p><p>' . esc_html__( 'برای مدیر: افزونهٔ «Shola Core» را فعال یا به‌روز کنید.', 'shola-jawid' );
 	}
 	wp_die( '<p>' . wp_kses_post( $message ) . '</p>', esc_html( get_bloginfo( 'name' ) ), array( 'response' => 503 ) );
 }

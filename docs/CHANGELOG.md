@@ -16611,3 +16611,6 @@ real launch is Farhad's own step to take on the production site.
   (`Language::add_prefix_to_english_item`). Never add `/en/` by hand to an item address; use
   `Language::url_in_language()`. Reason: 1.27.0 sent English readers to the Persian page when
   an item had a Persian version. Fixed in plugin 1.27.1 and theme 1.53.1.
+- **Changed (§2):** the 503 page also covers a Shola Core that is older than the theme needs, so
+  uploading the theme first no longer crashes pages. Upload the plugin first anyway. The update
+  was rehearsed on a copy running the live version (1.25.9 / 1.51.12): no content changed.

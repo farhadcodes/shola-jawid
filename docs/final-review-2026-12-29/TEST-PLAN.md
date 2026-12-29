@@ -2,7 +2,7 @@
 
 - **Prepared:** 2026-12-29
 - **State:** tested on the local site on 2026-12-29. Section W follows the upload.
-- **Versions:** started on theme 1.52.0 and plugin 1.26.0; fixes are in theme 1.53.1 and plugin 1.27.1
+- **Versions:** started on theme 1.52.0 and plugin 1.26.0; fixes are in theme 1.53.2 and plugin 1.27.1
 - **Total checks:** 304
 
 ## The rule that decides every test
@@ -299,7 +299,7 @@ Every type gets the same eight tests, with its own fields and places. "Persian" 
 | U3 | Login, wrong password, forgotten password, log out, private login address | Work, and give no useful hints to attackers | Fixed | Login revealed which usernames exist; private login page answered with code 404. A real reset email was not tried |
 | U4 | Safety basics | Login names not exposed, version hidden, unsafe code in fields made harmless, uploads restricted, security headers present | Fixed | Login names were visible through author pages and the public data address; safety headers added |
 | U5 | Error log during the whole test | No errors from our own code | Pass | Only the crash tests of U7, before the fix |
-| U6 | Fresh install, and update over the old version | Both work and no content changes | Open | The package was not installed over the old version here; code checks pass |
+| U6 | Fresh install, and update over the old version | Both work and no content changes | Fixed | Update rehearsed on a copy running the live version: no content changed. Theme before plugin crashed pages; it now shows a short notice. A fresh install was not tried |
 | U7 | Our plugin switched off | The site shows a notice instead of crashing, and content returns when it is switched on | Fixed | Every page crashed. Visitors now see a short "being updated" page, and the dashboard shows a notice |
 | U8 | Backup | A backup can be made. Automatic daily backup on the live site is confirmed | Open | Local backup made. Live: W7 |
 
@@ -320,7 +320,7 @@ Every type gets the same eight tests, with its own fields and places. "Persian" 
 
 | # | Test | It passes when | Status | Notes |
 |---|---|---|---|---|
-| W1 | Backup, then upload plugin 1.27.1 and theme 1.53.1 | Installed without errors (done by Farhad) | Not started | |
+| W1 | Backup, then upload plugin 1.27.1 and theme 1.53.2 | Installed without errors (done by Farhad) | Not started | |
 | W2 | Opening the Dashboard once | Leaflets page, Reports link and English names appear | Not started | |
 | W3 | Read-only scan of the live site: links, language separation, codes, HTTPS | Same results as on the local site | Not started | |
 | W4 | Date picker with the live site's Persian Calendar version | Works (Farhad checks, or updates the plugin) | Not started | |
