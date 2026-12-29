@@ -3455,6 +3455,30 @@ html:not([dir="rtl"]) .hero-filmstrip-arrow svg { transform: scaleX(-1); }
   font-weight: 600;
 }
 .hero-feature-card-rail .hero-pub-card-minimal-desc .glyph { color: var(--paper); }
+@media (min-width: 901px) {
+  /* The article photo sets the height. The cover fills what is left, so a
+     tall cover or a long text can never make this column longer. */
+  .hero-feature-card-rail .hero-pub-card-minimal-cover { position: relative; }
+  .hero-feature-card-rail .hero-pub-card-minimal-cover img {
+    position: absolute;
+    inset: 0;
+    object-position: top;
+  }
+  /* Narrower on small laptops, where the photo is lower, to keep the cover's shape. */
+  .hero-lead--feature-card .hero-rail { flex-basis: clamp(225px, calc(21.3vw - 13px), 300px); }
+  .hero-feature-card-rail .hero-pub-card-minimal-desc span {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  /* English texts are longer than Persian ones. */
+  html:not([dir="rtl"]) .hero-feature-card-rail .hero-pub-card-minimal-desc {
+    font-size: .75rem;
+    line-height: 1.4;
+    padding-block: .5rem;
+  }
+}
 
 /*
  * Text overlay — shola_render_hero_body() reused unchanged (same
