@@ -1076,3 +1076,30 @@ msgstr "Activate in Persian"
 
 msgid "فعال‌کردن در انگلیسی"
 msgstr "Activate in English"
+
+msgid "برای نسخهٔ انگلیسی سایت. اگر خالی بماند، این دسته در نسخهٔ انگلیسی نمایش داده نمی‌شود."
+msgstr "For the English version of the site. If left empty, this category is not shown in the English version."
+
+msgid "نسخهٔ فارسی"
+msgstr "Persian version"
+
+msgid "نسخهٔ انگلیسی"
+msgstr "English version"
+
+msgid "نام کاربری یا رمز عبور درست نیست."
+msgstr "The username or password is incorrect."
+
+msgid "نمایش در"
+msgstr "Show In"
+
+msgid "هر دو زبان"
+msgstr "Both languages"
+
+msgid "فقط فارسی"
+msgstr "Persian only"
+
+msgid "فقط انگلیسی"
+msgstr "English only"
+
+msgid "اگر این دسته محتوایی فقط در یک زبان دارد، همان زبان را انتخاب کنید. این دسته در زبان دیگر، در هیچ‌جای سایت عمومی نمایش داده نمی‌شود."
+msgstr "If this category only has content in one language, choose that language. It will not be shown anywhere on the public site in the other language."

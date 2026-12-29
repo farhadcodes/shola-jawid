@@ -80,7 +80,7 @@ $leaflet_lightbox_nav = ! isset( $args['nav'] ) || (bool) $args['nav'];
 		</button>
 	<?php endif; ?>
 	<div class="leaflet-lightbox-body">
-		<img class="leaflet-lightbox-image" src="" alt="">
+		<img class="leaflet-lightbox-image" alt="">
 		<div class="leaflet-lightbox-caption"></div>
 	</div>
 	<?php if ( $leaflet_lightbox_nav ) : ?>

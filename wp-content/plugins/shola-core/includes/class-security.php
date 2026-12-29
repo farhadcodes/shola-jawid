@@ -62,10 +62,16 @@ class Security {
 		add_filter( 'xmlrpc_enabled', '__return_false' );
 		add_filter( 'wp_headers', array( __CLASS__, 'remove_xmlrpc_header' ) );
 		add_filter( 'wp_is_application_passwords_available', '__return_false' );
+		add_filter( 'wp_headers', array( __CLASS__, 'add_security_headers' ) );
+		add_filter( 'rest_endpoints', array( __CLASS__, 'hide_users_from_visitors' ) );
+		add_filter( 'oembed_response_data', array( __CLASS__, 'remove_author_from_embed' ) );
+		// Before redirect_canonical (10), which would reveal the login name.
+		add_action( 'template_redirect', array( __CLASS__, 'close_author_archives' ), 1 );
 
 		remove_action( 'wp_head', 'wp_generator' );
 		add_filter( 'the_generator', '__return_empty_string' );
 		add_filter( 'the_author', array( __CLASS__, 'remove_public_author_name' ), 20 );
+		add_filter( 'wp_login_errors', array( __CLASS__, 'hide_which_login_part_failed' ) );
 		add_filter( 'style_loader_src', array( __CLASS__, 'remove_version_query_arg' ), 9999 );
 		add_filter( 'script_loader_src', array( __CLASS__, 'remove_version_query_arg' ), 9999 );
 
@@ -160,6 +166,8 @@ class Security {
 			return;
 		}
 
+		// WordPress found no page here, so it already prepared a 404.
+		status_header( 200 );
 		require ABSPATH . 'wp-login.php';
 		exit;
 	}
@@ -253,6 +261,74 @@ class Security {
 	public static function remove_xmlrpc_header( $headers ) {
 		unset( $headers['X-Pingback'] );
 		return $headers;
+	}
+
+	/**
+	 * Basic browser protections, for hosts that don't set them (CLAUDE.md §6).
+	 *
+	 * @param array $headers Response headers.
+	 * @return array
+	 */
+	public static function add_security_headers( $headers ) {
+		return array_merge(
+			array(
+				'X-Content-Type-Options' => 'nosniff',
+				'X-Frame-Options'        => 'SAMEORIGIN',
+				'Referrer-Policy'        => 'strict-origin-when-cross-origin',
+			),
+			$headers
+		);
+	}
+
+	/**
+	 * Closes the public user list, which shows login names.
+	 *
+	 * @param array $endpoints REST endpoints.
+	 * @return array
+	 */
+	public static function hide_users_from_visitors( $endpoints ) {
+		if ( ! is_user_logged_in() ) {
+			unset( $endpoints['/wp/v2/users'], $endpoints['/wp/v2/users/(?P<id>[\d]+)'] );
+		}
+		return $endpoints;
+	}
+
+	/**
+	 * Drops the author's name and address from embed data.
+	 *
+	 * @param array $data Embed data.
+	 * @return array
+	 */
+	public static function remove_author_from_embed( $data ) {
+		unset( $data['author_name'], $data['author_url'] );
+		return $data;
+	}
+
+	/**
+	 * One message for a wrong username and a wrong password, so the login
+	 * page doesn't confirm which usernames exist.
+	 *
+	 * @param \WP_Error $errors Login errors.
+	 * @return \WP_Error
+	 */
+	public static function hide_which_login_part_failed( $errors ) {
+		if ( array_intersect( array( 'invalid_username', 'invalid_email', 'incorrect_password' ), $errors->get_error_codes() ) ) {
+			return new \WP_Error( 'incorrect_password', esc_html__( 'نام کاربری یا رمز عبور درست نیست.', 'shola-core' ) );
+		}
+		return $errors;
+	}
+
+	/**
+	 * Sends author pages (which reveal login names) and WordPress's own
+	 * unused category pages to the homepage.
+	 *
+	 * @return void
+	 */
+	public static function close_author_archives() {
+		if ( is_author() || is_category() || is_date() || isset( $_GET['author'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public address, nothing is changed.
+			wp_safe_redirect( home_url( 'en' === Language::current() ? '/en/' : '/' ), 301 );
+			exit;
+		}
 	}
 
 	/**

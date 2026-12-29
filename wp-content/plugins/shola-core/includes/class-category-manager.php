@@ -215,6 +215,9 @@ class Category_Manager {
 		 * taxonomy provider, with zero changes needed in any of them.
 		 */
 		add_filter( 'get_terms', array( __CLASS__, 'filter_hidden_terms_from_public_listing' ), 10, 2 );
+		add_filter( 'get_the_terms', array( __CLASS__, 'filter_hidden_terms_from_post' ) );
+		add_filter( 'request', array( __CLASS__, 'resolve_english_term_slugs' ) );
+		add_action( 'template_redirect', array( __CLASS__, 'redirect_hidden_term_archive' ) );
 
 		/*
 		 * Two more core paths render a managed taxonomy's term name
@@ -580,7 +583,7 @@ class Category_Manager {
 		<div class="form-field">
 			<label for="shcore-term-name-en"><?php esc_html_e( 'نام انگلیسی', 'shola-core' ); ?></label>
 			<input type="text" name="shcore_term_name_en" id="shcore-term-name-en">
-			<p><?php esc_html_e( 'برای نسخهٔ انگلیسی سایت. اگر خالی بماند، این دسته در نسخهٔ انگلیسی نام فارسی خود را نشان می‌دهد.', 'shola-core' ); ?></p>
+			<p><?php esc_html_e( 'برای نسخهٔ انگلیسی سایت. اگر خالی بماند، این دسته در نسخهٔ انگلیسی نمایش داده نمی‌شود.', 'shola-core' ); ?></p>
 		</div>
 		<div class="form-field">
 			<label for="shcore-term-slug-en"><?php esc_html_e( 'آدرس انگلیسی', 'shola-core' ); ?></label>
@@ -605,7 +608,7 @@ class Category_Manager {
 			<th scope="row"><label for="shcore-term-name-en"><?php esc_html_e( 'نام انگلیسی', 'shola-core' ); ?></label></th>
 			<td>
 				<input type="text" name="shcore_term_name_en" id="shcore-term-name-en" value="<?php echo esc_attr( $name_en ); ?>">
-				<p class="description"><?php esc_html_e( 'برای نسخهٔ انگلیسی سایت. اگر خالی بماند، این دسته در نسخهٔ انگلیسی نام فارسی خود را نشان می‌دهد.', 'shola-core' ); ?></p>
+				<p class="description"><?php esc_html_e( 'برای نسخهٔ انگلیسی سایت. اگر خالی بماند، این دسته در نسخهٔ انگلیسی نمایش داده نمی‌شود.', 'shola-core' ); ?></p>
 			</td>
 		</tr>
 		<tr class="form-field">
@@ -777,7 +780,117 @@ class Category_Manager {
 	public static function term_matches_language( $term, $lang ) {
 		$term_id    = is_object( $term ) ? $term->term_id : (int) $term;
 		$visibility = get_term_meta( $term_id, 'shcore_term_visibility', true );
-		return '' === $visibility || $lang === $visibility;
+		if ( '' !== $visibility && $lang !== $visibility ) {
+			return false;
+		}
+
+		return 'en' !== $lang || self::has_english_label( $term_id );
+	}
+
+	/**
+	 * Whether a term can be shown on English pages: it has an English
+	 * name, or its own name contains no Persian letters.
+	 *
+	 * @param int $term_id Term ID.
+	 * @return bool
+	 */
+	public static function has_english_label( $term_id ) {
+		if ( '' !== (string) get_term_meta( $term_id, 'shcore_term_name_en', true ) ) {
+			return true;
+		}
+
+		$term = get_term( $term_id );
+		return $term instanceof \WP_Term && ! preg_match( '/\p{Arabic}/u', $term->name );
+	}
+
+	/**
+	 * Leaves out a post's own terms that don't belong to the current
+	 * language (labels on cards, article pages and search results).
+	 *
+	 * @param \WP_Term[]|\WP_Error $terms Terms attached to the post.
+	 * @return \WP_Term[]|\WP_Error|false
+	 */
+	public static function filter_hidden_terms_from_post( $terms ) {
+		if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ! is_array( $terms ) ) {
+			return $terms;
+		}
+
+		$lang  = Language::current();
+		$shown = array_filter(
+			$terms,
+			function ( $term ) use ( $lang ) {
+				return self::term_matches_language( $term, $lang );
+			}
+		);
+		return $shown ? array_values( $shown ) : false;
+	}
+
+	/**
+	 * Finds a category by its English address on /en/ pages, so an
+	 * English slug that differs from the Persian one opens its archive.
+	 *
+	 * @param array $query_vars Parsed request variables.
+	 * @return array
+	 */
+	public static function resolve_english_term_slugs( $query_vars ) {
+		if ( ! isset( $query_vars[ Language::QUERY_VAR ] ) || 'en' !== $query_vars[ Language::QUERY_VAR ] ) {
+			return $query_vars;
+		}
+
+		foreach ( array_keys( self::MANAGED ) as $taxonomy ) {
+			if ( empty( $query_vars[ $taxonomy ] ) || ! is_string( $query_vars[ $taxonomy ] ) ) {
+				continue;
+			}
+			$terms = get_terms(
+				array(
+					'taxonomy'   => $taxonomy,
+					'hide_empty' => false,
+					'number'     => 1,
+					'meta_key'   => 'shcore_term_slug_en', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- a few dozen terms at most.
+					'meta_value' => $query_vars[ $taxonomy ], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- see above.
+				)
+			);
+			if ( $terms && ! is_wp_error( $terms ) ) {
+				$query_vars[ $taxonomy ] = $terms[0]->slug;
+			}
+		}
+
+		return $query_vars;
+	}
+
+	/**
+	 * Sends visitors home from a tag or category that has no version in
+	 * their language (hidden there, or without an English name).
+	 *
+	 * @return void
+	 */
+	public static function redirect_hidden_term_archive() {
+		$lang = Language::current();
+		$term = ( is_tag() || is_tax() ) ? get_queried_object() : null;
+		if ( $term instanceof \WP_Term && ! self::term_matches_language( $term, $lang ) ) {
+			wp_safe_redirect( home_url( 'en' === $lang ? '/en/' : '/' ), 301 );
+			exit;
+		}
+	}
+
+	/**
+	 * The category part of an item's address, in the item's own language.
+	 *
+	 * @param \WP_Term|false $term     The item's category, if it has one.
+	 * @param int            $post_id  Item ID.
+	 * @param string         $fallback Persian word used when there is no category.
+	 * @return string
+	 */
+	public static function get_permalink_term_slug( $term, $post_id, $fallback ) {
+		if ( 'en' !== get_post_meta( $post_id, 'shcore_language', true ) ) {
+			return $term ? $term->slug : $fallback;
+		}
+		if ( ! $term ) {
+			return 'uncategorized';
+		}
+
+		$slug_en = get_term_meta( $term->term_id, 'shcore_term_slug_en', true );
+		return $slug_en ? $slug_en : $term->slug;
 	}
 
 	/**
@@ -1553,6 +1666,11 @@ class Category_Manager {
 			return;
 		}
 		foreach ( $object_ids as $object_id ) {
+			// Still in another category: nothing to rescue.
+			$remaining = wp_get_object_terms( (int) $object_id, $taxonomy, array( 'fields' => 'ids' ) );
+			if ( $remaining && ! is_wp_error( $remaining ) ) {
+				continue;
+			}
 			wp_set_object_terms( (int) $object_id, array( $fallback_id ), $taxonomy, true );
 		}
 	}

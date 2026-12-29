@@ -55,10 +55,8 @@ if ( ! $shola_contact_dek ) {
 			<div class="contact-inner">
 
 				<?php
-				// English pages get their own CF7 form (id 308, English
-				// labels/messages) — added 2026-11-27, the Persian form had
-				// no language variant at all.
-				$shola_contact_form_id = ( class_exists( '\SholaCore\Language' ) && 'en' === \SholaCore\Language::current() ) ? 308 : 71;
+				// Each language has its own form (labels and messages).
+				$shola_contact_form_id = class_exists( '\SholaCore\Contact_Settings' ) ? \SholaCore\Contact_Settings::get_form_id( \SholaCore\Language::current() ) : 71;
 				echo do_shortcode( '[contact-form-7 id="' . (int) $shola_contact_form_id . '"]' );
 				?>
 

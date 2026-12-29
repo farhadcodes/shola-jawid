@@ -591,7 +591,7 @@ class Taxonomies {
 		}
 
 		$term = self::get_primary_topic( $post );
-		$slug = $term ? $term->slug : 'بدون-موضوع';
+		$slug = Category_Manager::get_permalink_term_slug( $term, $post->ID, 'بدون-موضوع' );
 
 		return home_url( '/topics/' . $slug . '/' . $post->post_name . '/' );
 	}

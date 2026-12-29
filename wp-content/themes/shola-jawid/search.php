@@ -40,6 +40,7 @@ $filters = array(
 	'issue'             => __( 'شمارهٔ نشریه', 'shola-jawid' ),
 	'document'          => __( 'سند کتابخانه', 'shola-jawid' ),
 	'party_publication' => __( 'انتشارات حزب', 'shola-jawid' ),
+	'party_document'    => __( 'اسناد حزب', 'shola-jawid' ),
 );
 ?>
 	<section class="wrap section-top">
@@ -68,7 +69,7 @@ $filters = array(
 				<p class="section-marker"></p>
 				<h1 class="h-page"><?php esc_html_e( 'جست‌وجو', 'shola-jawid' ); ?></h1>
 			</div>
-			<p class="dek"><?php esc_html_e( 'در مقالات، شماره‌ها، اسناد کتابخانه و انتشارات حزب — به فارسی یا انگلیسی.', 'shola-jawid' ); ?></p>
+			<p class="dek"><?php esc_html_e( 'در مقالات، شماره‌ها، اسناد کتابخانه و انتشارات حزب.', 'shola-jawid' ); ?></p>
 		</header>
 
 		<form class="search-form" action="<?php echo esc_url( $shola_search_base ); ?>" method="get" role="search">
@@ -85,12 +86,8 @@ $filters = array(
 						<?php
 						echo esc_url(
 							add_query_arg(
-								array_filter(
-									array(
-										's'           => $search_query,
-										'result_type' => $value,
-									)
-								),
+								// `s` stays even when empty, or the link opens the homepage.
+								array( 's' => rawurlencode( get_search_query( false ) ) ) + array_filter( array( 'result_type' => $value ) ),
 								$shola_search_base
 							)
 						);
@@ -177,10 +174,12 @@ $filters = array(
 					 * the original single string already hardcoded.
 					 */
 					printf(
-						'<span class="search-results-count-num">%1$s</span> %2$s «<span class="search-results-count-term">%3$s</span>»',
+						'<span class="search-results-count-num">%1$s</span> %2$s %4$s<span class="search-results-count-term">%3$s</span>%5$s',
 						esc_html( shola_to_persian_digits( $GLOBALS['wp_query']->found_posts ) ),
 						esc_html__( 'نتیجه برای', 'shola-jawid' ),
-						esc_html( $search_query )
+						esc_html( $search_query ),
+						is_rtl() ? '«' : '“',
+						is_rtl() ? '»' : '”'
 					);
 					?>
 				</p>

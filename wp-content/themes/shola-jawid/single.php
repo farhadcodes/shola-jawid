@@ -96,6 +96,9 @@ while ( have_posts() ) :
 						<?php if ( 'editors_pick' === get_post_type() ) : ?>
 							<span aria-hidden="true"> / </span>
 							<a class="active" href="<?php echo esc_url( $shola_en ? home_url( '/en/editors-picks/' ) : home_url( '/editors-picks/' ) ); ?>"><?php esc_html_e( 'گزیده‌ها', 'shola-jawid' ); ?></a>
+						<?php elseif ( 'leaflet' === get_post_type() ) : ?>
+							<span aria-hidden="true"> / </span>
+							<a class="active" href="<?php echo esc_url( $shola_en ? home_url( '/en/leaflets/' ) : home_url( '/leaflets/' ) ); ?>"><?php esc_html_e( 'تراکت‌ها', 'shola-jawid' ); ?></a>
 						<?php else : ?>
 							<span aria-hidden="true"> / </span>
 							<a href="<?php echo esc_url( $shola_en ? home_url( '/en/topics/' ) : home_url( '/topics/' ) ); ?>"><?php echo esc_html( shola_get_label( 'breadcrumb_topics_label' ) ); ?></a>

@@ -96,6 +96,8 @@ $paged = max( 1, get_query_var( 'paged' ) );
 					?>
 				</div>
 			<?php endif; ?>
+		<?php else : ?>
+			<p class="dek"><?php esc_html_e( 'هنوز اطلاعیه‌ای منتشر نشده است.', 'shola-jawid' ); ?></p>
 		<?php endif; ?>
 
 	</section>

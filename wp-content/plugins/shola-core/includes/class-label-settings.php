@@ -164,6 +164,15 @@ class Label_Settings {
 			return $defaults;
 		}
 
+		// Each language only uses its own texts.
+		if ( 'en' === Language::current() ) {
+			$english = array();
+			foreach ( array_keys( $defaults ) as $key ) {
+				$english[ $key ] = isset( $stored[ $key . '_en' ] ) ? $stored[ $key . '_en' ] : '';
+			}
+			$stored = $english;
+		}
+
 		$stored = array_filter(
 			$stored,
 			static function ( $value ) {
@@ -216,7 +225,9 @@ class Label_Settings {
 		$result = array();
 
 		foreach ( array_keys( self::get_defaults() ) as $key ) {
-			$result[ $key ] = isset( $raw[ $key ] ) ? sanitize_text_field( trim( $raw[ $key ] ) ) : '';
+			foreach ( array( $key, $key . '_en' ) as $field ) {
+				$result[ $field ] = isset( $raw[ $field ] ) ? sanitize_text_field( trim( $raw[ $field ] ) ) : '';
+			}
 		}
 
 		return $result;
@@ -263,7 +274,12 @@ class Label_Settings {
 			<p><?php esc_html_e( 'ویرایش برچسب‌های کوتاه رابط کاربری سایت (مانند «تازه‌ترین»، «موضوعات») بدون نیاز به تغییر کد. هر فیلدی که خالی بماند، متن پیش‌فرض همان‌جا نمایش داده می‌شود.', 'shola-core' ); ?></p>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'shcore_label_settings' ); ?>
-				<table class="form-table" role="presentation">
+				<table class="form-table">
+					<tr>
+						<td></td>
+						<th scope="col"><?php esc_html_e( 'نسخهٔ فارسی', 'shola-core' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'نسخهٔ انگلیسی', 'shola-core' ); ?></th>
+					</tr>
 					<?php foreach ( $defaults as $key => $default_text ) : ?>
 						<tr>
 							<th scope="row">
@@ -277,6 +293,16 @@ class Label_Settings {
 									value="<?php echo esc_attr( isset( $stored[ $key ] ) ? $stored[ $key ] : '' ); ?>"
 									class="regular-text"
 									placeholder="<?php echo esc_attr( $default_text ); ?>"
+								/>
+							</td>
+							<td>
+								<input
+									type="text"
+									name="<?php echo esc_attr( self::OPTION_NAME ); ?>[<?php echo esc_attr( $key ); ?>_en]"
+									value="<?php echo esc_attr( isset( $stored[ $key . '_en' ] ) ? $stored[ $key . '_en' ] : '' ); ?>"
+									class="regular-text"
+									dir="ltr"
+									aria-label="<?php echo esc_attr( ( isset( $descriptions[ $key ] ) ? $descriptions[ $key ] : $key ) . ' — ' . __( 'نسخهٔ انگلیسی', 'shola-core' ) ); ?>"
 								/>
 							</td>
 						</tr>

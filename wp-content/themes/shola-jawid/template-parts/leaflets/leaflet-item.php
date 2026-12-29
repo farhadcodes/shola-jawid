@@ -51,7 +51,7 @@ $leaflet_title = get_the_title( $leaflet_post );
 $leaflet_full  = wp_get_attachment_image_url( get_post_thumbnail_id( $leaflet_post ), 'full' );
 ?>
 <article class="leaflet-item reveal">
-	<a href="<?php echo esc_url( $leaflet_full ); ?>" data-leaflet-trigger data-leaflet-index="<?php echo esc_attr( $leaflet_index ); ?>">
+	<a href="<?php echo esc_url( $leaflet_full ); ?>" data-leaflet-trigger data-leaflet-index="<?php echo esc_attr( $leaflet_index ); ?>" aria-label="<?php echo esc_attr( get_the_title( $leaflet_post ) ); ?>">
 		<?php
 		/*
 		 * shola_get_featured_image()'s generic-fallback path is

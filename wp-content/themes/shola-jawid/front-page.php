@@ -710,7 +710,7 @@ $leaflet_teaser_query = shola_get_leaflets_query( array( 'posts_per_page' => 1 )
 			 * archive page.
 			 */
 			?>
-			<a href="<?php echo esc_url( $leaflet_teaser_full ); ?>" class="leaflet-teaser-media" data-leaflet-trigger data-leaflet-image="<?php echo esc_url( $leaflet_teaser_full ); ?>" data-leaflet-date="<?php echo esc_attr( get_the_date() ); ?>" data-leaflet-caption="<?php echo esc_attr( $leaflet_teaser_caption ); ?>" data-leaflet-description="<?php echo esc_attr( $leaflet_teaser_description ); ?>" data-leaflet-alt="<?php echo esc_attr( $leaflet_teaser_alt ); ?>">
+			<a href="<?php echo esc_url( $leaflet_teaser_full ); ?>" class="leaflet-teaser-media" aria-label="<?php the_title_attribute(); ?>" data-leaflet-trigger data-leaflet-image="<?php echo esc_url( $leaflet_teaser_full ); ?>" data-leaflet-date="<?php echo esc_attr( get_the_date() ); ?>" data-leaflet-caption="<?php echo esc_attr( $leaflet_teaser_caption ); ?>" data-leaflet-description="<?php echo esc_attr( $leaflet_teaser_description ); ?>" data-leaflet-alt="<?php echo esc_attr( $leaflet_teaser_alt ); ?>">
 				<?php
 				// See template-parts/leaflets/leaflet-item.php's own comment:
 				// shola_get_leaflets_query() already excludes leaflets with no
@@ -1046,7 +1046,7 @@ foreach ( $publication_terms as $pub_term ) {
 					?>
 					<div class="issue-hero issue-hero--embedded">
 
-						<a href="<?php echo esc_url( get_permalink( $issue ) ); ?>" class="issue-cover reveal">
+						<a href="<?php echo esc_url( get_permalink( $issue ) ); ?>" class="issue-cover reveal" aria-label="<?php echo esc_attr( get_the_title( $issue ) ); ?>">
 							<?php echo shola_get_featured_image( $issue, 'shola_issue_cover', array( 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shola_get_featured_image() escapes internally. ?>
 						</a>
 

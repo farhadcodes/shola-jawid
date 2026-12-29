@@ -268,11 +268,11 @@ $archive_query = new WP_Query(
 						<?php echo shola_get_featured_image( $latest_issue, 'shola_issue_cover', array( 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</a>
 					<div>
-						<p class="meta-mono" lang="en">
+						<p class="meta-mono">
 							<?php
 							echo esc_html(
-								( $number ? strtoupper( $root_slug ) . '-' . shola_to_persian_digits( $number ) : get_the_title( $latest_issue ) )
-								. ' · ' . shola_get_jalali_month_year_label( $latest_issue )
+								( 'en' === $shola_lang && $number ? strtoupper( $root_slug ) . '-' . $number . ' · ' : '' )
+								. shola_get_jalali_month_year_label( $latest_issue )
 							);
 							?>
 						</p>
@@ -337,6 +337,8 @@ $archive_query = new WP_Query(
 					?>
 				</div>
 			<?php endif; ?>
+		<?php else : ?>
+			<p class="dek"><?php esc_html_e( 'هنوز مطلبی در این بخش منتشر نشده است.', 'shola-jawid' ); ?></p>
 		<?php endif; ?>
 
 	</section>

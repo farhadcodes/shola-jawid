@@ -146,6 +146,8 @@ $archive_query = new WP_Query(
 					?>
 				</div>
 			<?php endif; ?>
+		<?php else : ?>
+			<p class="dek"><?php esc_html_e( 'هنوز مطلبی در این بخش منتشر نشده است.', 'shola-jawid' ); ?></p>
 		<?php endif; ?>
 
 	</section>

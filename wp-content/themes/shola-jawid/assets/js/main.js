@@ -537,7 +537,8 @@
         var target = reportsCards[reportsIndex];
         var trackRect = reportsTrack.getBoundingClientRect();
         var targetRect = target.getBoundingClientRect();
-        var delta = targetRect.right - trackRect.right;
+        // Cards start from the right in Persian and from the left in English.
+        var delta = document.documentElement.dir === "rtl" ? targetRect.right - trackRect.right : targetRect.left - trackRect.left;
         if (Math.abs(delta) > 0.5) {
           reportsTrack.scrollBy({ left: delta, behavior: smooth ? "smooth" : "auto" });
         }
@@ -552,6 +553,7 @@
       reportsNavButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
           var dir = parseFloat(btn.getAttribute("data-reports-dir")) || 1;
+          pauseReports();
           reportsGoTo(reportsIndex + dir, true);
           resumeReportsSoon();
         });

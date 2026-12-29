@@ -122,6 +122,7 @@ class Language {
 		add_action( 'admin_init', array( __CLASS__, 'migrate_admin_language_to_user_locale' ) );
 		add_action( 'pre_get_posts', array( __CLASS__, 'apply_admin_language_default' ) );
 		add_action( 'restrict_manage_posts', array( __CLASS__, 'render_admin_language_filter' ) );
+		add_action( 'wp_after_insert_post', array( __CLASS__, 'set_missing_language' ), 10, 2 );
 		foreach ( self::MANAGED_POST_TYPES as $post_type ) {
 			add_filter( "manage_{$post_type}_posts_columns", array( __CLASS__, 'add_admin_language_column' ) );
 			add_action( "manage_{$post_type}_posts_custom_column", array( __CLASS__, 'render_admin_language_column' ), 10, 2 );
@@ -140,6 +141,13 @@ class Language {
 		// Persian) even on /en/ pages, while the page's own H1 already
 		// used the term's shcore_term_name_en override — this makes the
 		// <title> tag agree with what the page itself shows.
+		// News feed: an English one at /en/feed/, and English names in it.
+		add_filter( 'bloginfo_rss', array( __CLASS__, 'filter_bloginfo_for_english' ), 10, 2 );
+		add_filter( 'feed_link', array( __CLASS__, 'use_english_feed_link' ) );
+		add_filter( 'the_permalink_rss', array( __CLASS__, 'use_english_item_link' ) );
+		// Per-category feeds have no working address on this site.
+		remove_action( 'wp_head', 'feed_links_extra', 3 );
+
 		add_filter( 'document_title_parts', array( __CLASS__, 'filter_document_title_for_english_term' ) );
 
 		// While the switcher is hidden, actually block public access to
@@ -481,7 +489,8 @@ class Language {
 		// separately), feeds, embeds.
 		$skip_if_contains = array( 'rest_route=', 'sitemap', 'feed=', 'embed=true' );
 
-		$english_rules = array();
+		// First, or the page rule (which accepts any address) takes it.
+		$english_rules = array( '^en/feed/?$' => 'index.php?feed=rss2&' . self::QUERY_VAR . '=en' );
 		foreach ( $rules as $regex => $query ) {
 			foreach ( $skip_if_contains as $needle ) {
 				if ( false !== strpos( $query, $needle ) ) {
@@ -539,6 +548,26 @@ class Language {
 	const STRUCTURAL_PAGE_SLUGS = array( 'publications', 'library', 'reports', 'party-documents', 'party-publications', 'topics', 'selected', 'leaflets' );
 
 	/**
+	 * Points the feed link on English pages to the English feed.
+	 *
+	 * @param string $link Feed address.
+	 * @return string
+	 */
+	public static function use_english_feed_link( $link ) {
+		return ( 'en' === self::current() && home_url( '/feed/' ) === $link ) ? home_url( '/en/feed/' ) : $link;
+	}
+
+	/**
+	 * Adds /en/ to item links inside the English feed.
+	 *
+	 * @param string $link Item address.
+	 * @return string
+	 */
+	public static function use_english_item_link( $link ) {
+		return 'en' === self::current() ? str_replace( home_url( '/' ), home_url( '/en/' ), $link ) : $link;
+	}
+
+	/**
 	 * Redirects a singular post/Page to its one correct URL when the
 	 * /en/ prefix disagrees with that post's real language.
 	 *
@@ -563,6 +592,13 @@ class Language {
 
 		if ( self::current() === $post_lang ) {
 			return;
+		}
+
+		// A published version in the visitor's language comes first.
+		$paired_id = (int) get_post_meta( $post->ID, 'shcore_translation_id', true );
+		if ( $paired_id && 'publish' === get_post_status( $paired_id ) && self::current() === get_post_meta( $paired_id, 'shcore_language', true ) ) {
+			$post      = get_post( $paired_id );
+			$post_lang = self::current();
 		}
 
 		$path   = (string) wp_parse_url( get_permalink( $post ), PHP_URL_PATH );
@@ -668,6 +704,23 @@ class Language {
 
 			$done[ $post_type ] = true;
 			update_option( 'shcore_language_meta_backfilled', $done );
+		}
+	}
+
+	/**
+	 * Gives an item saved outside the editor form (phone app, import) the
+	 * author's dashboard language. Without one it shows on neither site.
+	 *
+	 * @param int      $post_id Post ID.
+	 * @param \WP_Post $post    The saved post.
+	 * @return void
+	 */
+	public static function set_missing_language( $post_id, $post ) {
+		if ( 'auto-draft' === $post->post_status || ! in_array( $post->post_type, array_merge( self::MANAGED_POST_TYPES, array( 'page' ) ), true ) ) {
+			return;
+		}
+		if ( ! get_post_meta( $post_id, 'shcore_language', true ) ) {
+			update_post_meta( $post_id, 'shcore_language', self::get_admin_language() );
 		}
 	}
 

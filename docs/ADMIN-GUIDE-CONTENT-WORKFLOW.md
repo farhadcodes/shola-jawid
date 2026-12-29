@@ -197,3 +197,12 @@ Total: roughly 12–15 minutes — long enough to be thorough, short enough that
   Homepage Header) sets which part of a tall image stays visible: top, center or bottom.
 - **Footer text:** under **Appearance → Customize → Site Identity** there are two
   fields, one for Persian and one for English.
+
+## 10. Names on the English site (added 2026-12-29)
+
+- **Categories:** fill in **نام انگلیسی** (English Name). Without it, the category is hidden
+  on the English site, even if "نمایش در" is set to both languages.
+- **Menus:** a link to a category or page takes its English name by itself. Any other link
+  with a Persian name appears only on the Persian site.
+- **Interface texts:** Settings → **متن‌های رابط کاربری** has one column per language.
+- **Contact page:** English visitors use their own form, with its own list of topics.

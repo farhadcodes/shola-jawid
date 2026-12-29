@@ -150,6 +150,8 @@ $term_link  = $term_link ? $term_link : get_term_link( $term );
 					?>
 				</div>
 			<?php endif; ?>
+		<?php else : ?>
+			<p class="dek"><?php esc_html_e( 'هنوز مطلبی در این بخش منتشر نشده است.', 'shola-jawid' ); ?></p>
 		<?php endif; ?>
 
 	</section>

@@ -1306,7 +1306,7 @@ function shola_get_publication_meta_line( $term ) {
  * @return string
  */
 function shola_get_managing_editor() {
-	return apply_filters( 'shola_managing_editor', 'م. صالح' );
+	return apply_filters( 'shola_managing_editor', __( 'م. صالح', 'shola-jawid' ) );
 }
 
 /**
@@ -1763,7 +1763,7 @@ function shola_render_hero_publication_card_minimal( $issue, $pub_term, $args = 
 			<span><?php echo esc_html( $description ); ?></span>
 		</p>
 	<?php endif; ?>
-	<a href="<?php echo esc_url( $permalink ); ?>" class="hero-pub-card-minimal-cover reveal">
+	<a href="<?php echo esc_url( $permalink ); ?>" class="hero-pub-card-minimal-cover reveal" aria-label="<?php echo esc_attr( get_the_title( $issue ) ); ?>">
 		<?php echo shola_get_featured_image( $issue, 'shola_hero_minimal_cover', array( 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shola_get_featured_image() escapes internally. ?>
 	</a>
 	<?php
@@ -1999,6 +1999,9 @@ function shola_get_language_switch_url( $target_lang ) {
 
 	if ( is_tax() || is_category() || is_tag() ) {
 		$term = get_queried_object();
+		if ( $term instanceof WP_Term && class_exists( '\SholaCore\Category_Manager' ) && ! \SholaCore\Category_Manager::term_matches_language( $term, $target_lang ) ) {
+			return $homepage;
+		}
 		$link = ( $term instanceof WP_Term ) ? shola_build_term_link_for_lang( $term, $target_lang ) : false;
 		return $link ? $link : $homepage;
 	}
@@ -2187,3 +2190,24 @@ function shola_page_has_english_version( $page_id ) {
 	$paired_id = (int) get_post_meta( $page_id, 'shcore_translation_id', true );
 	return $paired_id && 'publish' === get_post_status( $paired_id );
 }
+
+/**
+ * Gives an English page the same design as its Persian version: a page
+ * linked to «ارتباط با حزب» (or named contact-en) uses page-contact.php.
+ *
+ * @param string $template Template file WordPress chose.
+ * @return string
+ */
+function shola_use_persian_page_template( $template ) {
+	$page = get_queried_object();
+	if ( ! $page instanceof WP_Post || get_page_template_slug( $page ) || 'en' !== get_post_meta( $page->ID, 'shcore_language', true ) ) {
+		return $template;
+	}
+
+	$paired = get_post( (int) get_post_meta( $page->ID, 'shcore_translation_id', true ) );
+	$slug   = $paired instanceof WP_Post && 'page' === $paired->post_type && $paired->ID !== $page->ID ? $paired->post_name : preg_replace( '/-en$/', '', $page->post_name );
+	$design = in_array( $slug, array( 'contact', 'about' ), true ) ? locate_template( 'page-' . $slug . '.php' ) : '';
+
+	return $design ? $design : $template;
+}
+add_filter( 'page_template', 'shola_use_persian_page_template' );

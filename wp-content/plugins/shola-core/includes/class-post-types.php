@@ -93,6 +93,9 @@ class Post_Types {
 
 		$type = sanitize_key( (string) $query->get( 'result_type' ) );
 
+		// Arabic keyboards type ي and ك; the site's texts use ی and ک.
+		$query->set( 's', str_replace( array( 'ي', 'ك' ), array( 'ی', 'ک' ), (string) $query->get( 's' ) ) );
+
 		switch ( $type ) {
 			case 'article':
 				$query->set( 'post_type', 'post' );
@@ -527,6 +530,8 @@ class Post_Types {
 				'menu_icon'    => 'dashicons-align-pull-right',
 				'supports'     => array( 'title' ),
 				'rewrite'      => false,
+				'capabilities' => self::site_design_capabilities(),
+				'map_meta_cap' => false,
 			)
 		);
 
@@ -580,6 +585,8 @@ class Post_Types {
 				'menu_icon'    => 'dashicons-menu-alt',
 				'supports'     => array( 'title' ),
 				'rewrite'      => false,
+				'capabilities' => self::site_design_capabilities(),
+				'map_meta_cap' => false,
 			)
 		);
 
@@ -814,7 +821,7 @@ class Post_Types {
 
 		$terms = get_the_terms( $post, 'publication' );
 		$term  = ( $terms && ! is_wp_error( $terms ) ) ? array_shift( $terms ) : false;
-		$slug  = $term ? $term->slug : 'بدون-نشریه';
+		$slug  = Category_Manager::get_permalink_term_slug( $term, $post->ID, 'بدون-نشریه' );
 
 		return str_replace( '%publication%', $slug, $link );
 	}
@@ -834,7 +841,7 @@ class Post_Types {
 
 		$terms = get_the_terms( $post, 'collection' );
 		$term  = ( $terms && ! is_wp_error( $terms ) ) ? array_shift( $terms ) : false;
-		$slug  = $term ? $term->slug : 'بدون-مجموعه';
+		$slug  = Category_Manager::get_permalink_term_slug( $term, $post->ID, 'بدون-مجموعه' );
 
 		return str_replace( '%collection%', $slug, $link );
 	}
@@ -863,8 +870,21 @@ class Post_Types {
 
 		$terms = get_the_terms( $post, 'party_document_category' );
 		$term  = ( $terms && ! is_wp_error( $terms ) ) ? array_shift( $terms ) : false;
-		$slug  = $term ? $term->slug : 'بدون-دسته';
+		$slug  = Category_Manager::get_permalink_term_slug( $term, $post->ID, 'بدون-دسته' );
 
 		return str_replace( '%party_document_category%', $slug, $link );
+	}
+
+	/**
+	 * Homepage headers and the site's top bar change the whole site, so
+	 * only roles that manage its appearance (Administrator, Editor) may.
+	 *
+	 * @return string[]
+	 */
+	private static function site_design_capabilities() {
+		return array_fill_keys(
+			array( 'edit_post', 'read_post', 'delete_post', 'edit_posts', 'edit_others_posts', 'publish_posts', 'read_private_posts', 'create_posts', 'delete_posts', 'delete_others_posts', 'delete_published_posts', 'delete_private_posts', 'edit_published_posts', 'edit_private_posts' ),
+			'edit_theme_options'
+		);
 	}
 }

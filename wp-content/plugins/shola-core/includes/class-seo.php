@@ -320,6 +320,9 @@ class SEO {
 		$is_singular   = is_singular();
 		$image_url     = self::get_share_image_url();
 		$hreflang_urls = self::get_hreflang_urls();
+		if ( Language::is_switcher_hidden() ) {
+			unset( $hreflang_urls['en'] );
+		}
 
 		echo "\n<!-- Shola Core SEO (class-seo.php) -->\n";
 

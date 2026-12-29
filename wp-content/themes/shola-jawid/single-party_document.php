@@ -136,8 +136,13 @@ else :
 							<?php
 							echo esc_html(
 								implode(
-									'، ',
-									wp_list_pluck( $categories, 'name' )
+									'en' === $shola_pd_lang ? ', ' : '، ',
+									array_map(
+										function ( $category ) use ( $shola_pd_lang ) {
+											return shola_get_term_label( $category, $shola_pd_lang );
+										},
+										$categories
+									)
 								)
 							);
 							?>

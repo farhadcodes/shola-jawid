@@ -580,16 +580,20 @@ function shola_hide_empty_language_nav_items( $items, $args ) {
 
 	// English labels for every seeded nav item's path — the stored title is permanent Persian text otherwise.
 	$english_labels = array(
-		'/'                 => 'Home',
-		'/topics/'          => 'All Topics',
-		'/search/'          => 'Search the Archive',
-		'/publications/'    => 'Publications',
-		'/library/'         => 'Library',
-		'/party-documents/' => 'Party Documents',
-		'/reports/'         => 'Reports',
-		'/announcements/'   => 'Announcements',
-		'/about/'           => 'About Us',
-		'/contact/'         => 'Contact Us',
+		'/'                    => 'Home',
+		'/topics/'             => 'All Topics',
+		'/search/'             => 'Search the Archive',
+		'/publications/'       => 'Publications',
+		'/library/'            => 'Library',
+		'/party-documents/'    => 'Party Documents',
+		'/party-publications/' => 'Party Publications',
+		'/reports/'            => 'Reports',
+		'/leaflets/'           => 'Leaflets',
+		'/editors-picks/'      => "Editor's Picks",
+		'/selected/'           => 'Translations',
+		'/announcements/'      => 'Announcements',
+		'/about/'              => 'About Us',
+		'/contact/'            => 'Contact Us',
 	);
 
 	$always_show = array( '/', '/topics/', '/search/' );
@@ -623,6 +627,15 @@ function shola_hide_empty_language_nav_items( $items, $args ) {
 		$path = untrailingslashit( (string) wp_parse_url( $item->url, PHP_URL_PATH ) );
 		$path = $path ? $path . '/' : '/';
 
+		// Links to other websites: keep, unless their name is Persian.
+		$host = wp_parse_url( $item->url, PHP_URL_HOST );
+		if ( $host && wp_parse_url( home_url(), PHP_URL_HOST ) !== $host ) {
+			if ( preg_match( '/\p{Arabic}/u', $item->title ) ) {
+				unset( $items[ $key ] );
+			}
+			continue;
+		}
+
 		if ( isset( $english_labels[ $path ] ) ) {
 			$item->title = $english_labels[ $path ];
 		}
@@ -653,6 +666,23 @@ function shola_hide_empty_language_nav_items( $items, $args ) {
 			}
 			// Genuine editorial Page — resolve via its real pairing, not just an /en/ prefix.
 			$item->url = shola_get_paired_url_or_fallback( $page, 'en', home_url( '/en/' ) );
+			if ( ! isset( $english_labels[ $path ] ) ) {
+				$item->title = get_the_title( (int) get_post_meta( $page->ID, 'shcore_translation_id', true ) );
+			}
+			continue;
+		}
+
+		// A category uses its English name; it is hidden until it has one.
+		$term = 'taxonomy' === $item->type ? get_term( (int) $item->object_id ) : null;
+		if ( $term instanceof WP_Term && \SholaCore\Category_Manager::term_matches_language( $term, 'en' ) ) {
+			$item->title = shola_get_term_label( $term, 'en' );
+			$item->url   = shola_build_term_link_for_lang( $term, 'en' );
+			continue;
+		}
+
+		// Any other link with a Persian name has no English version.
+		if ( preg_match( '/\p{Arabic}/u', $item->title ) ) {
+			unset( $items[ $key ] );
 		}
 	}
 
@@ -747,6 +777,25 @@ function shola_maybe_show_missing_plugin_notice() {
 	<?php
 }
 add_action( 'admin_notices', 'shola_maybe_show_missing_plugin_notice' );
+
+/**
+ * Visitors get a short "back soon" page while Shola Core is switched off,
+ * instead of an error page: the templates need it to know the language.
+ *
+ * @return void
+ */
+function shola_show_missing_plugin_page() {
+	if ( class_exists( '\SholaCore\Language' ) ) {
+		return;
+	}
+
+	$message = esc_html__( 'سایت در حال به‌روزرسانی است. لطفاً کمی بعد دوباره سر بزنید.', 'shola-jawid' );
+	if ( current_user_can( 'activate_plugins' ) ) {
+		$message .= '</p><p>' . esc_html__( 'برای مدیر: افزونهٔ «Shola Core» را از بخش افزونه‌ها فعال کنید.', 'shola-jawid' );
+	}
+	wp_die( '<p>' . wp_kses_post( $message ) . '</p>', esc_html( get_bloginfo( 'name' ) ), array( 'response' => 503 ) );
+}
+add_action( 'template_redirect', 'shola_show_missing_plugin_page', 0 );
 
 /**
  * Stops WordPress's own `WP::handle_404()` from 404ing a real, in-range

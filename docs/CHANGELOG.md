@@ -16590,3 +16590,23 @@ real launch is Farhad's own step to take on the production site.
   empty in a Persian dashboard. `assets/js/admin-blockeditor-jalali.js` adds the
   plugin's own picker there. Recheck after updates of WordPress or that plugin.
   Approved by: Farhad, in this session (2026-12-29), including all six recommendations.
+
+## 2026-12-29 (2)
+- **Changed:** Final review before handover, results in
+  `docs/final-review-2026-12-29/TEST-PLAN.md`. Rules newly applied:
+  - **English names are required (§1):** a category or menu item with only a Persian name
+    is hidden on the English site instead of showing Persian text. Approved by Farhad.
+  - **Interface texts** in Settings have separate Persian and English fields.
+  - **An item saved without a language** gets the author's dashboard language.
+  - **English feed** at `/en/feed/`; author, date and unused core category archives go home.
+  - **Contact forms are found by language**, not by fixed ID, because IDs differ between
+    installs. The English form is created once if missing.
+  - **English pages paired with About/Contact** use the same page template.
+- **Security (§6):** the homepage header and top bar need `edit_theme_options` (Editor and
+  above); login names are no longer public; login errors don't say which part was wrong;
+  basic security headers come from the plugin as a fallback to host settings.
+- **Changed (§2):** without Shola Core, visitors get a short 503 page. The templates need the
+  plugin to know the language, and every page crashed before.
+- **Deferred:** English item links lack `/en/` and pass through one redirect.
+  Reason: many functions build on the current form; too risky days before handover.
+  Approved by: Farhad, in this session (2026-12-29): "go, start testing one by one".

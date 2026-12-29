@@ -67,6 +67,7 @@ class Contact_Settings {
 		add_action( 'admin_init', array( __CLASS__, 'register_setting' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_email_setting' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_english_setting' ) );
+		add_action( 'admin_init', array( __CLASS__, 'maybe_create_english_form' ) );
 		add_filter( 'wpcf7_form_tag_data_option', array( __CLASS__, 'filter_data_option' ), 10, 2 );
 	}
 
@@ -195,6 +196,12 @@ class Contact_Settings {
 	 */
 	public static function filter_data_option( $value, $options ) {
 		if ( in_array( 'contact_topics', (array) $options, true ) ) {
+			// By the form's own language: a sent message is checked at an
+			// address without /en/, so the page language is unknown there.
+			$form = class_exists( 'WPCF7_ContactForm' ) ? \WPCF7_ContactForm::get_current() : null;
+			if ( $form && 0 === strpos( (string) $form->locale(), 'en' ) ) {
+				return self::get_topics_en();
+			}
 			return self::get_topics();
 		}
 
@@ -226,7 +233,7 @@ class Contact_Settings {
 	 * @return string[]
 	 */
 	public static function sanitize_topics( $raw ) {
-		$lines  = explode( "\n", (string) $raw );
+		$lines  = is_array( $raw ) ? $raw : explode( "\n", (string) $raw );
 		$topics = array();
 
 		foreach ( $lines as $line ) {
@@ -264,7 +271,8 @@ class Contact_Settings {
 	 * @return string[]
 	 */
 	public static function sanitize_topics_en( $raw ) {
-		$lines  = explode( "\n", (string) $raw );
+		// Already a list when WordPress sanitizes a first save a second time.
+		$lines  = is_array( $raw ) ? $raw : explode( "\n", (string) $raw );
 		$topics = array();
 
 		foreach ( $lines as $line ) {
@@ -341,5 +349,87 @@ class Contact_Settings {
 			</form>
 		</div>
 		<?php
+	}
+
+	/**
+	 * The contact form for a language. The English one is looked up by its
+	 * language, since its ID differs between installs, and created once
+	 * from the Persian form if it's missing.
+	 *
+	 * @param string $lang 'fa' or 'en'.
+	 * @return int Contact Form 7 form ID, 0 if there is none.
+	 */
+	public static function get_form_id( $lang ) {
+		$id = (int) get_option( 'shcore_contact_form_id_' . ( 'en' === $lang ? 'en' : 'fa' ), 0 );
+		if ( $id && 'wpcf7_contact_form' === get_post_type( $id ) ) {
+			return $id;
+		}
+
+		$forms = get_posts(
+			array(
+				'post_type'   => 'wpcf7_contact_form',
+				'post_status' => 'any',
+				'numberposts' => 20,
+				'orderby'     => 'ID',
+				'order'       => 'ASC',
+			)
+		);
+		foreach ( $forms as $form ) {
+			// Both of this site's forms use the topic list from Settings.
+			$fields     = (string) get_post_meta( $form->ID, '_form', true );
+			$is_english = 0 === strpos( (string) get_post_meta( $form->ID, '_locale', true ), 'en' );
+			if ( false !== strpos( $fields, 'contact_topics' ) && ( 'en' === $lang ) === $is_english ) {
+				return $form->ID;
+			}
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Creates the English contact form when the site doesn't have one.
+	 *
+	 * @return void
+	 */
+	public static function maybe_create_english_form() {
+		if ( ! class_exists( 'WPCF7_ContactForm' ) || get_option( 'shcore_english_contact_form_checked' ) ) {
+			return;
+		}
+		update_option( 'shcore_english_contact_form_checked', 1 );
+
+		$persian = self::get_form_id( 'en' ) ? null : \WPCF7_ContactForm::get_instance( self::get_form_id( 'fa' ) );
+		if ( ! $persian ) {
+			return;
+		}
+
+		$mail            = $persian->prop( 'mail' );
+		$mail['subject'] = 'New message from the website contact form: [your-topic]';
+		$mail['body']    = "Name: [your-name]\nEmail: [your-email]\nSubject: [your-topic]\n\nMessage:\n[your-message]";
+
+		$english = \WPCF7_ContactForm::get_template(
+			array(
+				'locale' => 'en_US',
+				'title'  => 'Contact Form (English)',
+			)
+		);
+		$english->set_properties(
+			array(
+				'form'     => '<div><label class="label" for="c-name">Name</label>[text* your-name class:field id:c-name]</div>' . "\n"
+					. '<div><label class="label" for="c-email">Email Address</label>[email* your-email class:field id:c-email]</div>' . "\n"
+					. '<div><label class="label" for="c-topic">Message Subject</label>[select your-topic class:field id:c-topic data:contact_topics]</div>' . "\n"
+					. '<div><label class="label" for="c-msg">Message</label>[textarea* your-message class:field id:c-msg rows:6]</div>' . "\n"
+					. '[submit class:btn class:btn-primary "Send Message"]',
+				'mail'     => $mail,
+				'messages' => array(
+					'mail_sent_ok'     => 'Thank you for your message. It has been sent successfully.',
+					'mail_sent_ng'     => 'There was an error trying to send your message. Please try again later.',
+					'validation_error' => 'One or more fields have an error. Please check and try again.',
+					'spam'             => 'There was an error trying to send your message. Please try again later.',
+					'invalid_required' => 'This field is required.',
+					'invalid_email'    => 'Please enter an email address.',
+				),
+			)
+		);
+		$english->save();
 	}
 }

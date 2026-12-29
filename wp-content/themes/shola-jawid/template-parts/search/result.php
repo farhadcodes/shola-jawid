@@ -62,6 +62,13 @@ if ( 'issue' === $post_type ) {
 
 	$pub_pdf_id = (int) get_post_meta( $result->ID, 'shcore_pdf_id', true );
 	$pub_pdf_sz = shola_get_pdf_size( $pub_pdf_id );
+} elseif ( 'party_document' === $post_type ) {
+	$type_label = __( 'اسناد حزب', 'shola-jawid' );
+	$terms      = get_the_terms( $result, 'party_document_category' );
+	$term       = ( $terms && ! is_wp_error( $terms ) ) ? array_shift( $terms ) : false;
+} elseif ( 'editors_pick' === $post_type ) {
+	$type_label = __( 'گزیده‌ها', 'shola-jawid' );
+	$term       = false;
 } else {
 	$type_label = has_post_format( 'aside', $result ) ? __( 'یادداشت', 'shola-jawid' ) : __( 'مقاله', 'shola-jawid' );
 	$terms      = get_the_terms( $result, 'topic' );
